@@ -75,7 +75,7 @@ import javax.xml.transform.*;
 import javax.xml.transform.sax.SAXSource;
 
 import org.apache.xml.resolver.Catalog;
-import org.apache.xml.resolver.tools.CatalogResolver;
+import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.Debug;
 import org.apache.xml.resolver.tools.CatalogResolver;
 
@@ -120,11 +120,13 @@ import org.apache.xml.resolver.tools.CatalogResolver;
  *
  * @version 1.0 */
 public class resolver {
+  private static Debug debug = CatalogManager.getStaticManager().debug;
+
   /** The main entry point */
   public static void main (String[] args)
     throws FileNotFoundException, IOException {
 
-    int     debug        = 0;
+    int     debuglevel   = 0;
     Vector  catalogFiles = new Vector();
     int     resType      = 0;
     String  resTypeStr   = null;
@@ -174,9 +176,9 @@ public class resolver {
 	++i;
 	String debugstr = args[i];
 	try {
-	  debug = Integer.parseInt(debugstr);
-	  if (debug >= 0) {
-	    Debug.setDebug(debug);
+	  debuglevel = Integer.parseInt(debugstr);
+	  if (debuglevel > 0) {
+	    debug.setDebug(debuglevel);
 	  }
 	} catch (Exception e) {
 	  // nop
@@ -247,7 +249,7 @@ public class resolver {
       } catch (MalformedURLException e) {
 	String userdir = System.getProperty("user.dir");
 	userdir.replace('\\', '/');
-	Debug.message(1, "Malformed URL on cwd", userdir);
+	debug.message(1, "Malformed URL on cwd", userdir);
 	base = null;
       }
 
@@ -258,7 +260,7 @@ public class resolver {
 	try {
 	  sysid = new URL("file:///" + systemId);
 	} catch (MalformedURLException e2) {
-	  Debug.message(1, "Malformed URL on system id", systemId);
+	  debug.message(1, "Malformed URL on system id", systemId);
 	}
       }
     }

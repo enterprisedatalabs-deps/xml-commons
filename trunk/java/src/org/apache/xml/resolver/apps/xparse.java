@@ -72,6 +72,7 @@ import javax.xml.parsers.*;
 
 import org.apache.xml.resolver.tools.ResolvingParser;
 import org.apache.xml.resolver.Catalog;
+import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.Debug;
 
 /**
@@ -116,18 +117,19 @@ import org.apache.xml.resolver.helpers.Debug;
  *
  * @version 1.0
  */
-public class xparse
-{
+public class xparse {
+  private static Debug debug = CatalogManager.getStaticManager().debug;
+
   /** The main entry point */
   public static void main (String[] args)
     throws FileNotFoundException, IOException {
 
     String  xmlfile    = null;
-    int     debug      = 0;
+    int     debuglevel = 0;
     int     maxErrs    = 10;
     boolean nsAware    = true;
     boolean validating = true;
-    boolean showWarnings = (debug > 2);
+    boolean showWarnings = (debuglevel > 2);
     boolean showErrors = true;
     Vector catalogFiles = new Vector();
 
@@ -162,10 +164,10 @@ public class xparse
 	++i;
 	String debugstr = args[i];
 	try {
-	  debug = Integer.parseInt(debugstr);
-	  if (debug >= 0) {
-	    Debug.setDebug(debug);
-	    showWarnings = (debug > 2);
+	  debuglevel = Integer.parseInt(debugstr);
+	  if (debuglevel >= 0) {
+	    debug.setDebug(debuglevel);
+	    showWarnings = (debuglevel > 2);
 	  }
 	} catch (Exception e) {
 	  // nop
