@@ -104,8 +104,10 @@ public class CatalogResolver implements EntityResolver, URIResolver {
   public boolean validating = false;
 
   /** The underlying catalog */
-  private static Catalog staticCatalog = null;
   private Catalog catalog = null;
+
+  /** The catalog manager */
+  private CatalogManager catalogManager = CatalogManager.getStaticManager();
 
   /** Constructor */
   public CatalogResolver() {
@@ -117,44 +119,15 @@ public class CatalogResolver implements EntityResolver, URIResolver {
     initializeCatalogs(privateCatalog);
   }
 
+  /** Constructor */
+  public CatalogResolver(CatalogManager manager) {
+    catalogManager = manager;
+    initializeCatalogs(!catalogManager.getUseStaticCatalog());
+  }
+
   /** Initialize catalog */
   private void initializeCatalogs(boolean privateCatalog) {
-    catalog = staticCatalog;
-
-    if (privateCatalog || catalog == null) {
-      try {
-	String catalogClassName = CatalogManager.catalogClassName();
-	if (catalogClassName == null) {
-	  catalog = new Catalog();
-	} else {
-	  try {
-	    catalog = (Catalog) Class.forName(catalogClassName).newInstance();
-	  } catch (ClassNotFoundException cnfe) {
-	    Debug.message(1,"Catalog class named '"
-			  + catalogClassName
-			  + "' could not be found. Using default.");
-	    catalog = new Catalog();
-	  } catch (ClassCastException cnfe) {
-	    Debug.message(1,"Class named '"
-			  + catalogClassName
-			  + "' is not a Catalog. Using default.");
-	    catalog = new Catalog();
-	  }
-	}
-
-	catalog.setupReaders();
-
-	if (!privateCatalog) {
-	  catalog.loadSystemCatalogs();
-	}
-      } catch (Exception ex) {
-	ex.printStackTrace();
-      }
-    }
-
-    if (!privateCatalog && catalog != null && CatalogManager.staticCatalog()) {
-      staticCatalog = catalog;
-    }
+    catalog = catalogManager.getCatalog();
   }
 
   /** Return the underlying catalog */
@@ -186,7 +159,7 @@ public class CatalogResolver implements EntityResolver, URIResolver {
     String resolved = null;
 
     if (catalog == null) {
-      Debug.message(1, "Catalog resolution attempted with null catalog; ignored");
+      catalogManager.debug.message(1, "Catalog resolution attempted with null catalog; ignored");
       return null;
     }
 
@@ -194,11 +167,11 @@ public class CatalogResolver implements EntityResolver, URIResolver {
       try {
 	resolved = catalog.resolveSystem(systemId);
       } catch (MalformedURLException me) {
-	Debug.message(1, "Malformed URL exception trying to resolve",
+	catalogManager.debug.message(1, "Malformed URL exception trying to resolve",
 		      publicId);
 	resolved = null;
       } catch (IOException ie) {
-	Debug.message(1, "I/O exception trying to resolve", publicId);
+	catalogManager.debug.message(1, "I/O exception trying to resolve", publicId);
 	resolved = null;
       }
     }
@@ -208,18 +181,18 @@ public class CatalogResolver implements EntityResolver, URIResolver {
 	try {
 	  resolved = catalog.resolvePublic(publicId, systemId);
 	} catch (MalformedURLException me) {
-	  Debug.message(1, "Malformed URL exception trying to resolve",
+	  catalogManager.debug.message(1, "Malformed URL exception trying to resolve",
 			publicId);
 	} catch (IOException ie) {
-	  Debug.message(1, "I/O exception trying to resolve", publicId);
+	  catalogManager.debug.message(1, "I/O exception trying to resolve", publicId);
 	}
       }
 
       if (resolved != null) {
-	Debug.message(2, "Resolved public", publicId, resolved);
+	catalogManager.debug.message(2, "Resolved public", publicId, resolved);
       }
     } else {
-      Debug.message(2, "Resolved system", systemId, resolved);
+      catalogManager.debug.message(2, "Resolved system", systemId, resolved);
     }
 
     return resolved;
@@ -277,7 +250,7 @@ public class CatalogResolver implements EntityResolver, URIResolver {
 
 	return iSource;
       } catch (Exception e) {
-	Debug.message(1, "Failed to create InputSource", resolved);
+	catalogManager.debug.message(1, "Failed to create InputSource", resolved);
 	return null;
       }
     }
@@ -332,7 +305,7 @@ public class CatalogResolver implements EntityResolver, URIResolver {
     }
 
     //    if (!href.equals(result)) {
-      Debug.message(2, "Resolved URI", href, result);
+      catalogManager.debug.message(2, "Resolved URI", href, result);
       //    }
 
     SAXSource source = new SAXSource();

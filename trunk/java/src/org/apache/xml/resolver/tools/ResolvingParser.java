@@ -117,8 +117,11 @@ public class ResolvingParser
   /** The underlying DTDHandler */
   private DTDHandler dtdHandler = null;
 
+  /** The manager for the underlying resolver */
+  private CatalogManager catalogManager = CatalogManager.getStaticManager();
+
   /** The underlying catalog resolver */
-  private CatalogResolver catalogResolver = new CatalogResolver();
+  private CatalogResolver catalogResolver = null;
 
   /** A separate resolver for oasis-xml-pi catalogs */
   private CatalogResolver piCatalogResolver = null;
@@ -134,6 +137,19 @@ public class ResolvingParser
 
   /** Constructor */
   public ResolvingParser() {
+    initParser();
+  }
+
+  /** Constructor */
+  public ResolvingParser(CatalogManager manager) {
+    catalogManager = manager;
+    initParser();
+  }
+
+  /** Initialize the parser */
+  private void initParser() {
+    catalogResolver = new CatalogResolver(catalogManager);
+
     SAXParserFactory spf = SAXParserFactory.newInstance();
     spf.setNamespaceAware(namespaceAware);
     spf.setValidating(validating);
@@ -293,12 +309,12 @@ public class ResolvingParser
       }
 
       if (allowXMLCatalogPI) {
-	if (CatalogManager.allowOasisXMLCatalogPI()) {
-	  Debug.message(4,"oasis-xml-catalog PI", pidata);
+	if (catalogManager.allowOasisXMLCatalogPI()) {
+	  catalogManager.debug.message(4,"oasis-xml-catalog PI", pidata);
 
 	  if (catalog != null) {
 	    try {
-	      Debug.message(4,"oasis-xml-catalog", catalog.toString());
+	      catalogManager.debug.message(4,"oasis-xml-catalog", catalog.toString());
 	      oasisXMLCatalogPI = true;
 
 	      if (piCatalogResolver == null) {
@@ -307,17 +323,17 @@ public class ResolvingParser
 
 	      piCatalogResolver.getCatalog().parseCatalog(catalog.toString());
 	    } catch (Exception e) {
-	      Debug.message(3, "Exception parsing oasis-xml-catalog: "
+	      catalogManager.debug.message(3, "Exception parsing oasis-xml-catalog: "
 			    + catalog.toString());
 	    }
 	  } else {
-	    Debug.message(3, "PI oasis-xml-catalog unparseable: " + pidata);
+	    catalogManager.debug.message(3, "PI oasis-xml-catalog unparseable: " + pidata);
 	  }
 	} else {
-	  Debug.message(4,"PI oasis-xml-catalog ignored: " + pidata);
+	  catalogManager.debug.message(4,"PI oasis-xml-catalog ignored: " + pidata);
 	}
       } else {
-	Debug.message(3, "PI oasis-xml-catalog occurred in an invalid place: "
+	catalogManager.debug.message(3, "PI oasis-xml-catalog occurred in an invalid place: "
 		      + pidata);
       }
     } else {
@@ -406,7 +422,7 @@ public class ResolvingParser
 
 	return iSource;
       } catch (Exception e) {
-	Debug.message(1, "Failed to create InputSource", resolved);
+	catalogManager.debug.message(1, "Failed to create InputSource", resolved);
 	return null;
       }
     } else {

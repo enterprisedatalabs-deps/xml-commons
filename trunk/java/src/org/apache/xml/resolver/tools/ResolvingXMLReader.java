@@ -91,10 +91,28 @@ public class ResolvingXMLReader extends ResolvingXMLFilter {
    *
    * <p>In order to do its job, a ResolvingXMLReader must in fact be
    * a filter. So the only difference between this code and the filter
-   * code is that a zero-argument constructor builds a new reader.</p>
+   * code is that the constructor builds a new reader.</p>
    */
   public ResolvingXMLReader() {
     super();
+    SAXParserFactory spf = SAXParserFactory.newInstance();
+    try {
+      SAXParser parser = spf.newSAXParser();
+      setParent(parser.getXMLReader());
+    } catch (Exception ex) {
+      ex.printStackTrace();
+    }
+  }
+
+  /**
+   * <p>Construct a new reader from the JAXP factory</p>
+   *
+   * <p>In order to do its job, a ResolvingXMLReader must in fact be
+   * a filter. So the only difference between this code and the filter
+   * code is that the constructor builds a new reader.</p>
+   */
+  public ResolvingXMLReader(CatalogManager manager) {
+    super(manager);
     SAXParserFactory spf = SAXParserFactory.newInstance();
     try {
       SAXParser parser = spf.newSAXParser();
