@@ -117,10 +117,14 @@ public interface MouseEvent extends UIEvent {
      * @param viewArg Specifies the <code>Event</code>'s 
      *   <code>AbstractView</code>.
      * @param detailArg Specifies the <code>Event</code>'s mouse click count.
-     * @param screenXArg Specifies the <code>Event</code>'s screen x coordinate
-     * @param screenYArg Specifies the <code>Event</code>'s screen y coordinate
-     * @param clientXArg Specifies the <code>Event</code>'s client x coordinate
-     * @param clientYArg Specifies the <code>Event</code>'s client y coordinate
+     * @param screenXArg Specifies the <code>Event</code>'s screen x 
+     *   coordinate
+     * @param screenYArg Specifies the <code>Event</code>'s screen y 
+     *   coordinate
+     * @param clientXArg Specifies the <code>Event</code>'s client x 
+     *   coordinate
+     * @param clientYArg Specifies the <code>Event</code>'s client y 
+     *   coordinate
      * @param ctrlKeyArg Specifies whether or not control key was depressed 
      *   during the <code>Event</code>.
      * @param altKeyArg Specifies whether or not alt key was depressed during 

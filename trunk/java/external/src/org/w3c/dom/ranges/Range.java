@@ -13,8 +13,8 @@
 package org.w3c.dom.ranges;
 
 import org.w3c.dom.Node;
-import org.w3c.dom.DocumentFragment;
 import org.w3c.dom.DOMException;
+import org.w3c.dom.DocumentFragment;
 
 /**
  * <p>See also the <a href='http://www.w3.org/TR/2000/REC-DOM-Level-2-Traversal-Range-20001113'>Document Object Model (DOM) Level 2 Traversal and Range Specification</a>.
@@ -93,6 +93,8 @@ public interface Range {
      *   node. Child units are Nodes in all other cases.
      *   <br>INVALID_STATE_ERR: Raised if <code>detach()</code> has already 
      *   been invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setStart(Node refNode, 
                          int offset)
@@ -115,6 +117,8 @@ public interface Range {
      *   node. Child units are Nodes in all other cases.
      *   <br>INVALID_STATE_ERR: Raised if <code>detach()</code> has already 
      *   been invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setEnd(Node refNode, 
                        int offset)
@@ -131,6 +135,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setStartBefore(Node refNode)
                                throws RangeException, DOMException;
@@ -146,6 +152,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setStartAfter(Node refNode)
                               throws RangeException, DOMException;
@@ -161,6 +169,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setEndBefore(Node refNode)
                              throws RangeException, DOMException;
@@ -176,6 +186,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void setEndAfter(Node refNode)
                             throws RangeException, DOMException;
@@ -202,6 +214,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void selectNode(Node refNode)
                            throws RangeException, DOMException;
@@ -215,6 +229,8 @@ public interface Range {
      * @exception DOMException
      *   INVALID_STATE_ERR: Raised if <code>detach()</code> has already been 
      *   invoked on this object.
+     *   <br>WRONG_DOCUMENT_ERR: Raised if <code>refNode</code> was created 
+     *   from a different document than the one that created this range.
      */
     public void selectNodeContents(Node refNode)
                                    throws RangeException, DOMException;
@@ -247,7 +263,8 @@ public interface Range {
 
     /**
      * Compare the boundary-points of two Ranges in a document.
-     * @param how A code representing the type of comparison, as defined above.
+     * @param how A code representing the type of comparison, as defined 
+     *   above.
      * @param sourceRange The <code>Range</code> on which this current 
      *   <code>Range</code> is compared to.
      * @return  -1, 0 or 1 depending on whether the corresponding 

@@ -39,7 +39,7 @@ public interface Element extends Node {
      * case-preserving in XML, as are all of the operations of the DOM. The 
      * HTML DOM returns the <code>tagName</code> of an HTML element in the 
      * canonical uppercase form, regardless of the case in the source HTML 
-     * document. 
+     * document.
      */
     public String getTagName();
 
@@ -151,8 +151,11 @@ public interface Element extends Node {
     public NodeList getElementsByTagName(String name);
 
     /**
-     * Retrieves an attribute value by local name and namespace URI. HTML-only 
-     * DOM implementations do not need to implement this method.
+     * Retrieves an attribute value by local name and namespace URI.
+     * <br>Documents which do not support the "XML" feature will permit only 
+     * the DOM Level 1 calls for creating/setting elements and attributes. 
+     * Hence, if you specify a non-null namespace URI, these DOMs will never 
+     * find a matching node.
      * @param namespaceURI The namespace URI of the attribute to retrieve.
      * @param localName The local name of the attribute to retrieve.
      * @return The <code>Attr</code> value as a string, or the empty string 
@@ -177,7 +180,6 @@ public interface Element extends Node {
      * and use <code>setAttributeNodeNS</code> or 
      * <code>setAttributeNode</code> to assign it as the value of an 
      * attribute.
-     * <br>HTML-only DOM implementations do not need to implement this method.
      * @param namespaceURI The namespace URI of the attribute to create or 
      *   alter.
      * @param qualifiedName The qualified name of the attribute to create or 
@@ -185,17 +187,21 @@ public interface Element extends Node {
      * @param value The value to set in string form.
      * @exception DOMException
      *   INVALID_CHARACTER_ERR: Raised if the specified qualified name 
-     *   contains an illegal character.
+     *   contains an illegal character, per the XML 1.0 specification .
      *   <br>NO_MODIFICATION_ALLOWED_ERR: Raised if this node is readonly.
      *   <br>NAMESPACE_ERR: Raised if the <code>qualifiedName</code> is 
-     *   malformed, if the <code>qualifiedName</code> has a prefix and the 
+     *   malformed per the Namespaces in XML specification, if the 
+     *   <code>qualifiedName</code> has a prefix and the 
      *   <code>namespaceURI</code> is <code>null</code>, if the 
      *   <code>qualifiedName</code> has a prefix that is "xml" and the 
      *   <code>namespaceURI</code> is different from "
      *   http://www.w3.org/XML/1998/namespace", or if the 
-     *   <code>qualifiedName</code> is "xmlns" and the 
+     *   <code>qualifiedName</code>, or its prefix, is "xmlns" and the 
      *   <code>namespaceURI</code> is different from "
      *   http://www.w3.org/2000/xmlns/".
+     *   <br>NOT_SUPPORTED_ERR: Always thrown if the current document does not 
+     *   support the <code>"XML"</code> feature, since namespaces were 
+     *   defined by XML.
      * @since DOM Level 2
      */
     public void setAttributeNS(String namespaceURI, 
@@ -208,7 +214,10 @@ public interface Element extends Node {
      * attribute has a default value it is immediately replaced. The 
      * replacing attribute has the same namespace URI and local name, as 
      * well as the original prefix.
-     * <br>HTML-only DOM implementations do not need to implement this method.
+     * <br>Documents which do not support the "XML" feature will permit only 
+     * the DOM Level 1 calls for creating/setting elements and attributes. 
+     * Hence, if you specify a non-null namespace URI, these DOMs will never 
+     * find a matching node.
      * @param namespaceURI The namespace URI of the attribute to remove.
      * @param localName The local name of the attribute to remove.
      * @exception DOMException
@@ -220,8 +229,11 @@ public interface Element extends Node {
                                   throws DOMException;
 
     /**
-     * Retrieves an <code>Attr</code> node by local name and namespace URI. 
-     * HTML-only DOM implementations do not need to implement this method.
+     * Retrieves an <code>Attr</code> node by local name and namespace URI.
+     * <br>Documents which do not support the "XML" feature will permit only 
+     * the DOM Level 1 calls for creating/setting elements and attributes. 
+     * Hence, if you specify a non-null namespace URI, these DOMs will never 
+     * find a matching node.
      * @param namespaceURI The namespace URI of the attribute to retrieve.
      * @param localName The local name of the attribute to retrieve.
      * @return The <code>Attr</code> node with the specified attribute local 
@@ -236,7 +248,6 @@ public interface Element extends Node {
      * Adds a new attribute. If an attribute with that local name and that 
      * namespace URI is already present in the element, it is replaced by 
      * the new one.
-     * <br>HTML-only DOM implementations do not need to implement this method.
      * @param newAttr The <code>Attr</code> node to add to the attribute list.
      * @return If the <code>newAttr</code> attribute replaces an existing 
      *   attribute with the same local name and namespace URI, the replaced 
@@ -250,6 +261,9 @@ public interface Element extends Node {
      *   attribute of another <code>Element</code> object. The DOM user must 
      *   explicitly clone <code>Attr</code> nodes to re-use them in other 
      *   elements.
+     *   <br>NOT_SUPPORTED_ERR: Always thrown if the current document does not 
+     *   support the <code>"XML"</code> feature, since namespaces were 
+     *   defined by XML.
      * @since DOM Level 2
      */
     public Attr setAttributeNodeNS(Attr newAttr)
@@ -260,7 +274,10 @@ public interface Element extends Node {
      * <code>Elements</code> with a given local name and namespace URI in 
      * the order in which they are encountered in a preorder traversal of 
      * this <code>Element</code> tree.
-     * <br>HTML-only DOM implementations do not need to implement this method.
+     * <br>Documents which do not support the "XML" feature will permit only 
+     * the DOM Level 1 calls for creating/setting elements and attributes. 
+     * Hence, if you specify a non-null namespace URI, these DOMs will never 
+     * find a matching node.
      * @param namespaceURI The namespace URI of the elements to match on. The 
      *   special value "*" matches all namespaces.
      * @param localName The local name of the elements to match on. The 
@@ -287,8 +304,11 @@ public interface Element extends Node {
     /**
      * Returns <code>true</code> when an attribute with a given local name and 
      * namespace URI is specified on this element or has a default value, 
-     * <code>false</code> otherwise. HTML-only DOM implementations do not 
-     * need to implement this method.
+     * <code>false</code> otherwise.
+     * <br>Documents which do not support the "XML" feature will permit only 
+     * the DOM Level 1 calls for creating/setting elements and attributes. 
+     * Hence, if you specify a non-null namespace URI, these DOMs will never 
+     * find a matching node.
      * @param namespaceURI The namespace URI of the attribute to look for.
      * @param localName The local name of the attribute to look for.
      * @return <code>true</code> if an attribute with the given local name 

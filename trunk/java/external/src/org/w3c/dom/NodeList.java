@@ -34,7 +34,7 @@ public interface NodeList {
 
     /**
      * The number of nodes in the list. The range of valid child node indices 
-     * is 0 to <code>length-1</code> inclusive. 
+     * is 0 to <code>length-1</code> inclusive.
      */
     public int getLength();
 
