@@ -71,6 +71,10 @@ import org.xml.sax.SAXNotSupportedException;
  * An application can use the same instance of the factory to obtain one or 
  * more instances of the <code>SAXParser</code> provided the instance
  * of the factory isn't being used in more than one thread at a time.
+ * <p>
+ *
+ * The static <code>newInstance</code> method returns a new concrete 
+ * implementation of this class.
  *
  * @since JAXP 1.0
  * @version 1.0

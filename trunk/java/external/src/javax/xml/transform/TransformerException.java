@@ -336,7 +336,6 @@ public class TransformerException extends Exception {
      * @param s The writer where the dump will be sent to.
      */
     public void printStackTrace(java.io.PrintWriter s) {
-
         if (s == null) {
             s = new java.io.PrintWriter(System.err, true);
         }
@@ -347,7 +346,6 @@ public class TransformerException extends Exception {
             if (null != locInfo) {
                 s.println(locInfo);
             }
-
             super.printStackTrace(s);
         } catch (Throwable e) {}
 
@@ -396,5 +394,6 @@ public class TransformerException extends Exception {
                 exception = null;
             }
         }
+	s.flush();
     }
 }

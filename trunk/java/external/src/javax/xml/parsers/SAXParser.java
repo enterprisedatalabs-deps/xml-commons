@@ -84,15 +84,6 @@ import org.xml.sax.SAXNotSupportedException;
  * a variety of input sources. These input sources are InputStreams,
  * Files, URLs, and SAX InputSources.<p>
  *
- * This static method creates a new factory instance based
- * on a system property setting or uses the platform default
- * if no property has been defined.<p>
- *
- * The system property that controls which Factory implementation
- * to create is named <code>&quot;javax.xml.parsers.SAXParserFactory&quot;</code>.
- * This property names a class that is a concrete subclass of this
- * abstract class. If no property is defined, a platform default
- * will be used.</p>
  *
  * As the content is parsed by the underlying parser, methods of the
  * given {@link org.xml.sax.HandlerBase} or the
@@ -130,6 +121,8 @@ public abstract class SAXParser {
      * @param hb The SAX HandlerBase to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the given InputStream is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -155,6 +148,8 @@ public abstract class SAXParser {
      * @param systemId The systemId which is needed for resolving relative URIs.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the given InputStream is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      * version of this method instead.
      */
@@ -180,6 +175,8 @@ public abstract class SAXParser {
      * @param dh The SAX DefaultHandler to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the given InputStream is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -204,6 +201,8 @@ public abstract class SAXParser {
      * @param systemId The systemId which is needed for resolving relative URIs.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the given InputStream is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      * version of this method instead.
      */
@@ -231,6 +230,8 @@ public abstract class SAXParser {
      * @param hb The SAX HandlerBase to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the uri is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -254,6 +255,8 @@ public abstract class SAXParser {
      * @param dh The SAX DefaultHandler to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the uri is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -279,6 +282,8 @@ public abstract class SAXParser {
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the File object is null.
      * @see org.xml.sax.DocumentHandler
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      */
 
     public void parse(File f, HandlerBase hb)
@@ -304,6 +309,8 @@ public abstract class SAXParser {
      * @param dh The SAX DefaultHandler to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the File object is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
 
@@ -333,6 +340,8 @@ public abstract class SAXParser {
      * @param hb The SAX HandlerBase to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the InputSource is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -362,6 +371,8 @@ public abstract class SAXParser {
      * @param dh The SAX DefaultHandler to use.
      * @exception IOException If any IO errors occur.
      * @exception IllegalArgumentException If the InputSource is null.
+     * @exception SAXException If the underlying parser throws a
+     * SAXException while parsing.
      * @see org.xml.sax.DocumentHandler
      */
     
@@ -461,7 +472,4 @@ public abstract class SAXParser {
      */
     public abstract Object getProperty(String name)
         throws SAXNotRecognizedException, SAXNotSupportedException;
-
-
-
 }
