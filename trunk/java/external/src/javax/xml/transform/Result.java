@@ -53,12 +53,6 @@
  */
 package javax.xml.transform;
 
-import java.lang.String;
-
-import java.io.OutputStream;
-import java.io.Writer;
-
-
 /**
  * An object that implements this interface contains the information
  * needed to build a transformation result tree.

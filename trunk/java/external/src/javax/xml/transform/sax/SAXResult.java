@@ -55,13 +55,7 @@ package javax.xml.transform.sax;
 
 import javax.xml.transform.*;
 
-import java.lang.String;
-
-import java.io.OutputStream;
-import java.io.Writer;
-
 import org.xml.sax.ContentHandler;
-import org.xml.sax.ext.DeclHandler;
 import org.xml.sax.ext.LexicalHandler;
 
 

@@ -55,9 +55,6 @@ package javax.xml.transform;
 
 import java.util.Properties;
 
-import javax.xml.transform.TransformerException;
-
-
 /**
  * An object that implements this interface is the runtime representation of processed
  * transformation instructions.

@@ -53,11 +53,7 @@
  */
 package javax.xml.transform.sax;
 
-import java.util.Properties;
-
 import javax.xml.transform.Result;
-import javax.xml.transform.URIResolver;
-import javax.xml.transform.TransformerException;
 import javax.xml.transform.Transformer;
 
 import org.xml.sax.ContentHandler;

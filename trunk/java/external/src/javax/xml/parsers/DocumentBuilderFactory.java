@@ -55,15 +55,6 @@
 
 package javax.xml.parsers;
 
-import java.io.InputStream;
-import java.io.IOException;
-import java.io.File;
-import java.io.FileInputStream;
-
-import java.util.Properties;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-
 /**
  * Defines a factory API that enables applications to obtain a
  * parser that produces DOM object trees from XML documents.
