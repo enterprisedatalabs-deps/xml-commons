@@ -461,7 +461,7 @@ public class Catalog {
    * @param reader The CatalogReader to use.
    */
   public void addReader(String mimeType, CatalogReader reader) {
-    if (readerMap.contains(mimeType)) {
+    if (readerMap.containsKey(mimeType)) {
       Integer pos = (Integer) readerMap.get(mimeType);
       readerArr.set(pos.intValue(), reader);
     } else {
@@ -578,6 +578,7 @@ public class Catalog {
    */
   public void loadSystemCatalogs()
     throws MalformedURLException, IOException {
+
     Vector catalogs = catalogManager.getCatalogFiles();
     if (catalogs != null) {
       for (int count = 0; count < catalogs.size(); count++) {
