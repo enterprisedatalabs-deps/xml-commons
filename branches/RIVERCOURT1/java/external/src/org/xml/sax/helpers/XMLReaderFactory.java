@@ -3,7 +3,6 @@
 // Written by David Megginson
 // and by David Brownell
 // NO WARRANTY!  This class is in the Public Domain.
-
 // $Id$
 
 package org.xml.sax.helpers;
@@ -45,7 +44,7 @@ import org.xml.sax.SAXException;
  *
  * @since SAX 2.0
  * @author David Megginson, David Brownell
- * @version 2.0.1 (sax2r2)
+ * @version 2.0r2pre3
  */
 final public class XMLReaderFactory
 {
@@ -136,13 +135,11 @@ final public class XMLReaderFactory
 
 	// 3. Distro-specific fallback
 	if (className == null) {
-// BEGIN DISTRIBUTION-SPECIFIC
+        // modified by neilg in accordance with the "strong encouragement"
+        // provided to distributions which include parsers.
 
-	    // EXAMPLE:
-	    // className = "com.example.sax.XmlReader";
-	    // or a $JAVA_HOME/jre/lib/*properties setting...
+	    className = "org.apache.xerces.parsers.SAXParser";
 
-// END DISTRIBUTION-SPECIFIC
 	}
 	
 	// do we know the XMLReader implementation class yet?

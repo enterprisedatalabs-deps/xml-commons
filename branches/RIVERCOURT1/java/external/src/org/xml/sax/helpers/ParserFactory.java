@@ -44,7 +44,7 @@ import org.xml.sax.Parser;
  *             interface.
  * @since SAX 1.0
  * @author David Megginson
- * @version 2.0.1 (sax2r2)
+ * @version 2.0r2pre3
  */
 public class ParserFactory {
     

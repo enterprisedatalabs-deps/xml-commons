@@ -14,7 +14,7 @@ Specification-Title: Simple API for XML
 Specification-Vendor: David Megginson
 Specification-Version: 2.0
 Implementation-Title: org.xml.sax
-Implementation-Version: 2.0
+Implementation-Version: 2.0_ibm_1
 Implementation-Vendor: David Megginson
 Implementation-URL: http://www.megginson.com/SAX/index.html
 
@@ -34,7 +34,7 @@ Specification-Title: Java API for XML Processing
 Specification-Version: 1.1
 Specification-Vendor: Sun Microsystems Inc.
 Implementation-Title: javax.xml.transform
-Implementation-Version: 1.1.2
+Implementation-Version: 1.1.2_ibm_1
 Implementation-Vendor: Sun Microsystems Inc.
 Implementation-URL: http://java.sun.com/xml/jaxp.html
 
@@ -44,6 +44,6 @@ Specification-Title: Java API for XML Processing
 Specification-Version: 1.1
 Specification-Vendor: Sun Microsystems Inc.
 Implementation-Title: javax.xml.transform
-Implementation-Version: 1.1.2
+Implementation-Version: 1.1.2_ibm_1
 Implementation-Vendor: Sun Microsystems Inc.
 Implementation-URL: http://java.sun.com/xml/jaxp.html
