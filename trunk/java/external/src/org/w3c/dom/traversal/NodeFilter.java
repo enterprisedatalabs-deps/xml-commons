@@ -133,7 +133,7 @@ public interface NodeFilter {
      * <code>NodeIterator</code>; it is not normally called directly from 
      * user code. (Though you could do so if you wanted to use the same 
      * filter to guide your own application logic.)
-     * @param nThe node to check to see if it passes the filter or not.
+     * @param n The node to check to see if it passes the filter or not.
      * @return a constant to determine whether the node is accepted, 
      *   rejected, or skipped, as defined above.
      */

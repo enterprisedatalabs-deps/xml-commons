@@ -57,7 +57,7 @@ public interface MediaList {
 
     /**
      *  Deletes the medium indicated by <code>oldMedium</code> from the list. 
-     * @param oldMediumThe medium to delete in the media list.
+     * @param oldMedium The medium to delete in the media list.
      * @exception DOMException
      *    NO_MODIFICATION_ALLOWED_ERR: Raised if this list is readonly. 
      *   <br> NOT_FOUND_ERR: Raised if <code>oldMedium</code> is not in the 
@@ -69,7 +69,7 @@ public interface MediaList {
     /**
      *  Adds the medium <code>newMedium</code> to the end of the list. If the 
      * <code>newMedium</code> is already used, it is first removed. 
-     * @param newMediumThe new medium to add.
+     * @param newMedium The new medium to add.
      * @exception DOMException
      *    INVALID_CHARACTER_ERR: If the medium contains characters that are 
      *   invalid in the underlying style language. 

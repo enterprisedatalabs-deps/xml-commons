@@ -26,7 +26,11 @@ public interface DOMImplementation {
      *   specifications and listed in the  section. The name must be an XML 
      *   name. To avoid possible conflicts, as a convention, names referring 
      *   to features defined outside the DOM specification should be made 
-     *   unique.
+     *   unique by reversing the name of the Internet domain name of the 
+     *   person (or the organization that the person belongs to) who defines 
+     *   the feature, component by component, and using this as a prefix. 
+     *   For instance, the W3C SVG Working Group defines the feature 
+     *   "org.w3c.dom.svg".
      * @param version This is the version number of the feature to test. In 
      *   Level 2, the string can be either "2.0" or "1.0". If the version is 
      *   not specified, supporting any version of the feature causes the 
@@ -43,8 +47,9 @@ public interface DOMImplementation {
      * default attribute additions do not occur. It is expected that a 
      * future version of the DOM will provide a way for populating a 
      * <code>DocumentType</code>.
+     * <br>HTML-only DOM implementations do not need to implement this method.
      * @param qualifiedName The qualified name of the document type to be 
-     *   created.
+     *   created. 
      * @param publicId The external subset public identifier.
      * @param systemId The external subset system identifier.
      * @return A new <code>DocumentType</code> node with 
@@ -54,12 +59,6 @@ public interface DOMImplementation {
      *   contains an illegal character.
      *   <br>NAMESPACE_ERR: Raised if the <code>qualifiedName</code> is 
      *   malformed.
-     *   <br>NOT_SUPPORTED_ERR: May be raised by DOM implementations which do 
-     *   not support the <code>"XML"</code> feature, if they choose not to 
-     *   support this method. Other features introduced in the future, by 
-     *   the DOM WG or in extensions defined by other groups, may also 
-     *   demand support for this method; please consult the definition of 
-     *   the feature to see if it requires this method. 
      * @since DOM Level 2
      */
     public DocumentType createDocumentType(String qualifiedName, 
@@ -68,10 +67,10 @@ public interface DOMImplementation {
                                            throws DOMException;
 
     /**
-     * Creates a DOM Document object of the specified type with its document 
-     * element.
-     * @param namespaceURI The namespace URI of the document element to 
-     *   create.
+     * Creates an XML <code>Document</code> object of the specified type with 
+     * its document element. HTML-only DOM implementations do not need to 
+     * implement this method.
+     * @param namespaceURI The namespace URI of the document element to create.
      * @param qualifiedName The qualified name of the document element to be 
      *   created.
      * @param doctype The type of document to be created or <code>null</code>.
@@ -87,19 +86,10 @@ public interface DOMImplementation {
      *   <code>namespaceURI</code> is <code>null</code>, or if the 
      *   <code>qualifiedName</code> has a prefix that is "xml" and the 
      *   <code>namespaceURI</code> is different from "
-     *   http://www.w3.org/XML/1998/namespace" , or if the DOM 
-     *   implementation does not support the <code>"XML"</code> feature but 
-     *   a non-null namespace URI was provided, since namespaces were 
-     *   defined by XML.
+     *   http://www.w3.org/XML/1998/namespace" .
      *   <br>WRONG_DOCUMENT_ERR: Raised if <code>doctype</code> has already 
      *   been used with a different document or was created from a different 
      *   implementation.
-     *   <br>NOT_SUPPORTED_ERR: May be raised by DOM implementations which do 
-     *   not support the "XML" feature, if they choose not to support this 
-     *   method. Other features introduced in the future, by the DOM WG or 
-     *   in extensions defined by other groups, may also demand support for 
-     *   this method; please consult the definition of the feature to see if 
-     *   it requires this method. 
      * @since DOM Level 2
      */
     public Document createDocument(String namespaceURI, 
