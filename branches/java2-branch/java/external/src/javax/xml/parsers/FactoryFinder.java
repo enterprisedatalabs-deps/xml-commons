@@ -181,7 +181,7 @@ class FactoryFinder {
             cl = FactoryFinder.class.getClassLoader();
         }
 
-        dPrint("find factoryId=" + factoryId);
+        dPrint("find factoryId=" + factoryId + " using ClassLoader: " + cl);
 
         // Use the system property first
         try {
