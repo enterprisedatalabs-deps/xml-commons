@@ -749,7 +749,7 @@ public class Catalog {
     try {
       // tack on a basename because URLs point to files not dirs
       String userdir = fixSlashes(System.getProperty("user.dir"));
-      catalogCwd = new URL("file:///" + userdir + "/basename");
+      catalogCwd = new URL("file:" + userdir + "/basename");
     } catch (MalformedURLException e) {
       String userdir = fixSlashes(System.getProperty("user.dir"));
       Debug.message(1, "Malformed URL on cwd", userdir);
@@ -761,7 +761,7 @@ public class Catalog {
       base = new URL(catalogCwd, fixSlashes(fileName));
     } catch (MalformedURLException e) {
       try {
-	base = new URL("file:///" + fixSlashes(fileName));
+	base = new URL("file:" + fixSlashes(fileName));
       } catch (MalformedURLException e2) {
 	Debug.message(1, "Malformed URL on catalog filename",
 		      fixSlashes(fileName));
@@ -843,7 +843,7 @@ public class Catalog {
 	newbase = new URL(base, value);
       } catch (MalformedURLException e) {
 	try {
-	  newbase = new URL("file:///" + value);
+	  newbase = new URL("file:" + value);
 	} catch (MalformedURLException e2) {
 	  Debug.message(1, "Malformed URL on base", value);
 	  newbase = null;
