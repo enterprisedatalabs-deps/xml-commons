@@ -26,7 +26,7 @@
       <action context="build" dev="open">
         Establish efficient distribution mirrors
         and change the download link on the xml-commons website. See doc
-        <link href="http://cvs.apache.org/~bodewig/mirror.html">Making your downloads mirrorable</link>
+        <link href="http://cvs.apache.org/~bodewig/mirror.html">Making your downloads mirrorable</link> and the infrastructure@ list.
       </action>
       <action context="docs" dev="open">
         Fix broken links in resolver-article.xml ... only three, but important
@@ -59,9 +59,6 @@
       <action context="docs" dev="open">
         Replace the README file at
         <link href="http://xml.apache.org/commons/dist/">http://xml.apache.org/commons/dist/</link>
-      </action>
-      <action context="build" dev="open">
-        Move the distribution area to be more mirror-friendly (see infrastructure@ list)
       </action>
     </actions>
     <actions priority="low">
