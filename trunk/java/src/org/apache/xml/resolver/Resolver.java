@@ -197,9 +197,9 @@ public class Resolver extends Catalog {
       return resolved;
     }
 
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == RESOLVER) {
 	resolved = resolveExternalSystem(uri, e.getEntryArg(0));
 	if (resolved != null) {
@@ -254,9 +254,9 @@ public class Resolver extends Catalog {
       return resolved;
     }
 
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == RESOLVER) {
 	resolved = resolveExternalSystem(systemId, e.getEntryArg(0));
 	if (resolved != null) {
@@ -316,9 +316,9 @@ public class Resolver extends Catalog {
       return resolved;
     }
 
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == RESOLVER) {
 	if (systemId != null) {
 	  resolved = resolveExternalSystem(systemId,
@@ -557,9 +557,9 @@ public class Resolver extends Catalog {
 	Vector map = new Vector();
 	String osname = System.getProperty("os.name");
 	boolean windows = (osname.indexOf("Windows") >= 0);
-	Enumeration enum = catalogEntries.elements();
-	while (enum.hasMoreElements()) {
-	    CatalogEntry e = (CatalogEntry) enum.nextElement();
+	Enumeration en = catalogEntries.elements();
+	while (en.hasMoreElements()) {
+	    CatalogEntry e = (CatalogEntry) en.nextElement();
 	    if (e.getEntryType() == SYSTEM
 		&& (e.getEntryArg(0).equals(systemId)
 		    || (windows
@@ -585,9 +585,9 @@ public class Resolver extends Catalog {
 	Vector map = new Vector();
 	String osname = System.getProperty("os.name");
 	boolean windows = (osname.indexOf("Windows") >= 0);
-	Enumeration enum = catalogEntries.elements();
-	while (enum.hasMoreElements()) {
-	    CatalogEntry e = (CatalogEntry) enum.nextElement();
+	Enumeration en = catalogEntries.elements();
+	while (en.hasMoreElements()) {
+	    CatalogEntry e = (CatalogEntry) en.nextElement();
 	    if (e.getEntryType() == SYSTEM
 		&& (e.getEntryArg(1).equals(systemId)
 		    || (windows

@@ -486,9 +486,9 @@ public class Catalog {
       mapArr.add(null);
     }
 
-    Enumeration enum = readerMap.keys();
-    while (enum.hasMoreElements()) {
-      String mimeType = (String) enum.nextElement();
+    Enumeration en = readerMap.keys();
+    while (en.hasMoreElements()) {
+      String mimeType = (String) en.nextElement();
       Integer pos = (Integer) readerMap.get(mimeType);
       mapArr.set(pos.intValue(), mimeType);
     }
@@ -1152,9 +1152,9 @@ public class Catalog {
     }
 
     // Parse all the DELEGATE catalogs
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == DELEGATE_PUBLIC
 	  || e.getEntryType() == DELEGATE_SYSTEM
 	  || e.getEntryType() == DELEGATE_URI) {
@@ -1228,9 +1228,9 @@ public class Catalog {
 
     // If there's a DOCTYPE entry in this catalog, use it
     boolean over = default_override;
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == OVERRIDE) {
 	over = e.getEntryArg(0).equalsIgnoreCase("YES");
 	continue;
@@ -1266,9 +1266,9 @@ public class Catalog {
 
     catalogManager.debug.message(3, "resolveDocument");
 
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == DOCUMENT) {
 	return e.getEntryArg(1); //FIXME check this
       }
@@ -1341,9 +1341,9 @@ public class Catalog {
 
     // If there's a ENTITY entry in this catalog, use it
     boolean over = default_override;
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == OVERRIDE) {
 	over = e.getEntryArg(0).equalsIgnoreCase("YES");
 	continue;
@@ -1427,9 +1427,9 @@ public class Catalog {
 
     // If there's a NOTATION entry in this catalog, use it
     boolean over = default_override;
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == OVERRIDE) {
 	over = e.getEntryArg(0).equalsIgnoreCase("YES");
 	continue;
@@ -1586,9 +1586,9 @@ public class Catalog {
 
     // If there's a PUBLIC entry in this catalog, use it
     boolean over = default_override;
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == OVERRIDE) {
 	over = e.getEntryArg(0).equalsIgnoreCase("YES");
 	continue;
@@ -1604,10 +1604,10 @@ public class Catalog {
 
     // If there's a DELEGATE_PUBLIC entry in this catalog, use it
     over = default_override;
-    enum = catalogEntries.elements();
+    en = catalogEntries.elements();
     Vector delCats = new Vector();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == OVERRIDE) {
 	over = e.getEntryArg(0).equalsIgnoreCase("YES");
 	continue;
@@ -1626,21 +1626,21 @@ public class Catalog {
     }
 
     if (delCats.size() > 0) {
-      Enumeration enumCats = delCats.elements();
+      Enumeration enCats = delCats.elements();
 
       if (catalogManager.debug.getDebug() > 1) {
 	catalogManager.debug.message(2, "Switching to delegated catalog(s):");
-	while (enumCats.hasMoreElements()) {
-	  String delegatedCatalog = (String) enumCats.nextElement();
+	while (enCats.hasMoreElements()) {
+	  String delegatedCatalog = (String) enCats.nextElement();
 	  catalogManager.debug.message(2, "\t" + delegatedCatalog);
 	}
       }
 
       Catalog dcat = newCatalog();
 
-      enumCats = delCats.elements();
-      while (enumCats.hasMoreElements()) {
-	String delegatedCatalog = (String) enumCats.nextElement();
+      enCats = delCats.elements();
+      while (enCats.hasMoreElements()) {
+	String delegatedCatalog = (String) enCats.nextElement();
 	dcat.parseCatalog(delegatedCatalog);
       }
 
@@ -1712,9 +1712,9 @@ public class Catalog {
 
     String osname = System.getProperty("os.name");
     boolean windows = (osname.indexOf("Windows") >= 0);
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == SYSTEM
 	  && (e.getEntryArg(0).equals(systemId)
 	      || (windows
@@ -1724,11 +1724,11 @@ public class Catalog {
     }
 
     // If there's a REWRITE_SYSTEM entry in this catalog, use it
-    enum = catalogEntries.elements();
+    en = catalogEntries.elements();
     String startString = null;
     String prefix = null;
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
 
       if (e.getEntryType() == REWRITE_SYSTEM) {
 	String p = (String) e.getEntryArg(0);
@@ -1750,10 +1750,10 @@ public class Catalog {
     }
 
     // If there's a DELEGATE_SYSTEM entry in this catalog, use it
-    enum = catalogEntries.elements();
+    en = catalogEntries.elements();
     Vector delCats = new Vector();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
 
       if (e.getEntryType() == DELEGATE_SYSTEM) {
 	String p = (String) e.getEntryArg(0);
@@ -1767,21 +1767,21 @@ public class Catalog {
     }
 
     if (delCats.size() > 0) {
-      Enumeration enumCats = delCats.elements();
+      Enumeration enCats = delCats.elements();
 
       if (catalogManager.debug.getDebug() > 1) {
 	catalogManager.debug.message(2, "Switching to delegated catalog(s):");
-	while (enumCats.hasMoreElements()) {
-	  String delegatedCatalog = (String) enumCats.nextElement();
+	while (enCats.hasMoreElements()) {
+	  String delegatedCatalog = (String) enCats.nextElement();
 	  catalogManager.debug.message(2, "\t" + delegatedCatalog);
 	}
       }
 
       Catalog dcat = newCatalog();
 
-      enumCats = delCats.elements();
-      while (enumCats.hasMoreElements()) {
-	String delegatedCatalog = (String) enumCats.nextElement();
+      enCats = delCats.elements();
+      while (enCats.hasMoreElements()) {
+	String delegatedCatalog = (String) enCats.nextElement();
 	dcat.parseCatalog(delegatedCatalog);
       }
 
@@ -1846,9 +1846,9 @@ public class Catalog {
    */
   protected String resolveLocalURI(String uri)
     throws MalformedURLException, IOException {
-    Enumeration enum = catalogEntries.elements();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    Enumeration en = catalogEntries.elements();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == URI
 	  && (e.getEntryArg(0).equals(uri))) {
 	return e.getEntryArg(1);
@@ -1856,11 +1856,11 @@ public class Catalog {
     }
 
     // If there's a REWRITE_URI entry in this catalog, use it
-    enum = catalogEntries.elements();
+    en = catalogEntries.elements();
     String startString = null;
     String prefix = null;
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
 
       if (e.getEntryType() == REWRITE_URI) {
 	String p = (String) e.getEntryArg(0);
@@ -1882,10 +1882,10 @@ public class Catalog {
     }
 
     // If there's a DELEGATE_URI entry in this catalog, use it
-    enum = catalogEntries.elements();
+    en = catalogEntries.elements();
     Vector delCats = new Vector();
-    while (enum.hasMoreElements()) {
-      CatalogEntry e = (CatalogEntry) enum.nextElement();
+    while (en.hasMoreElements()) {
+      CatalogEntry e = (CatalogEntry) en.nextElement();
 
       if (e.getEntryType() == DELEGATE_URI) {
 	String p = (String) e.getEntryArg(0);
@@ -1899,21 +1899,21 @@ public class Catalog {
     }
 
     if (delCats.size() > 0) {
-      Enumeration enumCats = delCats.elements();
+      Enumeration enCats = delCats.elements();
 
       if (catalogManager.debug.getDebug() > 1) {
 	catalogManager.debug.message(2, "Switching to delegated catalog(s):");
-	while (enumCats.hasMoreElements()) {
-	  String delegatedCatalog = (String) enumCats.nextElement();
+	while (enCats.hasMoreElements()) {
+	  String delegatedCatalog = (String) enCats.nextElement();
 	  catalogManager.debug.message(2, "\t" + delegatedCatalog);
 	}
       }
 
       Catalog dcat = newCatalog();
 
-      enumCats = delCats.elements();
-      while (enumCats.hasMoreElements()) {
-	String delegatedCatalog = (String) enumCats.nextElement();
+      enCats = delCats.elements();
+      while (enCats.hasMoreElements()) {
+	String delegatedCatalog = (String) enCats.nextElement();
 	dcat.parseCatalog(delegatedCatalog);
       }
 
