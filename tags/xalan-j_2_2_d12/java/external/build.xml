@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<!-- 
+    @author David Megginson, david@megginson.com
+    @author shane_curcuru@lotus.com
+    @author Davanum Srinivas, dims@yaoo.com
+-->
+<project name="xml-commons" default="jar" basedir=".">
+
+  <property name="name" value="xml-commons"/>
+  <property name="version" value="1.0"/>
+  <property name="project.name" value="${name}-${version}"/> 
+
+  <property name="external-module" value="JAXP 1.1, DOM2, SAX2, SAX2-ext 1.0" />
+  <property name="src.dir" value="src" />
+  <property name="docs.dir" value="xdocs" />
+  <property name="build.dir" value="build" />
+  <property name="build.classes.dir" value="${build.dir}/classes" />
+  <property name="build.docs.dir" value="${build.dir}/docs" />
+  <property name="build.javadocs.dir" value="${build.docs.dir}/javadoc" />
+  <property name="api.jar.location" value="${build.dir}" />
+  <property name="api.jar.name" value="xml-apis.jar" />
+  <property name="api.jar" value="${api.jar.location}/${api.jar.name}" />
+
+  <target name="prepare" 
+    description="Create build output directories">
+    <mkdir dir="${build.classes.dir}" />
+    <mkdir dir="${build.docs.dir}" />
+    <mkdir dir="${build.javadocs.dir}" />
+  </target>
+
+  <target name="compile" depends="prepare"
+    description="Compile all classes">
+   <javac srcdir="${src.dir}" destdir="${build.classes.dir}" />
+  </target>
+
+  <target name="jar" depends="compile"
+    description="Jar all classes">
+    <jar jarfile="${api.jar}" basedir="${build.classes.dir}" />
+  </target>
+
+  <target name="javadoc" depends="prepare"
+    description="Build javadocs and copy doc over">
+    <javadoc packagenames="org.xml.sax.*,org.w3c.dom.*,javax.xml.parsers.*,javax.xml.transform.*"
+      sourcepath="${src.dir}" 
+      destdir="${build.javadocs.dir}" 
+      version="yes" 
+      windowtitle="${external-module}" 
+      doctitle="${external-module}"
+      bottom="This document is in the PUBLIC DOMAIN and comes with NO WARRANTY of any kind."
+    />
+    <!-- Just copy existing .html files over as well -->
+    <copy todir="${build.docs.dir}">
+      <fileset dir="${docs.dir}"/>
+    </copy>
+   </target>
+
+  <target name="exportsrc" depends="prepare"
+    description="Create a simple distribution of sources">
+    <!-- Note: this not a complete public distro layout yet! -sc -->
+
+    <patternset id="external-srcs" >
+    <!-- Relative to external/src, which is ${src.dir}  -->
+      <include name="org/"/>
+      <include name="javax/"/>
+    </patternset>
+
+    <tar tarfile="${build.dir}/${project.name}-src.tar" >
+      <tarfileset dir="${src.dir}">
+        <patternset refid="external-srcs"/>
+      </tarfileset>
+    </tar>
+    <gzip src="${build.dir}/${project.name}-src.tar" zipfile="${build.dir}/${project.name}-src.tar.gz"/>
+    <delete file="${build.dir}/${project.name}-src.tar" />
+  </target>
+
+  <target name="clean" 
+      description="Clean the output build area">
+    <delete file="${api.jar}"/>
+    <delete dir="${build.dir}"/>
+  </target>
+
+</project>
