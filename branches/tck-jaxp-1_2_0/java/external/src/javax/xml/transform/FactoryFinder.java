@@ -89,6 +89,11 @@ class FactoryFinder {
 
     /** Cache the timestamp of the jaxp.properties file, if used. */
     private static long lastModified = -1;
+    
+    /**
+     * Default columns per line.
+     */
+    private static final int DEFAULT_LINE_LENGTH = 80;
 
     // Define system property "jaxp.debug" to get output
     static {
@@ -360,9 +365,9 @@ class FactoryFinder {
         // jkesselm]
         BufferedReader rd;
         try {
-            rd = new BufferedReader(new InputStreamReader(is, "UTF-8"));
+            rd = new BufferedReader(new InputStreamReader(is, "UTF-8"), DEFAULT_LINE_LENGTH);
         } catch (java.io.UnsupportedEncodingException e) {
-            rd = new BufferedReader(new InputStreamReader(is));
+            rd = new BufferedReader(new InputStreamReader(is), DEFAULT_LINE_LENGTH);
         }
         
         String factoryClassName = null;
