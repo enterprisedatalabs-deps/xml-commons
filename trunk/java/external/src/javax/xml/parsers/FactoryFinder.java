@@ -209,7 +209,7 @@ class FactoryFinder {
             if( is!=null ) {
                 debugPrintln("found " + serviceId);
                 BufferedReader rd =
-                    new BufferedReader(new InputStreamReader(is));
+                    new BufferedReader(new InputStreamReader(is, "UTF-8"));
         
                 String factoryClassName = rd.readLine();
                 rd.close();
