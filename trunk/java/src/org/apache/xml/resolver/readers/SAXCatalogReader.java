@@ -67,15 +67,26 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.net.MalformedURLException;
 import java.net.UnknownHostException;
+
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParserFactory;
+import javax.xml.parsers.SAXParser;
+
+import org.xml.sax.AttributeList;
+import org.xml.sax.Attributes;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.DocumentHandler;
+import org.xml.sax.EntityResolver;
+import org.xml.sax.InputSource;
+import org.xml.sax.Locator;
+import org.xml.sax.Parser;
+import org.xml.sax.SAXException;
+
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.readers.CatalogReader;
 import org.apache.xml.resolver.helpers.Debug;
-
-import org.xml.sax.*;
-
-import javax.xml.parsers.*;
 
 /**
  * A SAX-based CatalogReader.
@@ -258,6 +269,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
 
     debug = catalog.getCatalogManager().debug;
+    EntityResolver bResolver = catalog.getCatalogManager().getBootstrapResolver();
 
     this.catalog = catalog;
 
@@ -266,10 +278,16 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
 	SAXParser parser = parserFactory.newSAXParser();
 	SAXParserHandler spHandler = new SAXParserHandler();
 	spHandler.setContentHandler(this);
+	if (bResolver != null) {
+	  spHandler.setEntityResolver(bResolver);
+	}
 	parser.parse(new InputSource(is), spHandler);
       } else {
 	Parser parser = (Parser) Class.forName(parserClass).newInstance();
 	parser.setDocumentHandler(this);
+	if (bResolver != null) {
+	  parser.setEntityResolver(bResolver);
+	}
 	parser.parse(new InputSource(is));
       }
     } catch (ClassNotFoundException cnfe) {

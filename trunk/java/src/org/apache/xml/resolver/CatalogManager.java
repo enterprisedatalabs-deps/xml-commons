@@ -59,13 +59,19 @@
 
 package org.apache.xml.resolver;
 
+import java.io.InputStream;
+
 import java.net.URL;
 import java.net.MalformedURLException;
 
-import java.io.*;
-import java.util.*;
+import java.util.MissingResourceException;
+import java.util.PropertyResourceBundle;
+import java.util.ResourceBundle;
+import java.util.StringTokenizer;
+import java.util.Vector;
 
 import org.apache.xml.resolver.helpers.Debug;
+import org.apache.xml.resolver.helpers.BootstrapResolver;
 import org.apache.xml.resolver.Catalog;
 
 /**
@@ -167,6 +173,9 @@ public class CatalogManager {
   /** A static CatalogManager instance for sharing */
   private static CatalogManager staticManager = new CatalogManager();
 
+  /** The bootstrap resolver to use when loading XML Catalogs. */
+  private BootstrapResolver bResolver = new BootstrapResolver();
+
   /** Flag to ignore missing property files and/or properties */
   private boolean ignoreMissingProperties
     = (System.getProperty(pIgnoreMissing) != null
@@ -253,6 +262,16 @@ public class CatalogManager {
     // read from the propertyFile for some other reason. That way, there's
     // no attempt to read from the file before the caller has had a chance
     // to avoid it.
+  }
+
+  /** Set the bootstrap resolver.*/
+  public void setBootstrapResolver(BootstrapResolver resolver) {
+    bResolver = resolver;
+  }
+
+  /** Get the bootstrap resolver.*/
+  public BootstrapResolver getBootstrapResolver() {
+    return bResolver;
   }
 
   /**
