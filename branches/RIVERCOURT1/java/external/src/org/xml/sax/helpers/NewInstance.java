@@ -42,13 +42,14 @@ class NewInstance {
         throws ClassNotFoundException, IllegalAccessException,
             InstantiationException
     {
-        Class driverClass;
-        if (classLoader == null) {
-            driverClass = Class.forName(className);
-        } else {
-            driverClass = classLoader.loadClass(className);
+        if (classLoader != null) {
+            try {
+                  return classLoader.loadClass(className).newInstance ();
+            } catch (ClassNotFoundException x) {
+                  // try again
+            }
         }
-        return driverClass.newInstance();
+        return Class.forName(className).newInstance();
     }
 
     /**
