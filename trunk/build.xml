@@ -53,10 +53,8 @@ just creates a distribution out of all of them.
           description="Calls all other java build files.">
     <ant dir="java" antfile="which.xml" target="all" >
     </ant>
-    <!-- Add in future contributions, like entity resolver, to 'jars' and 'clean' targets
     <ant dir="java" antfile="resolver.xml" target="all" >
     </ant>
-    -->
   </target>
 
   <target name="dist"
@@ -97,10 +95,8 @@ just creates a distribution out of all of them.
     </ant>
     <ant dir="java" antfile="which.xml" target="clean" >
     </ant>
-    <!-- Add in future contributions, like entity resolver, to 'jars' and 'clean' targets
     <ant dir="java" antfile="resolver.xml" target="clean" >
     </ant>
-    -->
   </target>
   
 </project>
