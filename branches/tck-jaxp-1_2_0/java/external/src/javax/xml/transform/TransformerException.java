@@ -28,6 +28,8 @@ import javax.xml.transform.SourceLocator;
  */
 public class TransformerException extends Exception {
 
+    static final long serialVersionUID = 975798773772956428L;
+
     /** Field locator specifies where the error occured */
     SourceLocator locator;
 
