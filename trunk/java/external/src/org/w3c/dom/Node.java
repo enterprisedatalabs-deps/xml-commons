@@ -261,7 +261,7 @@ public interface Node {
      * this node is a <code>Document</code> or a <code>DocumentType</code> 
      * which is not used with any <code>Document</code> yet, this is 
      * <code>null</code>.
-     * @version DOM Level 2
+     * @since DOM Level 2
      */
     public Document getOwnerDocument();
 
@@ -401,7 +401,7 @@ public interface Node {
      * <code>CDATASections</code>, the normalize operation alone may not be 
      * sufficient, since XPointers do not differentiate between 
      * <code>Text</code> nodes and <code>CDATASection</code> nodes.
-     * @version DOM Level 2
+     * @since DOM Level 2
      */
     public void normalize();
 

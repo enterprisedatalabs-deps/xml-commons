@@ -207,7 +207,7 @@ public abstract class Transformer {
      * namespace qualified, the property will be ignored.  In other words the
      * behaviour is not orthogonal with setOutputProperties.</p>
      *
-     * @returns A copy of the set of output properties in effect
+     * @return A copy of the set of output properties in effect
      * for the next transformation.
      *
      * @see javax.xml.transform.OutputKeys
