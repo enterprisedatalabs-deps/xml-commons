@@ -147,12 +147,12 @@ public class Which
      * @param options to apply like strict or verbose
      * @return status information from WhichConstant
      */
-    public int which(Hashtable hash, String projects, String options)
+    public static int which(Hashtable hash, String projects, String options)
     {
         if (null == hash)
             hash = new Hashtable();
 
-        getGeneralInfo(hash, optionsBuf.toString());
+        getGeneralInfo(hash, options);
 
         int status = getProjectsInfo(hash, projects, options);
 
@@ -169,7 +169,7 @@ public class Which
      * @param hash to put information in
      * @param projects to get information about
      */
-    public void getGeneralInfo(Hashtable hash, String options)
+    public static void getGeneralInfo(Hashtable hash, String options)
     {
 
         hash.put("Which" + WhichConstant.TAG_VERSION, getVersion());
@@ -200,7 +200,7 @@ public class Which
      * @param options to apply like strict or verbose
      * @return status information from WhichConstant
      */
-    public int getProjectsInfo(Hashtable hash, String projects,
+    public static int getProjectsInfo(Hashtable hash, String projects,
                                String options)
     {
 
