@@ -140,7 +140,7 @@ public abstract class TransformerFactory {
                 /* The default property name according to the JAXP spec */
                 "javax.xml.transform.TransformerFactory",
                 /* The fallback implementation class name */
-                "org.apache.xalan.processor.TransformerFactoryImpl");
+                null);
         } catch (FactoryFinder.ConfigurationError e) {
             throw new TransformerFactoryConfigurationError(e.getException(),
                                                            e.getMessage());
