@@ -135,11 +135,17 @@
         <patternset refid="licenses.asf"/>
       </tarfileset>
     </tar>
+    
+    <!-- Historically, this is the name of the tar file that's always
+         been used in Xalan.  Just copying it over, automatically.  -->
+    <copy file="${build.dir}/${name.external}-${impl.version}-src.tar" tofile="${build.dir}/xml-commons-src.tar"></copy>
 
     <!-- Xerces would like a zipped version instead for various reasons
         principally involving CVS limitations.  -->
     <gzip src="${build.dir}/${name.external}-${impl.version}-src.tar" zipfile="${build.dir}/${name.external}-${impl.version}-src.tar.gz"/>
     <delete file="${build.dir}/${name.external}-${impl.version}-src.tar" />
+    <gzip src="${build.dir}/xml-commons-src.tar" zipfile="${build.dir}/xml-commons-src.tar.gz"/>
+    <delete file="${build.dir}/xml-commons-src.tar" />
     <zip zipfile="${build.dir}/${name.external}-${impl.version}-src.zip" >
       <zipfileset dir="${src.dir}">
         <patternset refid="external-srcs"/>
