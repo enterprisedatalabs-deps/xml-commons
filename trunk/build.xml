@@ -72,7 +72,7 @@ just creates a distribution out of all of them.
 
     <!-- Copy pertinent top-level files -->
     <copy todir="${dist.dir}/${dist.basename}">
-      <fileset dir="." includes="README.html,build.xml"/>
+      <fileset dir="." includes="KEYS,README.html,build.xml"/>
     </copy>
 
     <tar tarfile="${dist.dir}/${dist.basename}.tar" >
