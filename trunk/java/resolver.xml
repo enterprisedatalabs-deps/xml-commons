@@ -226,8 +226,9 @@ Both ways have system-specific pathnames, so both may bust on your system.
 
     <!-- Copy pertinent top-level files and the .jar -->
     <copy todir="${build.dir}/${dist.basename}">
-      <fileset dir=".." includes="KEYS,README.txt,LICENSE.txt"/>
+      <fileset dir=".." includes="KEYS"/>
       <fileset dir="." includes="resolver.xml"/>
+      <fileset dir="src/org/apache/xml/resolver" includes="LICENSE.resolver.txt"/>
     </copy>
     <copy todir="${build.dir}/${dist.basename}" file="${resolver.jar}"/>
 

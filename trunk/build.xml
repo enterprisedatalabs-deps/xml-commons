@@ -38,11 +38,13 @@ just creates a distribution out of all of them.
   <!-- Overall distribution unit -->
   <property name="dist.basename" value="xml-commons-${version}"/> 
   <property name="dist.dir" value="${tmp.dir}/build"/>
+
   <property name="site.dir" value="${dist.dir}/site"/>
+  <property name="build.docs.content.dir" value="${dist.dir}/tmp/context/content"/>
 
   <!-- Public Targets -->
   <target name="all"
-          depends="site,jars,javadocs,dist"
+          depends="docs,jars,javadocs,dist"
           description="Default all target; calls every sub-build file directly.">
   </target>
 
@@ -101,6 +103,16 @@ just creates a distribution out of all of them.
     </ant>
     <ant dir="java" antfile="resolver.xml" target="clean" >
     </ant>
+  </target>
+
+  <target name="docs">
+    <!-- prepare some other docs -->
+    <copy todir="${build.docs.content.dir}/components">
+      <fileset dir="java/src/org/apache/xml/resolver" includes="LICENSE.resolver.txt"/>
+    </copy>  
+
+    <!-- call forrest to generate the docs -->
+    <ant target="site"/>
   </target>
 
   <target name="javadocs">
