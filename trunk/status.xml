@@ -28,10 +28,6 @@
         and change the download link on the xml-commons website. See doc
         <link href="http://cvs.apache.org/~bodewig/mirror.html">Making your downloads mirrorable</link> and the infrastructure@ list.
       </action>
-      <action context="docs" dev="open">
-        Fix broken links in resolver-article.xml ... only three, but important
-        ones: download, copyright, and apidocs.
-      </action>
       <action context="build" dev="open">
         Decide how to build separate distributable docs for each "component",
         and how they will also be published to xml-commons website
