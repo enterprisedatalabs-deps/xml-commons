@@ -55,17 +55,15 @@
 
 package javax.xml.transform;
 
-import java.io.InputStream;
-import java.io.IOException;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
+import java.io.IOException;
 
-import java.util.Properties;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-
-import java.lang.reflect.Method;
-import java.lang.reflect.InvocationTargetException;
+import java.util.Properties;
 
 /**
  * This class is duplicated for each JAXP subpackage so keep it in sync.
@@ -73,65 +71,69 @@ import java.lang.reflect.InvocationTargetException;
  * API.
  *
  * This code is designed to implement the JAXP 1.1 spec pluggability
- * feature and is designed to both compile and run on JDK version 1.1 and
- * later.  The code also runs both as part of an unbundled jar file and
- * when bundled as part of the JDK.
+ * feature.  The code runs both as part of an unbundled jar file and also
+ * when bundled as part of the JDK.  Ideally the code should both compile
+ * and run on JDK version 1.1 and later.  However, due to the complexities
+ * of invoking Java 2 security methods via reflection, this code will only
+ * compile on Java 2 although it will run under JDK 1.1 VMs.  As of 1may02
+ * this file is on a "java2-branch".
+ *
+ * @author Edwin Goei
  */
 class FactoryFinder {
-    /** Set to true for debugging */
-    private static final boolean debug = false;
+    /** Controls debugging output to stderr */
+    private static boolean debug;
 
-    private static void debugPrintln(String msg) {
+    // Define system property "jaxp.debug" to get output
+    static {
+        try {
+            String val =
+                SecuritySupport.getInstance().getSystemProperty("jaxp.debug");
+            // Allow simply setting the prop to turn on debug
+            debug = val != null && (! "false".equals(val));
+        } catch (SecurityException se) {
+            debug = false;
+        }
+    }
+
+    private static void dPrint(String msg) {
         if (debug) {
             System.err.println("JAXP: " + msg);
         }
     }
 
     /**
-     * Figure out which ClassLoader to use.  For JDK 1.2 and later use
-     * the context ClassLoader.
-     */           
-    private static ClassLoader findClassLoader()
-        throws ConfigurationError
-    {
-        Method m = null;
-
-        try {
-            m = Thread.class.getMethod("getContextClassLoader", null);
-        } catch (NoSuchMethodException e) {
-            // Assume that we are running JDK 1.1, use the current ClassLoader
-            debugPrintln("assuming JDK 1.1");
-            return FactoryFinder.class.getClassLoader();
-        }
-
-        try {
-            return (ClassLoader) m.invoke(Thread.currentThread(), null);
-        } catch (IllegalAccessException e) {
-            // assert(false)
-            throw new ConfigurationError("Unexpected IllegalAccessException",
-                                         e);
-        } catch (InvocationTargetException e) {
-            // assert(e.getTargetException() instanceof SecurityException)
-            throw new ConfigurationError("Unexpected InvocationTargetException",
-                                         e);
-        }
-    }
-
-    /**
-     * Create an instance of a class using the specified ClassLoader
+     * Create an instance of a class using the specified ClassLoader.
+     *
+     * @param className Name of the concrete class corresponding to the
+     * service provider
+     *
+     * @param cl ClassLoader to use to load the class, null means to use
+     * the bootstrap ClassLoader
      */
-    private static Object newInstance(String className,
-                                      ClassLoader classLoader)
+    private static Object newInstance(String className, ClassLoader cl)
         throws ConfigurationError
     {
+        // assert(className != null);
         try {
             Class spiClass;
-            if (classLoader == null) {
+            if (cl == null) {
+                // XXX Use the bootstrap ClassLoader.  There is no way to
+                // load a class using the bootstrap ClassLoader that works
+                // in both JDK 1.1 and Java 2.  However, this should still
+                // work b/c the following should be true:
+                //
+                // (cl == null) iff current ClassLoader == null
+                //
+                // Thus Class.forName(String) will use the current
+                // ClassLoader which will be the bootstrap ClassLoader.
                 spiClass = Class.forName(className);
             } else {
-                spiClass = classLoader.loadClass(className);
+                spiClass = cl.loadClass(className);
             }
-            return spiClass.newInstance();
+            Object instance = spiClass.newInstance();
+            dPrint("created new instance of " + spiClass);
+            return instance;
         } catch (ClassNotFoundException x) {
             throw new ConfigurationError(
                 "Provider " + className + " not found", x);
@@ -143,101 +145,117 @@ class FactoryFinder {
     }
 
     /**
-     * Finds the implementation Class object in the specified order.  Main
-     * entry point.
-     * @return Class object of factory, never null
+     * Main entry point.  Finds and creates a new instance of a concrete
+     * factory implementation in the specified order as stated in the JAXP
+     * spec.  This code attempts to find a factory implementation in
+     * serveral locations.  If one fails, the next one is tried.  To be
+     * more robust, this occurs even if a SecurityException is thrown, but
+     * perhaps it may be better to propogate the SecurityException instead,
+     * so SecurityException-s are not masked.
      *
-     * @param factoryId             Name of the factory to find, same as
-     *                              a property name
-     * @param fallbackClassName     Implementation class name, if nothing else
-     *                              is found.  Use null to mean no fallback.
+     * @return A new instance of the concrete factory class, never null
      *
-     * @exception FactoryFinder.ConfigurationError
+     * @param factoryId
+     *        Name of the factory to find, same as a property name
+     *
+     * @param fallbackClassName
+     *        Implementation class name, if nothing else is found.  Use
+     *        null to mean not to use a fallback.
+     *
+     * @throws FactoryFinder.ConfigurationError
+     *         If a factory instance cannot be returned
      *
      * Package private so this code can be shared.
      */
     static Object find(String factoryId, String fallbackClassName)
         throws ConfigurationError
     {
-        debugPrintln("debug is on");
+        SecuritySupport ss = SecuritySupport.getInstance();
 
-        ClassLoader classLoader = findClassLoader();
+        // Figure out which ClassLoader to use for loading the SPI class
+        // and resources.  First try the Context ClassLoader then the
+        // current ClassLoader.
+        ClassLoader cl = ss.getContextClassLoader();
+        if (cl == null) {
+            // Use the current ClassLoader
+            cl = FactoryFinder.class.getClassLoader();
+        }
+
+        dPrint("find factoryId=" + factoryId);
 
         // Use the system property first
         try {
-            String systemProp =
-                System.getProperty( factoryId );
-            if( systemProp!=null) {
-                debugPrintln("found system property " + systemProp);
-                return newInstance(systemProp, classLoader);
+            String systemProp = ss.getSystemProperty(factoryId);
+            if (systemProp != null) {
+                dPrint("found system property, value=" + systemProp);
+                return newInstance(systemProp, cl);
             }
         } catch (SecurityException se) {
+            // Ignore and continue w/ next location
         }
 
-        // try to read from $java.home/lib/xml.properties
+        // Try to read from $java.home/lib/jaxp.properties
         try {
-            String javah=System.getProperty( "java.home" );
+            String javah = ss.getSystemProperty("java.home");
             String configFile = javah + File.separator +
                 "lib" + File.separator + "jaxp.properties";
-            File f=new File( configFile );
-            if( f.exists()) {
-                Properties props=new Properties();
-                props.load( new FileInputStream(f));
-                String factoryClassName = props.getProperty(factoryId);
-                debugPrintln("found java.home property " + factoryClassName);
-                return newInstance(factoryClassName, classLoader);
+            FileInputStream fis = ss.getFileInputStream(new File(configFile));
+            Properties props = new Properties();
+            props.load(fis);
+            String factoryClassName = props.getProperty(factoryId);
+            if (factoryClassName != null) {
+                dPrint("found in jaxp.properties, value=" + factoryClassName);
+                return newInstance(factoryClassName, cl);
             }
-        } catch(Exception ex ) {
-            if( debug ) ex.printStackTrace();
+        } catch (Exception x) {
+            // assert(x instanceof FileNotFoundException
+            //        || x instanceof SecurityException)
+            // In both cases, ignore and continue w/ next location
         }
 
-        String serviceId = "META-INF/services/" + factoryId;
-        // try to find services in CLASSPATH
-        try {
-            InputStream is=null;
-            if (classLoader == null) {
-                is=ClassLoader.getSystemResourceAsStream( serviceId );
-            } else {
-                is=classLoader.getResourceAsStream( serviceId );
+        // Try to find service provider in CLASSPATH
+        final String serviceId = "META-INF/services/" + factoryId;
+        InputStream is = ss.getResourceAsStream(cl, serviceId);
+        if (is != null) {
+            dPrint("found resource=" + serviceId);
+
+            // Read the service provider name in UTF-8 as specified in
+            // the jar spec.  Unfortunately this fails in Microsoft
+            // VJ++, which does not implement the UTF-8
+            // encoding. Theoretically, we should simply let it fail in
+            // that case, since the JVM is obviously broken if it
+            // doesn't support such a basic standard.  But since there
+            // are still some users attempting to use VJ++ for
+            // development, we have dropped in a fallback which makes a
+            // second attempt using the platform's default encoding. In
+            // VJ++ this is apparently ASCII, which is a subset of
+            // UTF-8... and since the strings we'll be reading here are
+            // also primarily limited to the 7-bit ASCII range (at
+            // least, in English versions), this should work well
+            // enough to keep us on the air until we're ready to
+            // officially decommit from VJ++. [Edited comment from
+            // jkesselm]
+            BufferedReader rd;
+            try {
+                rd = new BufferedReader(new InputStreamReader(is, "UTF-8"));
+            } catch (java.io.UnsupportedEncodingException e) {
+                rd = new BufferedReader(new InputStreamReader(is));
             }
         
-            if( is!=null ) {
-                debugPrintln("found " + serviceId);
-
-                // Read the service provider name in UTF-8 as specified in
-                // the jar spec.  Unfortunately this fails in Microsoft
-                // VJ++, which does not implement the UTF-8
-                // encoding. Theoretically, we should simply let it fail in
-                // that case, since the JVM is obviously broken if it
-                // doesn't support such a basic standard.  But since there
-                // are still some users attempting to use VJ++ for
-                // development, we have dropped in a fallback which makes a
-                // second attempt using the platform's default encoding. In
-                // VJ++ this is apparently ASCII, which is a subset of
-                // UTF-8... and since the strings we'll be reading here are
-                // also primarily limited to the 7-bit ASCII range (at
-                // least, in English versions), this should work well
-                // enough to keep us on the air until we're ready to
-                // officially decommit from VJ++. [Edited comment from
-                // jkesselm]
-                BufferedReader rd;
-                try {
-                    rd = new BufferedReader(new InputStreamReader(is, "UTF-8"));
-                } catch (java.io.UnsupportedEncodingException e) {
-                    rd = new BufferedReader(new InputStreamReader(is));
-                }
-        
-                String factoryClassName = rd.readLine();
+            String factoryClassName = null;
+            try {
+                factoryClassName = rd.readLine();
                 rd.close();
-
-                if (factoryClassName != null &&
-                    ! "".equals(factoryClassName)) {
-                    debugPrintln("loaded from services: " + factoryClassName);
-                    return newInstance(factoryClassName, classLoader);
-                }
+            } catch (IOException x) {
+                // Ignore and continue w/ next location
             }
-        } catch( Exception ex ) {
-            if( debug ) ex.printStackTrace();
+
+            if (factoryClassName != null &&
+                ! "".equals(factoryClassName)) {
+                dPrint("found in resource, value="
+                       + factoryClassName);
+                return newInstance(factoryClassName, cl);
+            }
         }
 
         if (fallbackClassName == null) {
@@ -245,8 +263,8 @@ class FactoryFinder {
                 "Provider for " + factoryId + " cannot be found", null);
         }
 
-        debugPrintln("loaded from fallback value: " + fallbackClassName);
-        return newInstance(fallbackClassName, classLoader);
+        dPrint("using fallback, value=" + fallbackClassName);
+        return newInstance(fallbackClassName, cl);
     }
 
     static class ConfigurationError extends Error {

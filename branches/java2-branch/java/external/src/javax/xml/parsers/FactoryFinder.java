@@ -63,13 +63,7 @@ import java.io.IOException;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.security.AccessController;
-import java.security.PrivilegedAction;
-import java.security.PrivilegedExceptionAction;
 import java.util.Properties;
-
-import java.lang.reflect.Method;
-import java.lang.reflect.InvocationTargetException;
 
 /**
  * This class is duplicated for each JAXP subpackage so keep it in sync.
@@ -77,12 +71,14 @@ import java.lang.reflect.InvocationTargetException;
  * API.
  *
  * This code is designed to implement the JAXP 1.1 spec pluggability
- * feature and is designed to both compile and run on JDK version 1.1 and
- * later.  The code also runs both as part of an unbundled jar file and
- * when bundled as part of the JDK.  Note: due to the complexities of
- * invoking Java 2 security methods via reflection, this code will only
- * compile and run on Java 2 so as of 1may02 this file is on a
- * "java2-branch".
+ * feature.  The code runs both as part of an unbundled jar file and also
+ * when bundled as part of the JDK.  Ideally the code should both compile
+ * and run on JDK version 1.1 and later.  However, due to the complexities
+ * of invoking Java 2 security methods via reflection, this code will only
+ * compile on Java 2 although it will run under JDK 1.1 VMs.  As of 1may02
+ * this file is on a "java2-branch".
+ *
+ * @author Edwin Goei
  */
 class FactoryFinder {
     /** Controls debugging output to stderr */
@@ -91,8 +87,10 @@ class FactoryFinder {
     // Define system property "jaxp.debug" to get output
     static {
         try {
-            debug = AccessController.doPrivileged(
-                new GetPropertyAction("jaxp.debug")) != null;
+            String val =
+                SecuritySupport.getInstance().getSystemProperty("jaxp.debug");
+            // Allow simply setting the prop to turn on debug
+            debug = val != null && (! "false".equals(val));
         } catch (SecurityException se) {
             debug = false;
         }
@@ -105,54 +103,33 @@ class FactoryFinder {
     }
 
     /**
-     * Figure out which ClassLoader to use.  For JDK 1.2 and later use
-     * the context ClassLoader.  This allows the same code to run when
-     * bundled as part of J2SE or installed as an optional package as well
-     * as on the application classpath.
+     * Create an instance of a class using the specified ClassLoader.
      *
-     * @return  The appropriate ClassLoader or null, which means to use the
-     *          "system" ClassLoader.
-     */           
-    private static ClassLoader findClassLoader()
-        throws ConfigurationError
-    {
-        Method m = null;
-
-        try {
-            m = Thread.class.getMethod("getContextClassLoader", null);
-        } catch (NoSuchMethodException e) {
-            // Assume that we are running JDK 1.1, use the current ClassLoader
-            dPrint("assuming JDK 1.1");
-            return FactoryFinder.class.getClassLoader();
-        }
-
-        try {
-            return (ClassLoader) m.invoke(Thread.currentThread(), null);
-        } catch (IllegalAccessException e) {
-            // assert(false)
-            throw new ConfigurationError("Unexpected IllegalAccessException",
-                                         e);
-        } catch (InvocationTargetException e) {
-            // assert(e.getTargetException() instanceof SecurityException)
-            throw new ConfigurationError("Unexpected InvocationTargetException",
-                                         e);
-        }
-    }
-
-    /**
-     * Create an instance of a class using the specified ClassLoader
+     * @param className Name of the concrete class corresponding to the
+     * service provider
+     *
+     * @param cl ClassLoader to use to load the class, null means to use
+     * the bootstrap ClassLoader
      */
-    private static Object newInstance(String className,
-                                      ClassLoader classLoader)
+    private static Object newInstance(String className, ClassLoader cl)
         throws ConfigurationError
     {
         // assert(className != null);
         try {
             Class spiClass;
-            if (classLoader == null) {
+            if (cl == null) {
+                // XXX Use the bootstrap ClassLoader.  There is no way to
+                // load a class using the bootstrap ClassLoader that works
+                // in both JDK 1.1 and Java 2.  However, this should still
+                // work b/c the following should be true:
+                //
+                // (cl == null) iff current ClassLoader == null
+                //
+                // Thus Class.forName(String) will use the current
+                // ClassLoader which will be the bootstrap ClassLoader.
                 spiClass = Class.forName(className);
             } else {
-                spiClass = classLoader.loadClass(className);
+                spiClass = cl.loadClass(className);
             }
             Object instance = spiClass.newInstance();
             dPrint("created new instance of " + spiClass);
@@ -193,17 +170,25 @@ class FactoryFinder {
     static Object find(String factoryId, String fallbackClassName)
         throws ConfigurationError
     {
-        final ClassLoader classLoader = findClassLoader();
+        SecuritySupport ss = SecuritySupport.getInstance();
+
+        // Figure out which ClassLoader to use for loading the SPI class
+        // and resources.  First try the Context ClassLoader then the
+        // current ClassLoader.
+        ClassLoader cl = ss.getContextClassLoader();
+        if (cl == null) {
+            // Use the current ClassLoader
+            cl = FactoryFinder.class.getClassLoader();
+        }
 
         dPrint("find factoryId=" + factoryId);
 
         // Use the system property first
         try {
-            String systemProp = (String)
-                AccessController.doPrivileged(new GetPropertyAction(factoryId));
+            String systemProp = ss.getSystemProperty(factoryId);
             if (systemProp != null) {
                 dPrint("found system property, value=" + systemProp);
-                return newInstance(systemProp, classLoader);
+                return newInstance(systemProp, cl);
             }
         } catch (SecurityException se) {
             // Ignore and continue w/ next location
@@ -211,23 +196,16 @@ class FactoryFinder {
 
         // Try to read from $java.home/lib/jaxp.properties
         try {
-            String javah = (String)AccessController.doPrivileged(
-                new GetPropertyAction("java.home"));
+            String javah = ss.getSystemProperty("java.home");
             String configFile = javah + File.separator +
                 "lib" + File.separator + "jaxp.properties";
-            final File f = new File(configFile);
-            FileInputStream fis = (FileInputStream)
-                AccessController.doPrivileged(new PrivilegedExceptionAction() {
-                    public Object run() throws FileNotFoundException {
-                        return new FileInputStream(f);
-                    }
-                });
+            FileInputStream fis = ss.getFileInputStream(new File(configFile));
             Properties props = new Properties();
             props.load(fis);
             String factoryClassName = props.getProperty(factoryId);
             if (factoryClassName != null) {
                 dPrint("found in jaxp.properties, value=" + factoryClassName);
-                return newInstance(factoryClassName, classLoader);
+                return newInstance(factoryClassName, cl);
             }
         } catch (Exception x) {
             // assert(x instanceof FileNotFoundException
@@ -237,19 +215,7 @@ class FactoryFinder {
 
         // Try to find service provider in CLASSPATH
         final String serviceId = "META-INF/services/" + factoryId;
-        InputStream is = (InputStream)
-            AccessController.doPrivileged(new PrivilegedAction() {
-                public Object run() {
-                    InputStream ris;
-                    if (classLoader == null) {
-                        ris = ClassLoader.getSystemResourceAsStream(serviceId);
-                    } else {
-                        ris = classLoader.getResourceAsStream(serviceId);
-                    }
-                    return ris;
-                }
-            });
-
+        InputStream is = ss.getResourceAsStream(cl, serviceId);
         if (is != null) {
             dPrint("found resource=" + serviceId);
 
@@ -288,7 +254,7 @@ class FactoryFinder {
                 ! "".equals(factoryClassName)) {
                 dPrint("found in resource, value="
                        + factoryClassName);
-                return newInstance(factoryClassName, classLoader);
+                return newInstance(factoryClassName, cl);
             }
         }
 
@@ -298,7 +264,7 @@ class FactoryFinder {
         }
 
         dPrint("using fallback, value=" + fallbackClassName);
-        return newInstance(fallbackClassName, classLoader);
+        return newInstance(fallbackClassName, cl);
     }
 
     static class ConfigurationError extends Error {
@@ -315,24 +281,6 @@ class FactoryFinder {
 
         Exception getException() {
             return exception;
-        }
-    }
-
-    private static class GetPropertyAction implements PrivilegedAction {
-        private String property;
-        private String value;
-
-        public GetPropertyAction(String prop) {
-            property = prop;
-        }
-
-        public Object run() {
-            value = System.getProperty(property);
-            return value;
-        }
-
-        public String getValue() {
-            return value;
         }
     }
 }
