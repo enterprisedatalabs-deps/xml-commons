@@ -7,10 +7,10 @@
 <project name="xml-commons-external" default="jar" >
 
   <!-- Name and version information -->
-  <property name="name.external" value="xml-apis"/>
-  <property name="impl.name" value="XmlCommons"/>
+  <property name="name.external" value="xml-commons-external"/>
+  <property name="impl.name" value="XmlCommonsExternal"/>
   <!-- If no external version is provided, don't use one -->
-  <property name="version" value=""/>
+  <property name="version" value="1.2.01"/>
   <property name="impl.version" value="${version}"/>
 
   <!-- Location of the system's temporary directory; all output sent here -->
@@ -24,13 +24,15 @@
   <property name="build.classes.dir" value="${build.dir}/classes" />
   <property name="build.docs.dir" value="${build.dir}/docs" />
   <property name="build.javadocs.dir" value="${build.docs.dir}/javadoc" />
-  <property name="external.javadoc.title" value="JAXP 1.1, DOM2, SAX2, SAX2-ext 1.0" />
+  <property name="external.javadoc.title" value="JAXP 1.2, DOM 2.0, SAX 2.01, SAX2-ext 1.0" />
+
+  <property name="dist.basename" value="${name.external}-${impl.version}" />
 
   <!-- Source constants and directories -->
   <property name="src.dir" value="src" />
   <property name="docs.dir" value="xdocs" />
   <property name="api.jar.location" value="${build.dir}" />
-  <property name="api.jar.name" value="${name.external}.jar" />
+  <property name="api.jar.name" value="xml-apis.jar" />
   <property name="api.jar" value="${api.jar.location}/${api.jar.name}" />
 
   <!-- License and readme files of various types -->
@@ -47,9 +49,15 @@
     <include name="LICENSE.txt" />
     <include name="README.txt" />
   </patternset>
+  <property name="keys.external.dir" value="."/>
+  <patternset id="keys.external">
+    <include name="KEYS" />
+  </patternset>  
+  
+  
 
-  <target name="all" depends="jar,javadoc,exportsrc"
-    description="Jar external classes, create javadoc, create sources.tar.gz">
+  <target name="all" depends="jar,javadoc,exportsrc,bin.distro"
+    description="Jar external classes, create javadoc, create sources.tar.gz, create binary.tar.gz">
   </target>
 
   <target name="prepare" 
@@ -58,6 +66,8 @@
     <mkdir dir="${build.classes.dir}" />
     <mkdir dir="${build.docs.dir}" />
     <mkdir dir="${build.javadocs.dir}" />
+    <filter token="java.version" value="${java.version}"/>
+    <filter token="java.vendor" value="${java.vendor}"/>    
     <filter token="impl.version" value="${impl.version}"/>
     <filter token="impl.name" value="${impl.name}"/>
     <copy file="${src.dir}/org/apache/xmlcommons/Version.src" 
@@ -136,16 +146,10 @@
       </tarfileset>
     </tar>
     
-    <!-- Historically, this is the name of the tar file that's always
-         been used in Xalan.  Just copying it over, automatically.  -->
-    <copy file="${build.dir}/${name.external}-${impl.version}-src.tar" tofile="${build.dir}/xml-commons-src.tar"></copy>
-
     <!-- Xerces would like a zipped version instead for various reasons
         principally involving CVS limitations.  -->
     <gzip src="${build.dir}/${name.external}-${impl.version}-src.tar" zipfile="${build.dir}/${name.external}-${impl.version}-src.tar.gz"/>
     <delete file="${build.dir}/${name.external}-${impl.version}-src.tar" />
-    <gzip src="${build.dir}/xml-commons-src.tar" zipfile="${build.dir}/xml-commons-src.tar.gz"/>
-    <delete file="${build.dir}/xml-commons-src.tar" />
     <zip zipfile="${build.dir}/${name.external}-${impl.version}-src.zip" >
       <zipfileset dir="${src.dir}">
         <patternset refid="external-srcs"/>
@@ -158,6 +162,46 @@
       </zipfileset>
       <zipfileset dir="${licenses.asf.dir}">
         <patternset refid="licenses.asf"/>
+      </zipfileset>
+    </zip>
+  </target>
+
+  <target name="bin.distro" depends="jar,javadoc"
+    description="Create a binary distribution for xml-common-external">
+
+    <mkdir dir="${build.dir}/${dist.basename}"/>
+    <mkdir dir="${build.dir}/${dist.basename}/docs"/>
+
+    <copy todir="${build.dir}/${dist.basename}/docs">
+      <fileset dir="${build.docs.dir}"/>
+    </copy>
+    <copy todir="${build.dir}/${dist.basename}">
+      <fileset dir="${build.dir}" includes="xml-apis.jar"/>
+      <fileset dir="${build.dir}" includes="manifest.commons"/>  
+    </copy>
+    <copy todir="${build.dir}/${dist.basename}">
+      <fileset dir="${licenses.external.dir}">
+        <patternset refid="licenses.external"/>
+      </fileset>
+      <fileset dir="${licenses.asf.dir}">
+        <patternset refid="licenses.asf"/>
+      </fileset>
+      <fileset dir="${keys.external.dir}">
+        <patternset refid="keys.external"/>
+      </fileset>      
+    </copy>
+
+    <tar tarfile="${build.dir}/${dist.basename}-bin.tar" >
+      <tarfileset dir="${build.dir}">
+        <include name="${dist.basename}/"/>
+      </tarfileset>
+    </tar>
+
+    <gzip src="${build.dir}/${dist.basename}-bin.tar" zipfile="${build.dir}/${dist.basename}-bin.tar.gz"/>
+    <delete file="${build.dir}/${dist.basename}-bin.tar" />
+    <zip zipfile="${build.dir}/${dist.basename}-bin.zip" >
+      <zipfileset dir="${build.dir}">
+        <include name="${dist.basename}/"/>
       </zipfileset>
     </zip>
   </target>
