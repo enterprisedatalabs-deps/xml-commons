@@ -67,7 +67,7 @@ import java.io.InputStream;
 import org.apache.xml.resolver.Catalog;
 
 /**
- * <p>The CatalogReader interface.</p>
+ * The CatalogReader interface.
  *
  * <p>The Catalog class requires that classes implement this interface
  * in order to be used to read catalogs. Examples of CatalogReaders
@@ -83,7 +83,7 @@ import org.apache.xml.resolver.Catalog;
  */
 public interface CatalogReader {
     /**
-     * <p>Read a catalog from a file</p>
+     * Read a catalog from a file.
      *
      * <p>This class reads a catalog from a URL.</p>
      *
@@ -101,7 +101,7 @@ public interface CatalogReader {
       throws MalformedURLException, IOException, CatalogException;
 
     /**
-     * <p>Read a catalog from an input stream</p>
+     * Read a catalog from an input stream.
      *
      * <p>This class reads a catalog from an input stream.</p>
      *

@@ -60,7 +60,7 @@
 package org.apache.xml.resolver.helpers;
 
 /**
- * <p>Static debugging/messaging class for Catalogs.</p>
+ * Static debugging/messaging class for Catalogs.
  *
  * <p>This class defines a set of static methods that can be called
  * to produce debugging messages. Messages have an associated "debug
@@ -91,7 +91,7 @@ public class Debug {
   }
 
   /**
-   * <p>Print debug message (if the debug level is high enough).</p>
+   * Print debug message (if the debug level is high enough).
    *
    * <p>Prints "the message"</p>
    *
@@ -108,7 +108,7 @@ public class Debug {
   }
 
   /**
-   * <p>Print debug message (if the debug level is high enough).</p>
+   * Print debug message (if the debug level is high enough).
    *
    * <p>Prints "the message: spec"</p>
    *
@@ -126,7 +126,7 @@ public class Debug {
   }
 
   /**
-   * <p>Print debug message (if the debug level is high enough).</p>
+   * Print debug message (if the debug level is high enough).
    *
    * <p>Prints "the message: spec1" and "spec2" indented on the next line.</p>
    *

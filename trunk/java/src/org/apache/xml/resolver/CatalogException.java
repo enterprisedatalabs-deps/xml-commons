@@ -60,7 +60,7 @@
 package org.apache.xml.resolver;
 
 /**
- * <p>Signal Catalog exception.</p>
+ * Signal Catalog exception.
  *
  * <p>This exception is thrown if an error occurs loading a
  * catalog file.</p>

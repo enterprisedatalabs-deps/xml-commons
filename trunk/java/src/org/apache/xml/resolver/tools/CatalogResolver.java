@@ -75,7 +75,7 @@ import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 
 /**
- * <p>A SAX EntityResolver/JAXP URIResolver that uses catalogs.</p>
+ * A SAX EntityResolver/JAXP URIResolver that uses catalogs.
  *
  * <p>This class implements both a SAX EntityResolver and a JAXP URIResolver.
  * </p>
@@ -133,8 +133,8 @@ public class CatalogResolver implements EntityResolver, URIResolver {
   }
 
   /**
-   * <p>Implements the guts of the <code>resolveEntity</code> method
-   * for the SAX interface.</p>
+   * Implements the guts of the <code>resolveEntity</code> method
+   * for the SAX interface.
    *
    * <p>Presented with an optional public identifier and a system
    * identifier, this function attempts to locate a mapping in the
@@ -196,8 +196,8 @@ public class CatalogResolver implements EntityResolver, URIResolver {
   }
 
   /**
-   * <p>Implements the <code>resolveEntity</code> method
-   * for the SAX interface.</p>
+   * Implements the <code>resolveEntity</code> method
+   * for the SAX interface.
    *
    * <p>Presented with an optional public identifier and a system
    * identifier, this function attempts to locate a mapping in the

@@ -60,7 +60,7 @@
 package org.apache.xml.resolver.helpers;
 
 /**
- * <p>Static methods for dealing with public identifiers.</p>
+ * Static methods for dealing with public identifiers.
  *
  * <p>This class defines a set of static methods that can be called
  * to handle public identifiers.</p>
@@ -74,7 +74,7 @@ public abstract class PublicId {
   protected PublicId() { }
 
   /**
-   * <p>Normalize a public identifier.</p>
+   * Normalize a public identifier.
    *
    * <p>Public identifiers must be normalized according to the following
    * rules before comparisons between them can be made:</p>
@@ -110,7 +110,7 @@ public abstract class PublicId {
   }
 
   /**
-   * <p>Encode a public identifier as a "publicid" URN.</p>
+   * Encode a public identifier as a "publicid" URN.
    *
    * <p>This method is declared static so that other classes
    * can use it directly.</p>
@@ -138,7 +138,7 @@ public abstract class PublicId {
   }
 
   /**
-   * <p>Decode a "publicid" URN into a public identifier.</p>
+   * Decode a "publicid" URN into a public identifier.
    *
    * <p>This method is declared static so that other classes
    * can use it directly.</p>
@@ -172,7 +172,7 @@ public abstract class PublicId {
     }
 
   /**
-   * <p>Replace one string with another.</p>
+   * Replace one string with another.
    *
    */
   private static String stringReplace(String str,

@@ -73,7 +73,7 @@ import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 
 /**
- * <p>A SAX XMLFilter that performs catalog-based entity resolution.</p>
+ * A SAX XMLFilter that performs catalog-based entity resolution.
  *
  * <p>This class implements a SAX XMLFilter that performs entity resolution
  * using the CatalogResolver. The actual, underlying parser is obtained
@@ -89,19 +89,20 @@ import org.apache.xml.resolver.CatalogManager;
  * @version 1.0
  */
 public class ResolvingXMLFilter extends XMLFilterImpl {
-  /** Suppress explanatory message?
+  /**
+   * Suppress explanatory message?
    *
    * @see #parse(InputSource)
    */
   public static boolean suppressExplanation = false;
 
-  /** The manager for the underlying resolver */
+  /** The manager for the underlying resolver. */
   private CatalogManager catalogManager = CatalogManager.getStaticManager();
 
-  /** The underlying catalog resolver */
+  /** The underlying catalog resolver. */
   private CatalogResolver catalogResolver = null;
 
-  /** A separate resolver for oasis-xml-pi catalogs */
+  /** A separate resolver for oasis-xml-pi catalogs. */
   private CatalogResolver piCatalogResolver = null;
 
   /** Are we in the prolog? Is an oasis-xml-catalog PI valid now? */
@@ -113,26 +114,26 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
   /** The base URI of the input document, if known. */
   private URL baseURL = null;
 
-  /** Construct an empty XML Filter with no parent */
+  /** Construct an empty XML Filter with no parent. */
   public ResolvingXMLFilter() {
     super();
     catalogResolver = new CatalogResolver(catalogManager);
   }
 
-  /** Construct an XML filter with the specified parent */
+  /** Construct an XML filter with the specified parent. */
   public ResolvingXMLFilter(XMLReader parent) {
     super(parent);
     catalogResolver = new CatalogResolver(catalogManager);
   }
 
-  /** Construct an XML filter with the specified parent */
+  /** Construct an XML filter with the specified parent. */
   public ResolvingXMLFilter(CatalogManager manager) {
     super();
     catalogManager = manager;
     catalogResolver = new CatalogResolver(catalogManager);
   }
 
-  /** Construct an XML filter with the specified parent */
+  /** Construct an XML filter with the specified parent. */
   public ResolvingXMLFilter(XMLReader parent, CatalogManager manager) {
     super(parent);
     catalogManager = manager;
@@ -140,14 +141,14 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
   }
 
   /**
-   * <p>Provide accessto the underlying Catalog</p>
+   * Provide accessto the underlying Catalog.
    */
   public Catalog getCatalog() {
     return catalogResolver.getCatalog();
   }
 
   /**
-   * <p>SAX XMLReader API</p>
+   * SAX XMLReader API.
    *
    * <p>Note that the JAXP 1.1ea2 parser crashes with an InternalError if
    * it encounters a system identifier that appears to be a relative URI
@@ -181,7 +182,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     }
   }
 
-  /** SAX XMLReader API
+  /** SAX XMLReader API.
    *
    * @see #parse(InputSource)
    */
@@ -200,9 +201,9 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
   }
 
   /**
-   * <p>Implements the <code>resolveEntity</code> method
+   * Implements the <code>resolveEntity</code> method
    * for the SAX interface, using an underlying CatalogResolver
-   * to do the real work.</p>
+   * to do the real work.
    */
   public InputSource resolveEntity (String publicId, String systemId) {
     allowXMLCatalogPI = false;
@@ -242,7 +243,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     }
   }
 
-  /** SAX DTDHandler API
+  /** SAX DTDHandler API.
    *
    * <p>Captured here only to detect the end of the prolog so that
    * we can ignore subsequent oasis-xml-catalog PIs. Otherwise
@@ -254,7 +255,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     super.notationDecl(name,publicId,systemId);
   }
 
-  /** SAX DTDHandler API
+  /** SAX DTDHandler API.
    *
    * <p>Captured here only to detect the end of the prolog so that
    * we can ignore subsequent oasis-xml-catalog PIs. Otherwise
@@ -269,7 +270,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     super.unparsedEntityDecl (name, publicId, systemId, notationName);
   }
 
-  /** SAX ContentHandler API
+  /** SAX ContentHandler API.
    *
    * <p>Captured here only to detect the end of the prolog so that
    * we can ignore subsequent oasis-xml-catalog PIs. Otherwise
@@ -282,7 +283,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     super.startElement(uri,localName,qName,atts);
   }
 
-  /** SAX ContentHandler API
+  /** SAX ContentHandler API.
    *
    * <p>Detect and use the oasis-xml-catalog PI if it occurs.</p>
    */
@@ -376,7 +377,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
     }
   }
 
-  /** Provide one possible explanation for an InternalError */
+  /** Provide one possible explanation for an InternalError. */
   private void explain(String systemId) {
     if (!suppressExplanation) {
       System.out.println("XMLReader probably encountered bad URI in " + systemId);

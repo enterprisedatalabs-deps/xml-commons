@@ -70,8 +70,8 @@ import org.xml.sax.*;
 import javax.xml.parsers.*;
 
 /**
- * <p>Parse "xcatalog" XML Catalog files, this is the XML Catalog format
- * developed by John Cowan and supported by Apache.</p>
+ * Parse "xcatalog" XML Catalog files, this is the XML Catalog format
+ * developed by John Cowan and supported by Apache.
  *
  * @see Catalog
  *
@@ -104,27 +104,27 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
   // ----------------------------------------------------------------------
   // Implement the SAX DocumentHandler interface
 
-  /** <p>The SAX <code>setDocumentLocator</code> method does nothing.</p> */
+  /** The SAX <code>setDocumentLocator</code> method does nothing. */
   public void setDocumentLocator (Locator locator) {
     return;
   }
 
-  /** <p>The SAX <code>startDocument</code> method does nothing.</p> */
+  /** The SAX <code>startDocument</code> method does nothing. */
   public void startDocument ()
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>endDocument</code> method does nothing.</p> */
+  /** The SAX <code>endDocument</code> method does nothing. */
   public void endDocument ()
     throws SAXException {
     return;
   }
 
   /**
-   * <p>The SAX <code>startElement</code> method recognizes elements
+   * The SAX <code>startElement</code> method recognizes elements
    * from the plain catalog format and instantiates CatalogEntry
-   * objects for them.</p>
+   * objects for them.
    *
    * @param namespaceURI The namespace name of the element.
    * @param localName The local name of the element.
@@ -197,7 +197,7 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
     }
     }
 
-    /** <p>The SAX <code>endElement</code> method does nothing.</p> */
+    /** The SAX <code>endElement</code> method does nothing. */
     public void endElement (String namespaceURI,
 			    String localName,
 			    String qName)
@@ -205,19 +205,19 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
       return;
     }
 
-  /** <p>The SAX <code>characters</code> method does nothing.</p> */
+  /** The SAX <code>characters</code> method does nothing. */
   public void characters (char ch[], int start, int length)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>ignorableWhitespace</code> method does nothing.</p> */
+  /** The SAX <code>ignorableWhitespace</code> method does nothing. */
   public void ignorableWhitespace (char ch[], int start, int length)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>processingInstruction</code> method does nothing.</p> */
+  /** The SAX <code>processingInstruction</code> method does nothing. */
   public void processingInstruction (String target, String data)
     throws SAXException {
     return;

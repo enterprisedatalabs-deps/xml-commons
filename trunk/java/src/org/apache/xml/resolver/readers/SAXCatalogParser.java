@@ -63,7 +63,7 @@ import org.apache.xml.resolver.Catalog;
 import org.xml.sax.*;
 
 /**
- * <p>The SAXCatalogParser interface.</p>
+ * The SAXCatalogParser interface.
  *
  * <p>This interface must be implemented in order for a class to
  * participate as a parser for the SAXCatalogReader.

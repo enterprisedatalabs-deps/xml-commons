@@ -63,7 +63,7 @@ import org.apache.xml.resolver.Catalog;
 import org.w3c.dom.Node;
 
 /**
- * <p>The DOMCatalogParser interface.</p>
+ * The DOMCatalogParser interface.
  *
  * <p>This interface must be implemented in order for a class to
  * participate as a parser for the DOMCatalogReader.
@@ -78,7 +78,7 @@ import org.w3c.dom.Node;
  */
 public interface DOMCatalogParser {
     /**
-     * <p>Parse a DOM node as a catalog entry</p>
+     * Parse a DOM node as a catalog entry.
      *
      * <p>This method is expected to analyze the specified node and
      * construct appropriate catalog entry(ies) from it.</p>

@@ -73,7 +73,7 @@ import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 
 /**
- * <p>A SAX Parser that performs catalog-based entity resolution.</p>
+ * A SAX Parser that performs catalog-based entity resolution.
  *
  * <p>This class implements a SAX Parser that performs entity resolution
  * using the CatalogResolver. The actual, underlying parser is obtained
@@ -104,25 +104,25 @@ public class ResolvingParser
    */
   public static boolean suppressExplanation = false;
 
-  /** The underlying parser */
+  /** The underlying parser. */
   private SAXParser saxParser = null;
 
-  /** The underlying reader */
+  /** The underlying reader. */
   private Parser parser = null;
 
-  /** The underlying DocumentHandler */
+  /** The underlying DocumentHandler. */
   private DocumentHandler documentHandler = null;
 
-  /** The underlying DTDHandler */
+  /** The underlying DTDHandler. */
   private DTDHandler dtdHandler = null;
 
-  /** The manager for the underlying resolver */
+  /** The manager for the underlying resolver. */
   private CatalogManager catalogManager = CatalogManager.getStaticManager();
 
-  /** The underlying catalog resolver */
+  /** The underlying catalog resolver. */
   private CatalogResolver catalogResolver = null;
 
-  /** A separate resolver for oasis-xml-pi catalogs */
+  /** A separate resolver for oasis-xml-pi catalogs. */
   private CatalogResolver piCatalogResolver = null;
 
   /** Are we in the prolog? Is an oasis-xml-catalog PI valid now? */
@@ -134,18 +134,18 @@ public class ResolvingParser
   /** The base URI of the input document, if known. */
   private URL baseURL = null;
 
-  /** Constructor */
+  /** Constructor. */
   public ResolvingParser() {
     initParser();
   }
 
-  /** Constructor */
+  /** Constructor. */
   public ResolvingParser(CatalogManager manager) {
     catalogManager = manager;
     initParser();
   }
 
-  /** Initialize the parser */
+  /** Initialize the parser. */
   private void initParser() {
     catalogResolver = new CatalogResolver(catalogManager);
 
@@ -163,13 +163,13 @@ public class ResolvingParser
     }
   }
 
-  /** Return the Catalog being used */
+  /** Return the Catalog being used. */
   public Catalog getCatalog() {
     return catalogResolver.getCatalog();
   }
 
   /**
-   * <p>SAX Parser API</p>
+   * SAX Parser API.
    *
    * <p>Note that the JAXP 1.1ea2 parser crashes with an InternalError if
    * it encounters a system identifier that appears to be a relative URI
@@ -201,7 +201,7 @@ public class ResolvingParser
     }
   }
 
-  /** SAX Parser API
+  /** SAX Parser API.
    *
    * @see #parse(InputSource)
    */
@@ -217,18 +217,18 @@ public class ResolvingParser
     }
   }
 
-  /** SAX Parser API */
+  /** SAX Parser API. */
   public void setDocumentHandler(DocumentHandler handler) {
     documentHandler = handler;
   }
 
-  /** SAX Parser API */
+  /** SAX Parser API. */
   public void setDTDHandler(DTDHandler handler) {
     dtdHandler = handler;
   }
 
   /**
-   * <p>SAX Parser API</p>
+   * SAX Parser API.
    *
    * <p>The purpose of this class is to implement an entity resolver.
    * Attempting to set a different one is pointless (and ignored).</p>
@@ -237,17 +237,17 @@ public class ResolvingParser
     // nop
   }
 
-  /** SAX Parser API */
+  /** SAX Parser API. */
   public void setErrorHandler(ErrorHandler handler) {
     parser.setErrorHandler(handler);
   }
 
-  /** SAX Parser API */
+  /** SAX Parser API. */
   public void setLocale(Locale locale) throws SAXException {
     parser.setLocale(locale);
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void characters(char[] ch, int start, int length)
     throws SAXException {
     if (documentHandler != null) {
@@ -255,21 +255,21 @@ public class ResolvingParser
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void endDocument() throws SAXException {
     if (documentHandler != null) {
       documentHandler.endDocument();
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void endElement(String name) throws SAXException {
     if (documentHandler != null) {
       documentHandler.endElement(name);
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void ignorableWhitespace(char[] ch, int start, int length)
     throws SAXException {
     if (documentHandler != null) {
@@ -277,7 +277,7 @@ public class ResolvingParser
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void processingInstruction(String target, String pidata)
     throws SAXException {
 
@@ -342,21 +342,21 @@ public class ResolvingParser
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void setDocumentLocator(Locator locator) {
     if (documentHandler != null) {
       documentHandler.setDocumentLocator(locator);
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void startDocument() throws SAXException {
     if (documentHandler != null) {
       documentHandler.startDocument();
     }
   }
 
-  /** SAX DocumentHandler API */
+  /** SAX DocumentHandler API. */
   public void startElement(String name, AttributeList atts)
     throws SAXException {
     allowXMLCatalogPI = false;
@@ -365,7 +365,7 @@ public class ResolvingParser
     }
   }
 
-  /** SAX DTDHandler API */
+  /** SAX DTDHandler API. */
   public void notationDecl (String name, String publicId, String systemId)
     throws SAXException {
     allowXMLCatalogPI = false;
@@ -374,7 +374,7 @@ public class ResolvingParser
     }
   }
 
-  /** SAX DTDHandler API */
+  /** SAX DTDHandler API. */
   public void unparsedEntityDecl (String name,
 				  String publicId,
 				  String systemId,
@@ -387,9 +387,9 @@ public class ResolvingParser
   }
 
   /**
-   * <p>Implements the <code>resolveEntity</code> method
+   * Implements the <code>resolveEntity</code> method
    * for the SAX interface, using an underlying CatalogResolver
-   * to do the real work.</p>
+   * to do the real work.
    */
   public InputSource resolveEntity (String publicId, String systemId) {
     allowXMLCatalogPI = false;
@@ -429,7 +429,7 @@ public class ResolvingParser
     }
   }
 
-  /** Setup for parsing */
+  /** Setup for parsing. */
   private void setupParse(String systemId) {
     allowXMLCatalogPI = true;
     parser.setEntityResolver(this);
@@ -463,7 +463,7 @@ public class ResolvingParser
     }
   }
 
-  /** Provide one possible explanation for an InternalError */
+  /** Provide one possible explanation for an InternalError. */
   private void explain(String systemId) {
     if (!suppressExplanation) {
       System.out.println("Parser probably encountered bad URI in " + systemId);

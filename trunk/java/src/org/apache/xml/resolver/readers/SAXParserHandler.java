@@ -65,7 +65,7 @@ import org.xml.sax.*;
 import org.xml.sax.helpers.*;
 
 /**
- * <p>An entity-resolving DefaultHandler</p>
+ * An entity-resolving DefaultHandler.
  *
  * <p>This class provides a SAXParser DefaultHandler that performs
  * entity resolution.

@@ -63,7 +63,7 @@ import java.util.Hashtable;
 import java.util.Vector;
 
 /**
- * <p>Represents a Catalog entry.</p>
+ * Represents a Catalog entry.
  *
  * <p>Instances of this class represent individual entries
  * in a Catalog.</p>
@@ -104,7 +104,7 @@ public class CatalogEntry {
   protected static Vector entryArgs = new Vector();
 
   /**
-   * <p>Adds a new catalog entry type.</p>
+   * Adds a new catalog entry type.
    *
    * @param name The name of the catalog entry type. This must be
    * unique among all types and is case-sensitive. (Adding a duplicate
@@ -123,7 +123,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Lookup an entry type</p>
+   * Lookup an entry type
    *
    * @param name The name of the catalog entry type.
    * @return The type of the catalog entry with the specified name.
@@ -146,7 +146,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Find out how many arguments an entry is required to have.</p>
+   * Find out how many arguments an entry is required to have.
    *
    * @param name The name of the catalog entry type.
    * @return The number of arguments that entry type is required to have.
@@ -159,7 +159,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Find out how many arguments an entry is required to have.</p>
+   * Find out how many arguments an entry is required to have.
    *
    * @param type A valid catalog entry type.
    * @return The number of arguments that entry type is required to have.
@@ -182,12 +182,12 @@ public class CatalogEntry {
   protected Vector args = null;
 
   /**
-   * <p>Null constructor; something for subclasses to call.</p>
+   * Null constructor; something for subclasses to call.
    */
   public CatalogEntry() {}
 
   /**
-   * <p>Construct a catalog entry of the specified type.</p>
+   * Construct a catalog entry of the specified type.
    *
    * @param name The name of the entry type
    * @param args A String Vector of arguments
@@ -220,7 +220,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Construct a catalog entry of the specified type.</p>
+   * Construct a catalog entry of the specified type.
    *
    * @param name The name of the entry type
    * @param args A String Vector of arguments
@@ -245,7 +245,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Get the entry type.</p>
+   * Get the entry type.
    *
    * @return The entry type of the CatalogEntry
    */
@@ -254,7 +254,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Get an entry argument.</p>
+   * Get an entry argument.
    *
    * @param argNum The argument number (arguments are numbered from 0).
    * @return The specified argument or null if an invalid argNum is
@@ -270,7 +270,7 @@ public class CatalogEntry {
   }
 
   /**
-   * <p>Set an entry argument.</p>
+   * Set an entry argument.
    *
    * <p>Catalogs sometimes need to adjust the catlog entry parameters,
    * for example to make a relative URI absolute with respect to the

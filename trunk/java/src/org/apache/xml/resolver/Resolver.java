@@ -73,8 +73,8 @@ import org.apache.xml.resolver.readers.TR9401CatalogReader;
 import javax.xml.parsers.SAXParserFactory;
 
 /**
- * <p>An extension to OASIS Open Catalog files, this class supports
- * suffix-based matching and an external RFC2483 resolver.</p>
+ * An extension to OASIS Open Catalog files, this class supports
+ * suffix-based matching and an external RFC2483 resolver.
  *
  * @see Catalog
  *
@@ -85,14 +85,14 @@ import javax.xml.parsers.SAXParserFactory;
  */
 public class Resolver extends Catalog {
   /**
-   * <p>The URISUFFIX Catalog Entry type.</p>
+   * The URISUFFIX Catalog Entry type.
    *
    * <p>URI suffix entries match URIs that end in a specified suffix.</p>
    */
   public static final int URISUFFIX = CatalogEntry.addEntryType("URISUFFIX", 2);
 
   /**
-   * <p>The SYSTEMSUFFIX Catalog Entry type.</p>
+   * The SYSTEMSUFFIX Catalog Entry type.
    *
    * <p>System suffix entries match system identifiers that end in a
    * specified suffix.</p>
@@ -100,14 +100,14 @@ public class Resolver extends Catalog {
   public static final int SYSTEMSUFFIX = CatalogEntry.addEntryType("SYSTEMSUFFIX", 2);
 
   /**
-   * <p>The RESOLVER Catalog Entry type.</p>
+   * The RESOLVER Catalog Entry type.
    *
    * <p>A hook for providing support for web-based backup resolvers.</p>
    */
   public static final int RESOLVER = CatalogEntry.addEntryType("RESOLVER", 1);
 
   /**
-   * <p>The SYSTEMREVERSE Catalog Entry type.</p>
+   * The SYSTEMREVERSE Catalog Entry type.
    *
    * <p>This is a bit of a hack. There's no actual SYSTEMREVERSE entry,
    * but this entry type is used to indicate that a reverse lookup is
@@ -118,7 +118,7 @@ public class Resolver extends Catalog {
     = CatalogEntry.addEntryType("SYSTEMREVERSE", 1);
 
   /**
-   * <p>Setup readers.</p>
+   * Setup readers.
    */
   public void setupReaders() {
     SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -141,7 +141,7 @@ public class Resolver extends Catalog {
   }
 
   /**
-   * <p>Cleanup and process a Catalog entry.</p>
+   * Cleanup and process a Catalog entry.
    *
    * <p>This method processes each Catalog entry, changing mapped
    * relative system identifiers into absolute ones (based on the current
@@ -173,7 +173,7 @@ public class Resolver extends Catalog {
   }
 
   /**
-   * <p>Return the applicable URI</p>
+   * Return the applicable URI.
    *
    * <p>If a URI entry exists in the Catalog
    * for the URI specified, return the mapped value.</p>
@@ -227,8 +227,8 @@ public class Resolver extends Catalog {
   }
 
   /**
-   * <p>Return the applicable SYSTEM system identifier, resorting
-   * to external RESOLVERs if necessary.</p>
+   * Return the applicable SYSTEM system identifier, resorting
+   * to external RESOLVERs if necessary.
    *
    * <p>If a SYSTEM entry exists in the Catalog
    * for the system ID specified, return the mapped value.</p>
@@ -283,8 +283,8 @@ public class Resolver extends Catalog {
   }
 
   /**
-   * <p>Return the applicable PUBLIC or SYSTEM identifier, resorting
-   * to external resolvers if necessary.</p>
+   * Return the applicable PUBLIC or SYSTEM identifier, resorting
+   * to external resolvers if necessary.
    *
    * <p>This method searches the Catalog and returns the system
    * identifier specified for the given system or
@@ -344,7 +344,7 @@ public class Resolver extends Catalog {
   }
 
     /**
-     * <p>Query an external RFC2483 resolver for a system identifier.</p>
+     * Query an external RFC2483 resolver for a system identifier.
      *
      * @param systemId The system ID to locate.
      * @param resolver The name of the resolver to use.
@@ -362,7 +362,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Query an external RFC2483 resolver for a public identifier.</p>
+     * Query an external RFC2483 resolver for a public identifier.
      *
      * @param publicId The system ID to locate.
      * @param resolver The name of the resolver to use.
@@ -380,7 +380,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Query an external RFC2483 resolver.</p>
+     * Query an external RFC2483 resolver.
      *
      * @param resolver The URL of the RFC2483 resolver.
      * @param command The command to send the resolver.
@@ -436,7 +436,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Append two vectors, returning the result.</p>
+     * Append two vectors, returning the result.
      *
      * @param vec The first vector
      * @param appvec The vector to be appended
@@ -452,7 +452,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Find the URNs for a given system identifier in all catalogs.</p>
+     * Find the URNs for a given system identifier in all catalogs.
      *
      * @param systemId The system ID to locate.
      *
@@ -478,7 +478,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Find the URN for a given system identifier.</p>
+     * Find the URN for a given system identifier.
      *
      * @param systemId The system ID to locate.
      *
@@ -495,7 +495,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Return the applicable SYSTEM system identifiers</p>
+     * Return the applicable SYSTEM system identifiers.
      *
      * <p>If one or more SYSTEM entries exists in the Catalog
      * for the system ID specified, return the mapped values.</p>
@@ -546,8 +546,8 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Return all applicable SYSTEM system identifiers in this
-     * catalog.</p>
+     * Return all applicable SYSTEM system identifiers in this
+     * catalog.
      *
      * <p>If one or more SYSTEM entries exists in the catalog file
      * for the system ID specified, return the mapped values.</p>
@@ -578,7 +578,7 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Find the URNs for a given system identifier in the current catalog.</p>
+     * Find the URNs for a given system identifier in the current catalog.
      *
      * @param systemId The system ID to locate.
      *
@@ -606,8 +606,8 @@ public class Resolver extends Catalog {
     }
 
     /**
-     * <p>Search the subordinate catalogs, in order, looking for all
-     * match.</p>
+     * Search the subordinate catalogs, in order, looking for all
+     * match.
      *
      * <p>This method searches the Catalog and returns all of the system
      * identifiers specified for the given entity type with the given

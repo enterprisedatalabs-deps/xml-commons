@@ -73,7 +73,7 @@ import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.readers.CatalogReader;
 
 /**
- * <p>Parses plain text Catalog files.</p>
+ * Parses plain text Catalog files.
  *
  * <p>This class reads plain text Open Catalog files.</p>
  *
@@ -107,7 +107,7 @@ public class TextCatalogReader implements CatalogReader {
   protected boolean caseSensitive = false;
 
   /**
-   * <p>Construct a CatalogReader object.</p>
+   * Construct a CatalogReader object.
    */
   public TextCatalogReader() { }
 
@@ -120,7 +120,7 @@ public class TextCatalogReader implements CatalogReader {
   }
 
   /**
-   * <p>Start parsing a text catalog file. The file is
+   * Start parsing a text catalog file. The file is
    * actually read and parsed
    * as needed by <code>nextEntry</code>.</p>
    *
@@ -209,7 +209,7 @@ public class TextCatalogReader implements CatalogReader {
   }
 
   /**
-     * <p>The destructor.</p>
+     * The destructor.
      *
      * <p>Makes sure the catalog file is closed.</p>
      */
@@ -227,7 +227,7 @@ public class TextCatalogReader implements CatalogReader {
   // -----------------------------------------------------------------
 
     /**
-     * <p>Return the next token in the catalog file.</p>
+     * Return the next token in the catalog file.
      *
      * @return The Catalog file token from the input stream.
      * @throws IOException If an error occurs reading from the stream.
@@ -307,7 +307,7 @@ public class TextCatalogReader implements CatalogReader {
   }
 
   /**
-     * <p>Return the next logical character from the input stream.</p>
+     * Return the next logical character from the input stream.
      *
      * @return The next (logical) character from the input stream. The
      * character may be buffered from a previous lookahead.

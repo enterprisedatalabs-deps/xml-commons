@@ -71,8 +71,8 @@ import org.xml.sax.*;
 import org.w3c.dom.*;
 
 /**
- * <p>Parse OASIS Entity Resolution Technical Committee 
- * XML Catalog files.</p>
+ * Parse OASIS Entity Resolution Technical Committee 
+ * XML Catalog files.
  *
  * @see Catalog
  *
@@ -109,9 +109,9 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
   }
 
   /**
-   * <p>Are we in an extension namespace?</p>
+   * Are we in an extension namespace?
    *
-   * @returns true if the current stack of open namespaces includes
+   * @return true if the current stack of open namespaces includes
    *               an extension namespace.
    */
   protected boolean inExtensionNamespace() {
@@ -134,12 +134,12 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
   // ----------------------------------------------------------------------
   // Implement the SAX ContentHandler interface
 
-  /** <p>The SAX <code>setDocumentLocator</code> method does nothing.</p> */
+  /** The SAX <code>setDocumentLocator</code> method does nothing. */
   public void setDocumentLocator (Locator locator) {
     return;
   }
 
-  /** <p>The SAX <code>startDocument</code> method does nothing.</p> */
+  /** The SAX <code>startDocument</code> method does nothing. */
   public void startDocument ()
     throws SAXException {
     baseURIStack.push(catalog.getCurrentBase());
@@ -147,16 +147,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
     return;
   }
 
-  /** <p>The SAX <code>endDocument</code> method does nothing.</p> */
+  /** The SAX <code>endDocument</code> method does nothing. */
   public void endDocument ()
     throws SAXException {
     return;
   }
 
   /**
-   * <p>The SAX <code>startElement</code> method recognizes elements
+   * The SAX <code>startElement</code> method recognizes elements
    * from the plain catalog format and instantiates CatalogEntry
-   * objects for them.</p>
+   * objects for them.
    *
    * @param namespaceURI The namespace name of the element.
    * @param localName The local name of the element.
@@ -449,7 +449,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
       && checkAttributes(atts, attName2);
   }
 
-  /** <p>The SAX <code>endElement</code> method does nothing.</p> */
+  /** The SAX <code>endElement</code> method does nothing. */
   public void endElement (String namespaceURI,
 			  String localName,
 			  String qName)
@@ -519,37 +519,37 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
     return;
   }
 
-  /** <p>The SAX <code>characters</code> method does nothing.</p> */
+  /** The SAX <code>characters</code> method does nothing. */
   public void characters (char ch[], int start, int length)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>ignorableWhitespace</code> method does nothing.</p> */
+  /** The SAX <code>ignorableWhitespace</code> method does nothing. */
   public void ignorableWhitespace (char ch[], int start, int length)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>processingInstruction</code> method does nothing.</p> */
+  /** The SAX <code>processingInstruction</code> method does nothing. */
   public void processingInstruction (String target, String data)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>skippedEntity</code> method does nothing.</p> */
+  /** The SAX <code>skippedEntity</code> method does nothing. */
   public void skippedEntity (String name)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>startPrefixMapping</code> method does nothing.</p> */
+  /** The SAX <code>startPrefixMapping</code> method does nothing. */
   public void startPrefixMapping(String prefix, String uri)
     throws SAXException {
     return;
   }
 
-  /** <p>The SAX <code>endPrefixMapping</code> method does nothing.</p> */
+  /** The SAX <code>endPrefixMapping</code> method does nothing. */
   public void endPrefixMapping(String prefix)
     throws SAXException {
     return;

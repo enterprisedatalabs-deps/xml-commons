@@ -79,7 +79,7 @@ import org.xml.sax.SAXException;
 import org.w3c.dom.*;
 
 /**
- * <p>A DOM-based CatalogReader</p>
+ * A DOM-based CatalogReader.
  *
  * <p>This class is used to read XML Catalogs using the DOM. This reader
  * has an advantage over the SAX-based reader that it can analyze the
@@ -111,7 +111,7 @@ import org.w3c.dom.*;
  */
 public class DOMCatalogReader implements CatalogReader {
   /**
-   * <p>Mapping table from QNames to CatalogParser classes.</p>
+   * Mapping table from QNames to CatalogParser classes.
    *
    * <p>Each key in this hash table has the form "elementname"
    * or "{namespaceuri}elementname". The former is used if the
@@ -120,7 +120,7 @@ public class DOMCatalogReader implements CatalogReader {
   protected Hashtable namespaceMap = new Hashtable();
 
   /**
-   * <p>Add a new parser to the reader.</p>
+   * Add a new parser to the reader.
    *
    * <p>This method associates the specified parserClass with the
    * namespaceURI/rootElement names specified.</p>
@@ -141,7 +141,7 @@ public class DOMCatalogReader implements CatalogReader {
   }
 
   /**
-   * <p>Get the name of the parser class for a given catalog type.</p>
+   * Get the name of the parser class for a given catalog type.
    *
    * <p>This method returns the parserClass associated with the
    * namespaceURI/rootElement names specified.</p>
@@ -160,12 +160,12 @@ public class DOMCatalogReader implements CatalogReader {
   }
 
   /**
-   * <p>Null constructor; something for subclasses to call.</p>
+   * Null constructor; something for subclasses to call.
    */
   public DOMCatalogReader() { }
 
   /**
-   * <p>Read a catalog from an input stream</p>
+   * Read a catalog from an input stream.
    *
    * <p>This class reads a catalog from an input stream:</p>
    *
@@ -259,7 +259,7 @@ public class DOMCatalogReader implements CatalogReader {
   }
 
   /**
-   * <p>Read the catalog behind the specified URL.</p>
+   * Read the catalog behind the specified URL.
    *
    * @see #readCatalog(Catalog, InputStream)
    *

@@ -78,7 +78,7 @@ import org.xml.sax.*;
 import javax.xml.parsers.*;
 
 /**
- * <p>A SAX-based CatalogReader</p>
+ * A SAX-based CatalogReader.
  *
  * <p>This class is used to read XML Catalogs using the SAX. This reader
  * has an advantage over the DOM-based reader in that it functions on
@@ -113,7 +113,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   protected String parserClass = null;
 
   /**
-     * <p>Mapping table from QNames to CatalogParser classes.</p>
+     * Mapping table from QNames to CatalogParser classes.
      *
      * <p>Each key in this hash table has the form "elementname"
      * or "{namespaceuri}elementname". The former is used if the
@@ -207,7 +207,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   }
 
   /**
-   * <p>Parse an XML Catalog file.</p>
+   * Parse an XML Catalog file.
    *
    * @param catalog The catalog to which this catalog file belongs
    * @param fileUrl The URL or filename of the catalog file to process
@@ -239,7 +239,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   }
 
   /**
-   * <p>Parse an XML Catalog stream.</p>
+   * Parse an XML Catalog stream.
    *
    * @param catalog The catalog to which this catalog file belongs
    * @param is The input stream from which the catalog will be read
@@ -301,21 +301,21 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   // ----------------------------------------------------------------------
   // Implement the SAX ContentHandler interface
 
-  /** <p>The SAX <code>setDocumentLocator</code> method. Does nothing.</p> */
+  /** The SAX <code>setDocumentLocator</code> method. Does nothing. */
   public void setDocumentLocator (Locator locator) {
     if (saxParser != null) {
       saxParser.setDocumentLocator(locator);
     }
   }
 
-  /** <p>The SAX <code>startDocument</code> method. Does nothing.</p> */
+  /** The SAX <code>startDocument</code> method. Does nothing. */
   public void startDocument () throws SAXException {
     saxParser = null;
     abandonHope = false;
     return;
   }
 
-  /** <p>The SAX <code>endDocument</code> method. Does nothing.</p> */
+  /** The SAX <code>endDocument</code> method. Does nothing. */
   public void endDocument ()throws SAXException {
     if (saxParser != null) {
       saxParser.endDocument();
@@ -323,7 +323,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   }
 
   /**
-   * <p>The SAX <code>startElement</code> method.</p> 
+   * The SAX <code>startElement</code> method.
    *
    * <p>The catalog parser is selected based on the namespace of the
    * first element encountered in the catalog.</p>
@@ -399,7 +399,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   }
 
   /**
-   * <p>The SAX2 <code>startElement</code> method.</p> 
+   * The SAX2 <code>startElement</code> method.
    *
    * <p>The catalog parser is selected based on the namespace of the
    * first element encountered in the catalog.</p>
@@ -459,14 +459,14 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>endElement</code> method. Does nothing.</p> */
+  /** The SAX <code>endElement</code> method. Does nothing. */
   public void endElement (String name) throws SAXException {
     if (saxParser != null) {
       saxParser.endElement(name);
     }
   }
 
-  /** <p>The SAX2 <code>endElement</code> method. Does nothing.</p> */
+  /** The SAX2 <code>endElement</code> method. Does nothing. */
   public void endElement (String namespaceURI,
 			  String localName,
 			  String qName) throws SAXException {
@@ -475,7 +475,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>characters</code> method. Does nothing.</p> */
+  /** The SAX <code>characters</code> method. Does nothing. */
   public void characters (char ch[], int start, int length)
     throws SAXException {
     if (saxParser != null) {
@@ -483,7 +483,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>ignorableWhitespace</code> method. Does nothing.</p> */
+  /** The SAX <code>ignorableWhitespace</code> method. Does nothing. */
   public void ignorableWhitespace (char ch[], int start, int length)
     throws SAXException {
     if (saxParser != null) {
@@ -491,7 +491,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>processingInstruction</code> method. Does nothing.</p> */
+  /** The SAX <code>processingInstruction</code> method. Does nothing. */
   public void processingInstruction (String target, String data)
     throws SAXException {
     if (saxParser != null) {
@@ -499,7 +499,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>startPrefixMapping</code> method. Does nothing.</p> */
+  /** The SAX <code>startPrefixMapping</code> method. Does nothing. */
   public void startPrefixMapping (String prefix, String uri)
     throws SAXException {
     if (saxParser != null) {
@@ -507,7 +507,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>endPrefixMapping</code> method. Does nothing.</p> */
+  /** The SAX <code>endPrefixMapping</code> method. Does nothing. */
   public void endPrefixMapping (String prefix)
     throws SAXException {
     if (saxParser != null) {
@@ -515,7 +515,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** <p>The SAX <code>skippedentity</code> method. Does nothing.</p> */
+  /** The SAX <code>skippedentity</code> method. Does nothing. */
   public void skippedEntity (String name)
     throws SAXException {
     if (saxParser != null) {

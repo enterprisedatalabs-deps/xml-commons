@@ -68,7 +68,7 @@ import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
 
 /**
- * <p>Parses OASIS Open Catalog files.</p>
+ * Parses OASIS Open Catalog files.
  *
  * <p>This class reads OASIS Open Catalog files, returning a stream
  * of tokens.</p>
@@ -91,9 +91,9 @@ import org.apache.xml.resolver.CatalogException;
 public class TR9401CatalogReader extends TextCatalogReader {
 
   /**
-   * <p>Start parsing an OASIS TR9401 Open Catalog file. The file is
+   * Start parsing an OASIS TR9401 Open Catalog file. The file is
    * actually read and parsed
-   * as needed by <code>nextEntry</code>.</p>
+   * as needed by <code>nextEntry</code>.
    *
    * <p>In a TR9401 Catalog the 'DELEGATE' entry delegates public
    * identifiers. There is no delegate entry for system identifiers

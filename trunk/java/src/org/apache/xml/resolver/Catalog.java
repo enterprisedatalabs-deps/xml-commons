@@ -78,7 +78,7 @@ import org.apache.xml.resolver.readers.OASISXMLCatalogReader;
 import javax.xml.parsers.SAXParserFactory;
 
 /**
- * <p>Represents OASIS Open Catalog files.</p>
+ * Represents OASIS Open Catalog files.
  *
  * <p>This class implements the semantics of OASIS Open Catalog files
  * (defined by
@@ -220,58 +220,58 @@ import javax.xml.parsers.SAXParserFactory;
  * Inc.</p>
  */
 public class Catalog {
-  /** The BASE Catalog Entry type */
+  /** The BASE Catalog Entry type. */
   public static final int BASE     = CatalogEntry.addEntryType("BASE", 1);
 
-  /** The CATALOG Catalog Entry type */
+  /** The CATALOG Catalog Entry type. */
   public static final int CATALOG  = CatalogEntry.addEntryType("CATALOG", 1);
 
-  /** The DOCUMENT Catalog Entry type */
+  /** The DOCUMENT Catalog Entry type. */
   public static final int DOCUMENT = CatalogEntry.addEntryType("DOCUMENT", 1);
 
-  /** The OVERRIDE Catalog Entry type */
+  /** The OVERRIDE Catalog Entry type. */
   public static final int OVERRIDE = CatalogEntry.addEntryType("OVERRIDE", 1);
 
-  /** The SGMLDECL Catalog Entry type */
+  /** The SGMLDECL Catalog Entry type. */
   public static final int SGMLDECL = CatalogEntry.addEntryType("SGMLDECL", 1);
 
-  /** The DELEGATE_PUBLIC Catalog Entry type */
+  /** The DELEGATE_PUBLIC Catalog Entry type. */
   public static final int DELEGATE_PUBLIC = CatalogEntry.addEntryType("DELEGATE_PUBLIC", 2);
 
-  /** The DELEGATE_SYSTEM Catalog Entry type */
+  /** The DELEGATE_SYSTEM Catalog Entry type. */
   public static final int DELEGATE_SYSTEM = CatalogEntry.addEntryType("DELEGATE_SYSTEM", 2);
 
-  /** The DELEGATE_URI Catalog Entry type */
+  /** The DELEGATE_URI Catalog Entry type. */
   public static final int DELEGATE_URI = CatalogEntry.addEntryType("DELEGATE_URI", 2);
 
-  /** The DOCTYPE Catalog Entry type */
+  /** The DOCTYPE Catalog Entry type. */
   public static final int DOCTYPE  = CatalogEntry.addEntryType("DOCTYPE", 2);
 
-  /** The DTDDECL Catalog Entry type */
+  /** The DTDDECL Catalog Entry type. */
   public static final int DTDDECL  = CatalogEntry.addEntryType("DTDDECL", 2);
 
-  /** The ENTITY Catalog Entry type */
+  /** The ENTITY Catalog Entry type. */
   public static final int ENTITY   = CatalogEntry.addEntryType("ENTITY", 2);
 
-  /** The LINKTYPE Catalog Entry type */
+  /** The LINKTYPE Catalog Entry type. */
   public static final int LINKTYPE = CatalogEntry.addEntryType("LINKTYPE", 2);
 
-  /** The NOTATION Catalog Entry type */
+  /** The NOTATION Catalog Entry type. */
   public static final int NOTATION = CatalogEntry.addEntryType("NOTATION", 2);
 
-  /** The PUBLIC Catalog Entry type */
+  /** The PUBLIC Catalog Entry type. */
   public static final int PUBLIC   = CatalogEntry.addEntryType("PUBLIC", 2);
 
-  /** The SYSTEM Catalog Entry type */
+  /** The SYSTEM Catalog Entry type. */
   public static final int SYSTEM   = CatalogEntry.addEntryType("SYSTEM", 2);
 
-  /** The URI Catalog Entry type */
+  /** The URI Catalog Entry type. */
   public static final int URI      = CatalogEntry.addEntryType("URI", 2);
 
-  /** The REWRITE_SYSTEM Catalog Entry type */
+  /** The REWRITE_SYSTEM Catalog Entry type. */
   public static final int REWRITE_SYSTEM = CatalogEntry.addEntryType("REWRITE_SYSTEM", 2);
 
-  /** The REWRITE_URI Catalog Entry type */
+  /** The REWRITE_URI Catalog Entry type. */
   public static final int REWRITE_URI = CatalogEntry.addEntryType("REWRITE_URI", 2);
 
   /**
@@ -289,11 +289,11 @@ public class Catalog {
   /** The default initial override setting. */
   protected boolean default_override = true;
 
-  /** The catalog manager in use for this instance */
+  /** The catalog manager in use for this instance. */
   protected CatalogManager catalogManager = CatalogManager.getStaticManager();
 
   /**
-   * <p>A vector of catalog files to be loaded.</p>
+   * A vector of catalog files to be loaded.
    *
    * <p>This list is initially established by
    * <code>loadSystemCatalogs</code> when
@@ -306,8 +306,8 @@ public class Catalog {
   protected Vector catalogFiles = new Vector();
 
   /**
-   * <p>A vector of catalog files constructed during processing of
-   * CATALOG entries in the current catalog.</p>
+   * A vector of catalog files constructed during processing of
+   * CATALOG entries in the current catalog.
    *
    * <p>This two-level system is actually necessary to correctly implement
    * the semantics of the CATALOG entry. If one catalog file includes
@@ -325,7 +325,7 @@ public class Catalog {
   protected Vector localCatalogFiles = new Vector();
 
   /**
-   * <p>A vector of Catalogs.</p>
+   * A vector of Catalogs.
    *
    * <p>The semantics of Catalog resolution are such that each
    * catalog is effectively a list of Catalogs (in other words,
@@ -344,8 +344,8 @@ public class Catalog {
   protected Vector catalogs = new Vector();
 
   /**
-   * <p>A vector of DELEGATE* Catalog entries constructed during
-   * processing of the Catalog.</p>
+   * A vector of DELEGATE* Catalog entries constructed during
+   * processing of the Catalog.
    *
    * <p>This two-level system has two purposes; first, it allows
    * us to sort the DELEGATE* entries by the length of the partial
@@ -361,7 +361,7 @@ public class Catalog {
   protected Vector localDelegate = new Vector();
 
   /**
-   * <p>A hash of CatalogReaders.</p>
+   * A hash of CatalogReaders.
    *
    * <p>This hash maps MIME types to elements in the readerArr
    * vector. This allows the Catalog to quickly locate the reader
@@ -370,7 +370,7 @@ public class Catalog {
   protected Hashtable readerMap = new Hashtable();
 
   /**
-   * <p>A vector of CatalogReaders.</p>
+   * A vector of CatalogReaders.
    *
    * <p>This vector contains all of the readers in the order that they
    * were added. In the event that a catalog is read from a file, where
@@ -380,7 +380,7 @@ public class Catalog {
   protected Vector readerArr = new Vector();
 
   /**
-   * <p>Constructs an empty Catalog.</p>
+   * Constructs an empty Catalog.
    *
    * <p>The constructor interrogates the relevant system properties
    * using the default (static) CatalogManager
@@ -391,7 +391,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Constructs an empty Catalog with a specific CatalogManager.</p>
+   * Constructs an empty Catalog with a specific CatalogManager.
    *
    * <p>The constructor interrogates the relevant system properties
    * using the specified Catalog Manager
@@ -418,7 +418,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Setup readers.</p>
+   * Setup readers.
    */
   public void setupReaders() {
     SAXParserFactory spf = SAXParserFactory.newInstance();
@@ -441,7 +441,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Add a new CatalogReader to the Catalog.</p>
+   * Add a new CatalogReader to the Catalog.
    *
    * <p>This method allows you to add a new CatalogReader to the
    * catalog. The reader will be associated with the specified mimeType.
@@ -472,7 +472,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Copies the reader list from the current Catalog to a new Catalog</p>
+   * Copies the reader list from the current Catalog to a new Catalog.
    *
    * <p>This method is used internally when constructing a new catalog.
    * It copies the current reader associations over to the new catalog.
@@ -506,7 +506,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Create a new Catalog object.</p>
+   * Create a new Catalog object.
    *
    * <p>This method constructs a new instance of the running Catalog
    * class (which might be a subtype of org.apache.xml.resolver.Catalog).
@@ -544,15 +544,15 @@ public class Catalog {
   }
 
   /**
-   * <p>Returns the current base URI.</p>
+   * Returns the current base URI.
    */
   public String getCurrentBase() {
     return base.toString();
   }
 
   /**
-   * <p>Returns the default override setting associated with this
-   * catalog.</p>
+   * Returns the default override setting associated with this
+   * catalog.
    *
    * <p>All catalog files loaded by this catalog will have the
    * initial override setting specified by this default.</p>
@@ -566,7 +566,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Load the system catalog files.</p>
+   * Load the system catalog files.
    *
    * <p>The method adds all of the
    * catalogs specified in the <tt>xml.catalog.files</tt> property
@@ -605,7 +605,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse a catalog file, augmenting internal data structures</p>
+   * Parse a catalog file, augmenting internal data structures.
    *
    * @param fileName The filename of the catalog file to process
    *
@@ -629,7 +629,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse a catalog file, augmenting internal data structures</p>
+   * Parse a catalog file, augmenting internal data structures.
    *
    * <p>Catalogs retrieved over the net may have an associated MIME type.
    * The MIME type can be used to select an appropriate reader.</p>
@@ -667,7 +667,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse a catalog document, augmenting internal data structures</p>
+   * Parse a catalog document, augmenting internal data structures.
    *
    * <p>This method supports catalog files stored in jar files: e.g.,
    * jar:file:///path/to/filename.jar!/path/to/catalog.xml". That URI
@@ -675,10 +675,11 @@ public class Catalog {
    * the parseCatalog(String) performs and passing it as an input stream
    * doesn't set the base URI appropriately.</p>
    *
+   * <p>Written by Stefan Wachter (2002-09-26)</p>
+   *
    * @param aUrl The URL of the catalog document to process
    *
    * @throws IOException Error reading catalog file.
-   * @author Stefan Wachter (2002-09-26)
    */
   public synchronized void parseCatalog(URL aUrl) throws IOException {
     catalogCwd = aUrl;
@@ -723,7 +724,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse all of the pending catalogs.</p>
+   * Parse all of the pending catalogs.
    *
    * <p>Catalogs may refer to other catalogs, this method parses
    * all of the currently pending catalog files.</p>
@@ -819,7 +820,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse a single catalog file, augmenting internal data structures</p>
+   * Parse a single catalog file, augmenting internal data structures.
    *
    * @param fileName The filename of the catalog file to process
    *
@@ -908,7 +909,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Cleanup and process a Catalog entry.</p>
+   * Cleanup and process a Catalog entry.
    *
    * <p>This method processes each Catalog entry, changing mapped
    * relative system identifiers into absolute ones (based on the current
@@ -1092,7 +1093,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Handle unknown CatalogEntry types.</p>
+   * Handle unknown CatalogEntry types.
    *
    * <p>This method exists to allow subclasses to deal with unknown
    * entry types.</p>
@@ -1105,7 +1106,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Parse all subordinate catalogs.</p>
+   * Parse all subordinate catalogs.
    *
    * <p>This method recursively parses all of the subordinate catalogs.
    * If this method does not throw an exception, you can be confident that
@@ -1167,7 +1168,7 @@ public class Catalog {
 
 
   /**
-   * <p>Return the applicable DOCTYPE system identifier.</p>
+   * Return the applicable DOCTYPE system identifier.
    *
    * @param entityName The name of the entity (element) for which
    * a doctype is required.
@@ -1253,7 +1254,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable DOCUMENT entry.</p>
+   * Return the applicable DOCUMENT entry.
    *
    * @return The system identifier to use for the doctype.
    *
@@ -1280,7 +1281,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable ENTITY system identifier.</p>
+   * Return the applicable ENTITY system identifier.
    *
    * @param entityName The name of the entity for which
    * a system identifier is required.
@@ -1366,7 +1367,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable NOTATION system identifier.</p>
+   * Return the applicable NOTATION system identifier.
    *
    * @param notationName The name of the notation for which
    * a doctype is required.
@@ -1452,7 +1453,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable PUBLIC or SYSTEM identifier.</p>
+   * Return the applicable PUBLIC or SYSTEM identifier.
    *
    * <p>This method searches the Catalog and returns the system
    * identifier specified for the given system or
@@ -1521,7 +1522,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable PUBLIC or SYSTEM identifier</p>
+   * Return the applicable PUBLIC or SYSTEM identifier.
    *
    * <p>This method searches the Catalog and returns the system
    * identifier specified for the given system or public identifiers.
@@ -1653,7 +1654,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable SYSTEM system identifier</p>
+   * Return the applicable SYSTEM system identifier.
    *
    * <p>If a SYSTEM entry exists in the Catalog
    * for the system ID specified, return the mapped value.</p>
@@ -1698,8 +1699,8 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable SYSTEM system identifier in this
-   * catalog.</p>
+   * Return the applicable SYSTEM system identifier in this
+   * catalog.
    *
    * <p>If a SYSTEM entry exists in the catalog file
    * for the system ID specified, return the mapped value.</p>
@@ -1793,7 +1794,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable URI</p>
+   * Return the applicable URI.
    *
    * <p>If a URI entry exists in the Catalog
    * for the URI specified, return the mapped value.</p>
@@ -1836,8 +1837,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Return the applicable URI in this
-   * catalog.</p>
+   * Return the applicable URI in this catalog.
    *
    * <p>If a URI entry exists in the catalog file
    * for the URI specified, return the mapped value.</p>
@@ -1926,8 +1926,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Search the subordinate catalogs, in order, looking for a
-   * match.</p>
+   * Search the subordinate catalogs, in order, looking for a match.
    *
    * <p>This method searches the Catalog and returns the system
    * identifier specified for the given entity type with the given
@@ -2019,8 +2018,8 @@ public class Catalog {
   // -----------------------------------------------------------------
 
   /**
-   * <p>Replace backslashes with forward slashes. (URLs always use
-   * forward slashes.)</p>
+   * Replace backslashes with forward slashes. (URLs always use
+   * forward slashes.)
    *
    * @param sysid The input system identifier.
    * @return The same system identifier with backslashes turned into
@@ -2031,8 +2030,8 @@ public class Catalog {
   }
 
   /**
-   * <p>Construct an absolute URI from a relative one, using the current
-   * base URI.</p>
+   * Construct an absolute URI from a relative one, using the current
+   * base URI.
    *
    * @param sysid The (possibly relative) system identifier
    * @return The system identifier made absolute with respect to the
@@ -2057,7 +2056,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Perform character normalization on a URI reference.</p>
+   * Perform character normalization on a URI reference.
    *
    * @param uriref The URI reference
    * @return The normalized URI reference.
@@ -2103,7 +2102,7 @@ public class Catalog {
   }
 
   /**
-   * <p>Perform %-encoding on a single byte.</p>
+   * Perform %-encoding on a single byte.
    *
    * @param b The 8-bit integer that represents th byte. (Bytes are signed
               but encoding needs to look at the bytes unsigned.)
@@ -2121,7 +2120,7 @@ public class Catalog {
   // -----------------------------------------------------------------
 
   /**
-   * <p>Add to the current list of delegated catalogs.</p>
+   * Add to the current list of delegated catalogs.
    *
    * <p>This method always constructs the {@link #localDelegate}
    * vector so that it is ordered by length of partial

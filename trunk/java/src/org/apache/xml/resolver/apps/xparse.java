@@ -75,7 +75,7 @@ import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.Debug;
 
 /**
- * <p>A simple command-line XML parsing application.</p>
+ * A simple command-line XML parsing application.
  *
  * <p>This class implements a simple command-line XML Parser. It's
  * just a little wrapper around the JAXP Parser with support for

@@ -66,7 +66,7 @@ import org.xml.sax.*;
 import org.xml.sax.helpers.*;
 
 /**
- * <p>An ErrorHandler for xparse.</p>
+ * An ErrorHandler for xparse.
  *
  * <p>This class is just the error handler for xparse.</p>
  *

@@ -77,7 +77,7 @@ import org.apache.xml.resolver.helpers.Debug;
 import org.apache.xml.resolver.tools.CatalogResolver;
 
 /**
- * <p>A simple command-line resolver.</p>
+ * A simple command-line resolver.
  *
  * <p>This class implements a simple command-line resolver. It takes
  * some parameters and passes them through the resolver, printing the

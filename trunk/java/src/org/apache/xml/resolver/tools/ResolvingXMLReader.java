@@ -66,7 +66,7 @@ import javax.xml.parsers.*;
 import org.apache.xml.resolver.*;
 
 /**
- * <p>A SAX XMLReader that performs catalog-based entity resolution.</p>
+ * A SAX XMLReader that performs catalog-based entity resolution.
  *
  * <p>This class implements a SAX XMLReader that performs entity resolution
  * using the CatalogResolver. The actual, underlying parser is obtained
@@ -83,7 +83,7 @@ import org.apache.xml.resolver.*;
  */
 public class ResolvingXMLReader extends ResolvingXMLFilter {
   /**
-   * <p>Construct a new reader from the JAXP factory</p>
+   * Construct a new reader from the JAXP factory.
    *
    * <p>In order to do its job, a ResolvingXMLReader must in fact be
    * a filter. So the only difference between this code and the filter
@@ -101,7 +101,7 @@ public class ResolvingXMLReader extends ResolvingXMLFilter {
   }
 
   /**
-   * <p>Construct a new reader from the JAXP factory</p>
+   * Construct a new reader from the JAXP factory.
    *
    * <p>In order to do its job, a ResolvingXMLReader must in fact be
    * a filter. So the only difference between this code and the filter

@@ -69,7 +69,7 @@ import org.apache.xml.resolver.helpers.Debug;
 import org.apache.xml.resolver.Catalog;
 
 /**
- * <p>CatalogManager provides an interface to the catalog properties.</p>
+ * CatalogManager provides an interface to the catalog properties.
  *
  * <p>Properties can come from two places: from system properties or
  * from a <i>CatalogManager.properties</i> file. This class provides a transparent
@@ -343,7 +343,7 @@ public class CatalogManager {
   /**
    * Obtain the verbosity setting from the properties.
    *
-   * @returns The verbosity level from the propertyFile or the
+   * @return The verbosity level from the propertyFile or the
    * defaultVerbosity.
    */
   private int queryVerbosity () {
@@ -399,7 +399,7 @@ public class CatalogManager {
   /**
    * Obtain the relativeCatalogs setting from the properties.
    *
-   * @returns The relativeCatalogs setting from the propertyFile or the
+   * @return The relativeCatalogs setting from the propertyFile or the
    * defaultRelativeCatalogs.
    */
   private boolean queryRelativeCatalogs () {
@@ -434,7 +434,7 @@ public class CatalogManager {
    * <p>In the properties, a value of 'yes', 'true', or '1' is considered
    * true, anything else is false.</p>
    *
-   * @returns The relativeCatalogs setting from the propertyFile or the
+   * @return The relativeCatalogs setting from the propertyFile or the
    * defaultRelativeCatalogs.
    */
   public boolean getRelativeCatalogs () {
@@ -448,7 +448,7 @@ public class CatalogManager {
   /**
    * Set the relativeCatalogs setting.
    *
-   * @returns The relativeCatalogs setting from the propertyFile or the
+   * @return The relativeCatalogs setting from the propertyFile or the
    * defaultRelativeCatalogs.
    *
    * @see #getRelativeCatalogs()
@@ -469,7 +469,7 @@ public class CatalogManager {
   /**
    * Obtain the list of catalog files from the properties.
    *
-   * @returns A semicolon delimited list of catlog file URIs
+   * @return A semicolon delimited list of catlog file URIs
    */
   private String queryCatalogFiles () {
     String catalogList = System.getProperty(pFiles);
@@ -498,7 +498,7 @@ public class CatalogManager {
   /**
    * Return the current list of catalog files.
    *
-   * @returns A vector of the catalog file names or null if no catalogs
+   * @return A vector of the catalog file names or null if no catalogs
    * are available in the properties.
    */
   public Vector getCatalogFiles() {
@@ -538,7 +538,7 @@ public class CatalogManager {
   /**
    * Return the current list of catalog files.
    *
-   * @returns A vector of the catalog file names or null if no catalogs
+   * @return A vector of the catalog file names or null if no catalogs
    * are available in the properties.
    *
    * @deprecated No longer static; use get/set methods.
@@ -553,7 +553,7 @@ public class CatalogManager {
    * <p>In the properties, a value of 'public' is true,
    * anything else is false.</p>
    *
-   * @returns True if prefer is public or the
+   * @return True if prefer is public or the
    * defaultPreferSetting.
    */
   private boolean queryPreferPublic () {
@@ -579,7 +579,7 @@ public class CatalogManager {
   /**
    * Return the current prefer public setting.
    *
-   * @returns True if public identifiers are preferred.
+   * @return True if public identifiers are preferred.
    */
   public boolean getPreferPublic () {
     if (preferPublic == null) {
@@ -591,7 +591,7 @@ public class CatalogManager {
   /**
    * Set the prefer public setting.
    *
-   * @returns True if public identifiers are preferred.
+   * @return True if public identifiers are preferred.
    */
   public void setPreferPublic (boolean preferPublic) {
     this.preferPublic = new Boolean(preferPublic);
@@ -600,7 +600,7 @@ public class CatalogManager {
   /**
    * Return the current prefer public setting.
    *
-   * @returns True if public identifiers are preferred.
+   * @return True if public identifiers are preferred.
    *
    * @deprecated No longer static; use get/set methods.
    */
@@ -614,7 +614,7 @@ public class CatalogManager {
    * <p>In the properties, a value of 'yes', 'true', or '1' is considered
    * true, anything else is false.</p>
    *
-   * @returns The static-catalog setting from the propertyFile or the
+   * @return The static-catalog setting from the propertyFile or the
    * defaultUseStaticCatalog.
    */
   private boolean queryUseStaticCatalog () {
@@ -745,7 +745,7 @@ public class CatalogManager {
    * <p>In the properties, a value of 'yes', 'true', or '1' is considered
    * true, anything else is false.</p>
    *
-   * @returns The oasisXMLCatalogPI setting from the propertyFile or the
+   * @return The oasisXMLCatalogPI setting from the propertyFile or the
    * defaultOasisXMLCatalogPI.
    */
   public boolean queryAllowOasisXMLCatalogPI () {
@@ -798,7 +798,7 @@ public class CatalogManager {
   }
 
   /**
-   * <p>Obtain the Catalog class name setting from the properties.</p>
+   * Obtain the Catalog class name setting from the properties.
    *
    */
   public String queryCatalogClassName () {

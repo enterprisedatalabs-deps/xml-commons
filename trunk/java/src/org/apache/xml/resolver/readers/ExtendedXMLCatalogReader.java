@@ -69,8 +69,8 @@ import org.xml.sax.*;
 import org.w3c.dom.*;
 
 /**
- * <p>Parse Extended OASIS Entity Resolution Technical Committee 
- * XML Catalog files.</p>
+ * Parse Extended OASIS Entity Resolution Technical Committee 
+ * XML Catalog files.
  *
  * @see Catalog
  *
@@ -84,9 +84,9 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
   public static final String extendedNamespaceName = "http://nwalsh.com/xcatalog/1.0";
 
   /**
-   * <p>The SAX <code>startElement</code> method recognizes elements
+   * The SAX <code>startElement</code> method recognizes elements
    * from the plain catalog format and instantiates CatalogEntry
-   * objects for them.</p>
+   * objects for them.
    *
    * @param namespaceURI The namespace name of the element.
    * @param localName The local name of the element.
@@ -180,7 +180,7 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
     }
   }
 
-  /** <p>The SAX <code>endElement</code> method does nothing.</p> */
+  /** The SAX <code>endElement</code> method does nothing. */
   public void endElement (String namespaceURI,
 			  String localName,
 			  String qName)

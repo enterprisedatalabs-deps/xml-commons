@@ -62,7 +62,7 @@ package org.apache.xml.resolver.helpers;
 import org.w3c.dom.*;
 
 /**
- * <p>Static Namespace query methods.</p>
+ * Static Namespace query methods.
  *
  * <p>This class defines a set of static methods that can be called
  * to analyze the namespace properties of DOM nodes.</p>
@@ -74,8 +74,8 @@ import org.w3c.dom.*;
  */
 public class Namespaces {
     /**
-     * <p>Returns the "prefix" part of a QName or the empty string (not
-     * null) if the name has no prefix.</p>
+     * Returns the "prefix" part of a QName or the empty string (not
+     * null) if the name has no prefix.
      *
      * @param element The QName of an element.
      * @return The prefix part of the element name.
@@ -92,8 +92,8 @@ public class Namespaces {
     }
 
     /**
-     * <p>Returns the "localname" part of a QName, which is the whole
-     * name if it has no prefix.</p>
+     * Returns the "localname" part of a QName, which is the whole
+     * name if it has no prefix.
      *
      * @param element The QName of an element.
      * @return The local part of a QName.
@@ -109,8 +109,8 @@ public class Namespaces {
     }
 
     /**
-     * <p>Returns the namespace URI for the specified prefix at the
-     * specified context node.</p>
+     * Returns the namespace URI for the specified prefix at the
+     * specified context node.
      *
      * @param node The context node.
      * @param prefix The prefix.
@@ -137,8 +137,8 @@ public class Namespaces {
     }
 
     /**
-     * <p>Returns the namespace URI for the namespace to which the
-     * element belongs.</p>
+     * Returns the namespace URI for the namespace to which the
+     * element belongs.
      *
      * @param element The element.
      * @return The namespace URI associated with the namespace of the
