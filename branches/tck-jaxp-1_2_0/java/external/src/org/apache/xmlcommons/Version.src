@@ -87,7 +87,7 @@ public class Version
    */
   public static String getProduct()
   {
-    return "XmlCommons";
+    return "@impl.name@";
   }
 
   /**
@@ -96,7 +96,7 @@ public class Version
    */
   public static String getVersionNum()
   {
-    return "1.0";
+    return "@impl.version@";
   }
 
   /**
