@@ -87,16 +87,16 @@
   <changes>
     <!-- Add new releases here -->
     <release version="xml-commons-1.0" date="not-yet-released">
+      <action type="add" context="docs" dev="crossley">
+        Published the new website. Hooray.
+      </action>
       <action type="add" context="docs" dev="crossley"
         due-to="Nicola Ken Barozzi" due-to-email="nicolaken@apache.org">
         Added the brilliant 
         <link href="http://nagoya.apache.org/eyebrowse/BrowseList?listName=commons-dev@xml.apache.org&amp;by=thread&amp;from=320776">xml-commons logo</link>.
       </action>
-      <action type="add" context="docs" dev="crossley"
-        due-to="Mark Diggory" due-to-email="mdiggory@latte.harvard.edu">
-        Annotated example CatalogManager.properties for Resolver
-        (see <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106273408211244">discussion</link>)
-        and new <link href="components/resolver/tips.html">Tips</link> page.
+      <action type="add" context="build" dev="crossley">
+        Added xml-commons/readme-build.txt to start to explain the build system.
       </action>
       <action type="update" context="docs" dev="crossley">
         Fixed some license issues in various areas.
@@ -104,10 +104,6 @@
       <action type="update" context="docs" dev="crossley">
         Improved the build process for docs and consistency between the
         website and the distribution. Integrated javadocs with website.
-      </action>
-      <action type="add" context="docs" dev="crossley">
-        Added experimental building of the Resolver component docs using
-        DocBook DTDs and XSL.
       </action>
       <action type="add" context="docs" dev="crossley">
         Added some ToDo items and noted some issues in 
@@ -127,13 +123,34 @@
     </release>
 
     <release version="xml-commons-resolver-1.1" date="not-yet-released">
-      <action type="add" context="docs" dev="ndw">
-        Added brief descriptions of new functionality to the
-        <link href="site:components/resolver/release-notes">release notes</link>.
+      <action type="add" context="docs" dev="crossley"
+        due-to="Mark Diggory" due-to-email="mdiggory@latte.harvard.edu">
+        Annotated example CatalogManager.properties for Resolver
+        (see <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106273408211244">discussion</link>)
+        and new <link href="components/resolver/tips.html">Tips</link> page.
       </action>
       <action type="add" context="docs" dev="crossley">
         Copied the docs built by forrest into the distribution and linked
         to javadocs.
+      </action>
+      <action type="add" context="docs" dev="ndw">
+        Added brief descriptions of the following new functionality to the
+        <link href="site:components/resolver/release-notes">release notes</link> ...
+      </action>
+      <action type="add" context="code" dev="ndw">
+        The <code>CatalogManager</code> class is no longer static. It is now
+        possible to instantiate several catalog managers and each manager
+        can manage several catalogs.
+      </action>
+      <action type="add" context="code" dev="ndw">
+        System catalogs are always loaded.
+      </action>
+      <action type="add" context="code" dev="ndw">
+        Tests/Examples available in the <code>tests/resolver/</code> directory.
+      </action>
+      <action type="add" context="code" dev="ndw">
+        Bootstrap resolver for loading catalog files. Avoids the Catch-22
+        of having to resolve the catalog.dtd before the resolver is in action.
       </action>
     </release>
 
