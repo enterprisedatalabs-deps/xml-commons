@@ -258,12 +258,16 @@ or to general&lt;at&gt;xml.apache.org
 <li>To send an email to commons-dev
 ... commons-dev&lt;at&gt;xml.apache.org</li>
 </ul>
+
+    <p>To help you keep up with the changes to the repository,
+      subscribe to ... commons-cvs&lt;at&gt;xml.apache.org
+    </p>
     </section>
 
     <anchor id="cvs"/>
     <section>
       <title>Where can I get the code/CVS?</title>
-<p>The xml-commons repository is available thru normal and anonymous CVS, or
+<p>The xml-commons repository is available through normal and anonymous CVS, or
 through this
 <link href="site:cvs">nifty web
 interface</link>.</p>
