@@ -62,10 +62,19 @@ import org.apache.env.WhichConstant;
 
 /**
  * Class finding service.  
- * This effectively replaces Class.forName() calls in this package.  
- * Similar to code in javax.xml.*.FactoryFinder.  Options included 
- * for future use; they could specify something like 
- * LOCAL_CLASSLOADER_ONLY for servlet environments, etc.
+ * 
+ * <p>This effectively replaces all Class.forName() calls in this 
+ * package.  Similar to code in javax.xml.*.FactoryFinder.  
+ * Options included for future use; they could specify something 
+ * like LOCAL_CLASSLOADER_ONLY for servlet environments, etc.</p>
+ *
+ * <p>This class detects JDKs 1.1.x versus 1.2+ and may attempt to 
+ * either use the current classLoader or may use a contextClassLoader.  
+ * Note that in some servlet environments or in IDE environments 
+ * like <a href="http://www.eclipse.org">Eclipse</a> that the 
+ * difference between classloaders is very important!  Changes in 
+ * the JAXP FactoryFinder classes should be actively evaluated for 
+ * inclusion/copying here.</p>
  * 
  * @author shane_curcuru@us.ibm.com
  * @version $Id$
@@ -126,6 +135,9 @@ public abstract class WhichClass  // Prevent instantiation; only provide static 
         {
 
             // Assume that we are running JDK 1.1, use the current ClassLoader
+            // Note that this will be the classloader from 
+            //  which.jar's loading, not necessarily the one from 
+            //  an external caller's perspective (I think)
             return WhichClass.class.getClassLoader();
         }
 

@@ -2,8 +2,8 @@
  * The Apache Software License, Version 1.1
  *
  *
- * Copyright (c) 2001 The Apache Software Foundation.  All rights 
- * reserved.
+ * Copyright (c) 2001-2002 The Apache Software Foundation.  
+ * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -64,7 +64,8 @@ import java.util.StringTokenizer;
 import java.util.Vector;
 
 /**
- * General environment checking and version finding service.  
+ * General environment checking and version finding service; 
+ * main external entrypoints and command line interface.  
  * 
  * <p>Which is the command line interface to the org.apache.env 
  * package.  Simply put, it provides a simplistic 
@@ -85,16 +86,30 @@ import java.util.Vector;
  * servlet, you <b>must</b> call Which.blah() from your servlet as 
  * it's installed in an actual container.</p>
  *
- * <p>Usage-command line:  
+ * <p><b>Usage</b> - command line:<br/>  
  * <code>
  * java org.apache.env.Which [project;WhichProject] [-options]
  * </code></p>
  * 
- * <p>Usage-from program:  
+ * <p><b>Usage</b> - from program:<br/>  
  * <code>
  * int status = org.apache.env.Which.which(hash, projects, options);
  * </code></p>
  *
+ * <p><b>Usage</b> - from XSLT stylesheet in <a href="http://xml.apache.org/xalan-j/">Xalan-J</a>:<br/>
+ * (add which.jar to your classpath and run the following stylesheet)
+ * <pre>
+ * &lt;?xml version="1.0"?>
+ * &lt;xsl:stylesheet version="1.0"
+ *     xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+ *     xmlns:xalan="http://xml.apache.org/xalan"
+ *     exclude-result-prefixes="xalan">
+ *     &lt;xsl:output indent="yes"/>
+ *     &lt;xsl:template match="/">
+ *       &lt;xsl:copy-of select="xalan:checkEnvironment()"/>
+ *     &lt;/xsl:template>
+ * &lt;/xsl:stylesheet>
+ * </pre></p>
  * <p>Original credit to org.apache.xalan.xslt.EnvironmentCheck</p>
  * @author shane_curcuru@us.ibm.com
  * @version $Id$
