@@ -49,7 +49,7 @@ import org.xml.sax.SAXParseException;
  * @since SAX 2.0
  * @author David Megginson, 
  *         <a href="mailto:sax@megginson.com">sax@megginson.com</a>
- * @version 2.0r2pre
+ * @version 2.0r2pre w/ JAXP 1.1 signatures
  * @see org.xml.sax.EntityResolver
  * @see org.xml.sax.DTDHandler
  * @see org.xml.sax.ContentHandler
@@ -86,7 +86,8 @@ public class DefaultHandler
      * @see org.xml.sax.EntityResolver#resolveEntity
      */
     public InputSource resolveEntity (String publicId, String systemId)
-	throws IOException, SAXException
+// 	throws IOException, SAXException
+	throws SAXException
     {
 	return null;
     }

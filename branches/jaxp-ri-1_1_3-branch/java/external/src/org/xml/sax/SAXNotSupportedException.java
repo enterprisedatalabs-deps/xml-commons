@@ -23,19 +23,19 @@ package org.xml.sax;
  * @since SAX 2.0
  * @author David Megginson, 
  *         <a href="mailto:sax@megginson.com">sax@megginson.com</a>
- * @version 2.0r2pre
+ * @version 2.0r2pre w/ JAXP 1.1 signatures
  * @see org.xml.sax.SAXNotRecognizedException 
  */
 public class SAXNotSupportedException extends SAXException
 {
 
-    /**
-     * Construct a new exception with no message.
-     */
-    public SAXNotSupportedException ()
-    {
-	super();
-    }
+//     /**
+//      * Construct a new exception with no message.
+//      */
+//     public SAXNotSupportedException ()
+//     {
+// 	super();
+//     }
 
 
     /**
