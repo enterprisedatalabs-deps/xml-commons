@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.2//EN" "document-v12.dtd">
 <document> 
   <header> 
     <title>Which</title> 
@@ -8,8 +8,7 @@
     </authors> 
   </header> 
   <body> 
-    <anchor id="overview"/>
-    <section>
+    <section id="overview">
       <title>Overview</title>
       <p>
         Which is a simple environment checking utility that focuses on reporting the versions of 

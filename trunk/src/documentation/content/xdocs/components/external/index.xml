@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.2//EN" "document-v12.dtd">
 <document> 
   <header> 
     <title>External Components</title> 
@@ -8,8 +8,7 @@
     </authors> 
   </header> 
   <body> 
-    <anchor id="overview"/>
-    <section>
+    <section id="overview">
       <title>Overview</title>
       <p>xml-commons provides an Apache-hosted set of DOM, SAX, and JAXP interfaces for use in 
       other xml-based projects.  Our hope is that we can standardize on both a common version and 

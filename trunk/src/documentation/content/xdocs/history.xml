@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.2//EN" "document-v12.dtd">
 <document> 
   <header> 
     <title>History of XML Commons</title> 
@@ -9,8 +9,7 @@
   </header> 
   <body> 
 
-    <anchor id="proposal"/>
-    <section>
+    <section id="proposal">
       <title>xml-subproject-proposal-commons-v1.1</title>
 <source><![CDATA[
 List:     xml-apache-general
@@ -170,8 +169,7 @@ proposal that I plagarized.  8-)
 ]]></source>
     </section>
 
-    <anchor id="proposal-votes"/>
-    <section>
+    <section id="proposal-votes">
       <title>xml-subproject-proposal-commons-v1.1-vote-count-26-Apr-01</title>
 <p>Below follows the votes cast to create this subproject</p>
 <p>---- From open general@xml.apache.org mailing list through 3pm 26-Apr-01 ----

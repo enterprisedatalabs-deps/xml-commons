@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.2//EN" "document-v12.dtd">
 <document> 
   <header> 
     <title>Welcome to xml-commons</title> 
@@ -8,8 +8,7 @@
     </authors> 
   </header> 
   <body> 
-    <anchor id="overview"/>
-    <section>
+    <section id="overview">
       <title>Overview</title>
 <p>xml-commons is focussed on common code and guidelines for xml projects.
 The first focus will be to organize and have common packaging for the various
@@ -21,8 +20,7 @@ packaging, testing, documentation, and other guidelines across all
 xml.apache.org subprojects.</p>
     </section>
 
-    <anchor id="guidelines"/>
-    <section>
+    <section id="guidelines">
       <title>Commons Guidelines</title>
 <p>As the community forms, we need to formalize these guidelines, especially
 to differentiate "requirements" from suggested "guidelines".</p>
@@ -112,8 +110,7 @@ and ways to package this code vis-a-vis the other project's code in a common way
 </ul>
     </section>
 
-    <anchor id="external"/>
-    <section>
+    <section id="external">
       <title>External code: DOM, SAX, and JAXP, etc.</title>
 <p>xml-commons primary goal is to provide Apache projects with a stable version of
 XMl-related externally-defined standards-based code.  This is mainly the various 
@@ -137,8 +134,7 @@ mandate.  If you don't know what that is, you don't care; otherwise ask
 on commons-dev for an update.</p>
     </section>
 
-    <anchor id="java"/>
-    <section>
+    <section id="java">
       <title>Apache-authored code</title>
 <p>xml-commons' secondary goal is to provide a project space for small
 XML-related utilities that are being used in <strong>multiple</strong> other xml.apache.org 
@@ -163,8 +159,7 @@ xml-related items in your JVM's environment: see xml-commons/java/which.xml</li>
 </ul>
     </section>
 
-    <anchor id="releases"/>
-    <section>
+    <section id="releases">
       <title>Where can I download releases?</title>
 <p>The xml-commons-resolver-1.0 release 12-Nov-02 is available in our
 <link href="site:download">distribution directory</link>
@@ -224,8 +219,7 @@ SAX 2R2pre3 or later</li>
 </ul>
     </section>
 
-    <anchor id="build"/>
-    <section>
+    <section id="build">
       <title>Building from local sources</title>
 <p>
 If you have done <code>'cvs checkout xml-commons'</code> then you have local
@@ -243,8 +237,7 @@ documentation.
 </p>
     </section>
 
-    <anchor id="mailing"/>
-    <section>
+    <section id="mailing">
       <title>How can I find out more?</title>
 <p>We have a project mailing list ... commons-dev&lt;at&gt;xml.apache.org
 ... Ask your questions or bring your suggestions there,
@@ -264,8 +257,7 @@ or to general&lt;at&gt;xml.apache.org
     </p>
     </section>
 
-    <anchor id="cvs"/>
-    <section>
+    <section id="cvs">
       <title>Where can I get the code/CVS?</title>
 <p>The xml-commons repository is available through normal and anonymous CVS, or
 through this
@@ -276,8 +268,7 @@ interface</link>.</p>
 </p>
     </section>
 
-    <anchor id="history"/>
-    <section>
+    <section id="history">
       <title>History</title>
 <p>See the separate document <link href="site:history">History of XML Commons</link>
 for the proposal to establish the xml-commons project and for the record of the
@@ -285,16 +276,14 @@ vote on 2001-04-26.
 </p>
     </section>
 
-    <anchor id="licenses"/>
-    <section>
+    <section id="licenses">
       <title>Licenses</title>
 <p>
 See <link href="site:licenses">information about licensing</link>.
 </p>
     </section>
 
-    <anchor id="info-about"/>
-    <section>
+    <section id="info-about">
       <title>Information about this document</title>
 <ul>
 <li>Version: $Id$</li>

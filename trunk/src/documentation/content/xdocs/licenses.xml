@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.2//EN" "document-v12.dtd">
 <document> 
   <header> 
     <title>Licenses for xml-commons</title> 
@@ -8,7 +8,7 @@
     </authors> 
   </header> 
   <body> 
-    <section>
+    <section id="overview">
       <title>HEAR YE, HEAR YE!</title>
 <p>
 Software and documentation in this repository are covered under 
@@ -34,8 +34,7 @@ files under xml-commons/java/src
 </p>
     </section>
 
-    <anchor id="license"/>
-    <section>
+    <section id="license">
       <title>General License</title>
 <source><![CDATA[
 xml-commons/LICENSE.txt 
@@ -97,8 +96,7 @@ See README.txt for additional licensing information.
 ]]></source>
     </section>
 
-    <anchor id="info-about"/>
-    <section>
+    <section id="info-about">
       <title>Information about this document</title>
 <ul>
 <li>Version: $Id$</li>
