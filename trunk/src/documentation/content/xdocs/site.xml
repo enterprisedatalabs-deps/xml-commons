@@ -26,7 +26,7 @@
   <getting-involved label="Getting Involved">
     <cvs label="CVS" href="http://cvs.apache.org/viewcvs/xml-commons/"/>
     <mail-lists label="Mail lists" href="index.html#mailing"/>
-    <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/"/>
+    <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/?l=xml-commons-dev"/>
     <issues label="Bugs and Issues" href="http://nagoya.apache.org/bugzilla/"/>
   </getting-involved>
 
