@@ -94,7 +94,7 @@ public class OutputKeys {
      * version of XML to be used for outputting the result tree. The default
      * value for the xml output method is 1.0. When the output method is
      * "html", the version value indicates the version of the HTML.
-     * The default value for the xml output method is 4.0, which specifies
+     * The default value for the html output method is 4.0, which specifies
      * that the result should be output as HTML conforming to the HTML 4.0
      * Recommendation [HTML].  If the output method is "text", the version
      * property is ignored.</p>
