@@ -18,13 +18,13 @@
       </p>
       <ul>
         <li><link href="resolver.html">Resolver</link>
-          An XML Entity and URI Resolver donated by Norman Walsh.
+          - An XML Entity and URI Resolver donated by Norman Walsh.
         </li>
         <li><link href="which.html">Which</link>
-          A simple environment checking utility for Apache projects by Shane Curcuru
+          - A simple environment checking utility for Apache projects by Shane Curcuru
         </li>
         <li><link href="external.html">External Interfaces (xml-apis)</link>
-          An Apache-hosted set of externally-defined standards interfaces, namely DOM, SAX, and JAXP.
+          - An Apache-hosted set of externally-defined standards interfaces, namely DOM, SAX, and JAXP.
         </li>
       </ul>
     </section>
