@@ -166,9 +166,15 @@ these classes directly <quote>out of the box</quote> with their applications
 the
 <ulink url="../apidocs/resolver/index.html" role="linktable" xreflabel="JavaDoc API Documentation">JavaDoc
 API Documentation</ulink>.
+The full documentation, current source code, and discussion mailing list are
+available from the
+<ulink url="http://xml.apache.org/commons/" role="linktable"
+xreflabel="Apache XML Commons">Apache XML Commons</ulink> project.
 </para>
 
 <section><title>Changes from Version 1.0</title>
+<para>See the 
+<ulink url="resolver-release-notes.html">release notes</ulink>.</para>
 
 <para>The most important change in this release is the availability of
 both source and binary forms under a <ulink
