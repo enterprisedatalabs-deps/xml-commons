@@ -42,9 +42,7 @@ vi src/documentation/skinconf.xml
       <title>Edit the content</title>
 <source><![CDATA[
 vi src/documentation/content/xdocs/*.xml
- (DC already copied content from README.html)
-vi src/documentation/content/xdocs/licenses.xml
- (DC already copied content from README.txt and LICENSE.txt)
+ (DC already copied content from README.html and split it.)
 ]]></source>
     </section>
 
@@ -52,7 +50,8 @@ vi src/documentation/content/xdocs/licenses.xml
       <title>Build it and view it</title>
 <source><![CDATA[
 cd /usr/local/cvs/xml-commons
-forrest
+ant
+... this will build everything (website docs, javadocs, distribution)
 mozilla file:///usr/local/cvs/xml-commons/build/site/index.html
 ]]></source>
     </section>
