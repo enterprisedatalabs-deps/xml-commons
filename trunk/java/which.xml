@@ -8,7 +8,8 @@ Build file for org.apache.env.Which service. No dependencies.
   <!-- Name and version information -->
   <property name="name.which" value="xml-commons-which"/>
   <property name="impl.name" value="XmlWhich"/>
-  <property name="impl.version" value="${version}"/>
+  <!-- Version each utility separately -->
+  <property name="impl.version" value="1.1.b1"/>
 
   <!-- Allow properties following these statements to be overridden -->
   <!-- Note that all of these don't have to exist.  They've just been defined
