@@ -98,7 +98,7 @@ be used to configure the chosen Forrest skin.
   <trail>
     <link1 name="apache" href="http://www.apache.org/"/>
     <link2 name="xml.apache" href="http://xml.apache.org/"/>
-    <link3 name="commons" href="http://xml.apache.org/commons/"/>
+    <link3 name="" href=""/>
   </trail>
 
   <!-- Configure how many "section" levels need to be included in the
