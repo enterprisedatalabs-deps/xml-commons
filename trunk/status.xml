@@ -98,12 +98,6 @@
         (see <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106273408211244">discussion</link>)
         and new <link href="components/resolver/tips.html">Tips</link> page.
       </action>
-    </release>
-    <release version="0.5" date="2003-09-05">
-      <action type="add" context="docs" dev="curcuru">
-        Note that this release number is only the release number of the 
-        forrestized-docs, not of the individual components or code.  
-      </action>
       <action type="update" context="docs" dev="crossley">
         Fixed some license issues in various areas.
       </action>
@@ -111,8 +105,6 @@
         Improved the build process for docs and consistency between the
         website and the distribution. Integrated javadocs with website.
       </action>
-    </release>
-    <release version="0.4" date="2002-12-20">
       <action type="add" context="docs" dev="crossley">
         Added experimental building of the Resolver component docs using
         DocBook DTDs and XSL.
@@ -121,34 +113,85 @@
         Added some ToDo items and noted some issues in 
         <link href="howto-forrest.html">How-to Forrest</link>.
       </action>
-    </release>
-    <release version="0.3" date="2002-11-19">
       <action type="add" context="docs" dev="curcuru">
         Added some content as overview for each component.
         Added some ToDo items.
       </action>
-    </release>
-    <release version="0.2" date="2002-11-16">
-      <!-- Some action types have associated images. By default, images are
-      defined for 'add', 'fix', 'remove' and 'update'. If you add
-      src/documentation/resources/images/<foo>.jpg images, these will
-        automatically be used for entries of type <foo>. -->
-      <!-- Sample action:
-      <action dev="JB" type="fix" due-to="Joe Contributor"
-        due-to-email="joec@apache.org">
-        Fixed a bug in the Foo class.
-      </action>
-      -->
       <action type="add" context="docs" dev="crossley">
         Added placeholder docs and tabs for components.
       </action>
-    </release>
-
-    <release version="0.1" date="2002-11-14">
       <action type="add" context="docs" dev="crossley">
         Built demo website using Forrest. Gleaned content from
         <code>xml-commons/README.html</code>
       </action>
     </release>
+
+    <release version="1.0b2a" date="2002-11-12">
+      <action type="add" context="build" dev="curcuru">
+        This release includes just the 1.0 XmlResolver component, by request
+        from coccoon-dev and others. It is released for users who just want
+        to use the Resolver and don't need the rest of xml-commons.
+        Pending discussion on commons-dev, we believe that future xml-commons
+        releases will be separated out in this manner (external, resolver,
+        which, etc).
+      </action>
+    </release>
+
+    <release version="1.0b2" date="2002-02-06">
+      <action type="add" context="docs" dev="curcuru">
+        Various LICENSE.* and README.* files for our external sources.
+      </action>
+      <action type="add" context="code" dev="curcuru">
+        New code! org.apache.xml.resolver.Resolver: Norm Walsh's entity
+        resolver utility is now checked in and building!
+      </action>
+      <action type="add" context="code">
+        Minor javadoc fixes.
+      </action>
+    </release>
+
+    <release version="1.0b1" date="2002-01-11">
+      <action type="add" context="code" dev="curcuru">
+        <link href="site:components/which/overview">Which</link> -
+        org.apache.env.Which - a simple environment check utility for
+        xml-related items in your JVM's environment: 1.0 funtionality working.
+      </action>
+      <action type="add" context="code" dev="curcuru">
+        <link href="site:components/external/overview">External</link> -
+        java/external/build/xml-apis.jar containing the follow packages:
+      </action>
+      <action type="add" context="code" dev="curcuru">
+        DOM Level 2 including all base files and HTML and CSS DOMs; from
+        <link href="http://www.w3.org/DOM/">w3c.org</link>
+      </action>
+      <action type="add" context="code" dev="curcuru">
+        JAXP code roughly equivalent to JAXP 1.1.3; for reference releases
+        from Sun, see
+        <link href="http://java.sun.com/xml/">java.sun.com/xml</link>
+      </action>
+      <action type="add" context="code" dev="curcuru">
+        SAX 2.0-r2-prerelease and SAX2-ext-1.0; plus bugfixes to
+        org.xml.sax.helpers.ParserAdapter (make compile in JDK 1.1.x)
+        and AttributesImpl (minor removeAttribute bug); from megginson.com
+        although SAX maintenance has now moved to
+        <link href="http://sax.sourceforge.net/">sax.sourceforge.net</link>
+      </action>
+    </release>
+
+    <release version="0.1" date="2001-04-26">
+      <action type="add" context="build" dev="curcuru">
+        Project started. See <link href="history.html">history</link>.
+      </action>
+    </release>
   </changes>
+      <!-- Some action types have associated images. By default, images are
+      defined for 'add', 'fix', 'remove' and 'update'. If you add
+      src/documentation/resources/images/<foo>.jpg images, these will
+        automatically be used for entries of type <foo>. -->
+      <!-- Sample action:
+      <action dev="JB" type="fix" context="code"
+        due-to="Joe Contributor" due-to-email="joec@apache.org">
+        Fixed a bug in the Foo class.
+      </action>
+      -->
 </status>
