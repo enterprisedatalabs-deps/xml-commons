@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<document> 
+  <header> 
+    <title>Resolver</title> 
+    <authors>
+      <person name="Norman Walsh" email="ndw@apache.org"/> 
+    </authors> 
+  </header> 
+  <body> 
+    <anchor id="overview"/>
+    <section>
+      <title>Overview</title>
+      <p>
+        ### Fixme: add overview of Resolver here.
+      </p>
+    </section>
+
+  </body>
+</document>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<document> 
+  <header> 
+    <title>How to produce xml-commons website with Forrest</title> 
+    <authors>
+      <person name="David Crossley" email="crossley@apache.org"/> 
+    </authors> 
+  </header> 
+  <body> 
+    <section>
+      <title>Overview</title>
+<p>
+This is the procedure that i followed to build the initial xml-commons
+website with Forrest.
+</p>
+<note>
+This is just to get us started. Later Forrest will automatically build it.
+</note>
+    </section>
+
+    <section>
+      <title>Install Forrest on localhost</title>
+      <p>
+        Followed the document:
+        <link href="http://xml.apache.org/forrest/your-project.html">Using
+        Forrest</link>
+      </p>
+    </section>
+
+    <section>
+      <title>Seed the new website</title>
+      <p>
+        This only needed to be done to start and it is done now and committed
+        to CVS.
+      </p>
+<source><![CDATA[
+cd /usr/local/cvs/xml-commons
+forrest seed
+vi src/documentation/skinconf.xml
+]]></source>
+    </section>
+
+    <section>
+      <title>Edit the content</title>
+<source><![CDATA[
+vi src/documentation/content/xdocs/*.xml
+ (DC already copied content from README.html)
+vi src/documentation/content/xdocs/licenses.xml
+ (DC already copied content from README.txt and LICENSE.txt)
+]]></source>
+    </section>
+
+    <section>
+      <title>Build it and view it</title>
+<source><![CDATA[
+cd /usr/local/cvs/xml-commons
+forrest
+mozilla file:///usr/local/cvs/xml-commons/build/site/index.html
+]]></source>
+    </section>
+
+    <section>
+      <title>Still to do</title>
+<ul>
+<li>Ensure okay by the xml-commons team.
+See temporary demo at
+<link href="http://cvs.apache.org/~crossley/commons/">http://cvs.apache.org/~crossley/commons/</link>
+</li>
+<li>Synchronise changes with any to README.html until we are in production</li>
+<li>Commit src/documentation/* to xml-commons CVS</li>
+<li>Commit the HTML/PDF result to xml-site/targets CVS</li>
+<li>Add link to xml.apache.org/index.html</li>
+<li>Later get Forrest to automatically build our website by extracting sources
+from CVS. This will later be done as a batch process, along with other Apache
+websites. For the time being, an xml-commons committer needs to manually do it.
+</li>
+</ul>
+    </section>
+  </body>
+</document>

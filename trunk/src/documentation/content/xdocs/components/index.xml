@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE document PUBLIC "-//APACHE//DTD Documentation V1.1//EN" "document-v11.dtd">
+<document> 
+  <header> 
+    <title>Components of xml-commons</title> 
+    <authors>
+      <person name="David Crossley" email="crossley@apache.org"/> 
+    </authors> 
+  </header> 
+  <body> 
+    <anchor id="overview"/>
+    <section>
+      <title>Overview</title>
+      <p>
+        These are some of the components that are provided by Apache XML
+        Commons.
+      </p>
+      <ul>
+        <li><link href="resolver.html">Resolver</link>
+          - ### Fixme: add concise description here.
+        </li>
+        <li><link href="which.html">Which</link>
+          - ### Fixme: add concise description here.
+        </li>
+      </ul>
+    </section>
+
+  </body>
+</document>
