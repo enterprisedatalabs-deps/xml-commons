@@ -7,6 +7,6 @@
   xmlns:xlink="http://www.w3.org/1999/xlink">
 
   <tab label="Home" dir=""/>
-  <tab label="Components" dir="components/"/>
+  <tab label="Components" dir="components"/>
 
 </tabs>

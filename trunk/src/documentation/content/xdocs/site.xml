@@ -8,7 +8,7 @@
     <history label="History" href="history.html"/>
   </about>
 
-  <components label="Components" href="components/">
+  <components label="Components" href="components/" tab="components">
     <overview label="Overview" href="index.html"/>
     <resolver label="Resolver" href="resolver/">
       <overview label="Overview" href="index.html"/>
