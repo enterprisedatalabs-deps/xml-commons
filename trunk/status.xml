@@ -14,6 +14,11 @@
   <todo>
     <!-- Add todo items. @context is an arbitrary string. -->
     <actions priority="high">
+      <action context="build" dev="curcuru">
+        Fixup resolver.xml build file to have -src and -bin distros.  Then have an official 
+        1.1 release ASAP.  This is needed so the next Ant release can point at an official
+        resolver release, since they include resolver in their distro.
+      </action>
       <action context="docs" dev="open">
         Finish attending to license inconsistencies as per:
         <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106255258125081">Re: some issues with docs: license review</link>
