@@ -44,7 +44,7 @@ import org.xml.sax.SAXNotSupportedException;
  * @since SAX 2.0
  * @author David Megginson, 
  *         <a href="mailto:sax@megginson.com">sax@megginson.com</a>
- * @version 2.0r2pre
+ * @version 2.0
  * @see org.xml.sax.Parser
  * @see org.xml.sax.XMLReader
  */
@@ -255,8 +255,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
      */
     public void setDocumentLocator (Locator locator)
     {
-	if (documentHandler != null)
-	    documentHandler.setDocumentLocator(locator);
+	documentHandler.setDocumentLocator(locator);
     }
 
 
@@ -270,8 +269,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
     public void startDocument ()
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.startDocument();
+	documentHandler.startDocument();
     }
 
 
@@ -285,8 +283,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
     public void endDocument ()
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.endDocument();
+	documentHandler.endDocument();
     }
 
 
@@ -328,10 +325,8 @@ public class XMLReaderAdapter implements Parser, ContentHandler
 			      String qName, Attributes atts)
 	throws SAXException
     {
-	if (documentHandler != null) {
-	    qAtts.setAttributes(atts);
-	    documentHandler.startElement(qName, qAtts);
-	}
+	qAtts.setAttributes(atts);
+	documentHandler.startElement(qName, qAtts);
     }
 
 
@@ -349,8 +344,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
 			    String qName)
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.endElement(qName);
+	documentHandler.endElement(qName);
     }
 
 
@@ -367,8 +361,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
     public void characters (char ch[], int start, int length)
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.characters(ch, start, length);
+	documentHandler.characters(ch, start, length);
     }
 
 
@@ -385,8 +378,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
     public void ignorableWhitespace (char ch[], int start, int length)
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.ignorableWhitespace(ch, start, length);
+	documentHandler.ignorableWhitespace(ch, start, length);
     }
 
 
@@ -402,8 +394,7 @@ public class XMLReaderAdapter implements Parser, ContentHandler
     public void processingInstruction (String target, String data)
 	throws SAXException
     {
-	if (documentHandler != null)
-	    documentHandler.processingInstruction(target, data);
+	documentHandler.processingInstruction(target, data);
     }
 
 

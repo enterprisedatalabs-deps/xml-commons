@@ -29,20 +29,10 @@ package org.xml.sax;
  * @since SAX 1.0
  * @author David Megginson, 
  *         <a href="mailto:sax@megginson.com">sax@megginson.com</a>
- * @version 2.0r2pre
+ * @version 2.0
  * @see org.xml.sax.SAXParseException
  */
 public class SAXException extends Exception {
-
-
-    /**
-     * Create a new SAXException.
-     */
-    public SAXException ()
-    {
-	super();
-	this.exception = null;
-    }
     
     
     /**
