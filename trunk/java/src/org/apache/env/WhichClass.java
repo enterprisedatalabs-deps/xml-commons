@@ -58,8 +58,6 @@ package org.apache.env;
 
 import java.lang.reflect.Method;
 
-import org.apache.env.WhichConstant;
-
 /**
  * Class finding service.  
  * 
