@@ -61,15 +61,39 @@ mozilla file:///usr/local/cvs/xml-commons/build/site/index.html
     </section>
 
     <section>
+      <title>Other notes</title>
+<p>
+As defined in <code>forrest.properties</code> the OASIS Catalog for DocBook
+is expected to be found at
+<code>project.catalog=/usr/share/sgml/docbook/xmlcatalog</code> which will be
+fine for some UNIX systems.
+</p>
+
+<p>
+A temporary sitemap has been added at
+<code>src/documentation/sitemap.xmap</code> of which we only use a small
+portion. This portion has been marked with comments.
+</p>
+
+<p>
+There is a hard-coded path in the sitemap to the DocBook XSL stylesheets.
+</p>
+    </section>
+
+    <section>
       <title>Still to do</title>
 <ul>
-<li>Ensure okay by the xml-commons team.
-See temporary demo at
-<link href="http://cvs.apache.org/~crossley/commons/">http://cvs.apache.org/~crossley/commons/</link>
+<li>Ask the '<code>forrestbot</code>' to build the xml-commons site.
+See <link href="http://forrestbot.cocoondev.org/">http://forrestbot.cocoondev.org/"></link>
 </li>
-<li>Synchronise changes with any to README.html until we are in production</li>
+<li>
+Decide how to build the website and combine the needs of the separate
+components. See the isses listed on the
+<link href="todo.html">To Do List</link>
+</li>
+<li>Synchronise changes with any from README.html until we are in production</li>
 <li>Commit the HTML/PDF result to xml-site/targets CVS</li>
-<li>Add link to xml.apache.org/index.html</li>
+<li>Add link from xml.apache.org/index.html to xml-commons</li>
 <li>Later get Forrest to automatically build our website by extracting sources
 from CVS. This will later be done as a batch process, along with other Apache
 websites. For the time being, an xml-commons committer needs to manually do it.

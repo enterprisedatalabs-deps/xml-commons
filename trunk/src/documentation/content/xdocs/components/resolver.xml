@@ -11,14 +11,22 @@
     <anchor id="overview"/>
     <section>
       <title>Overview</title>
-      <p>See the current set of resolver docs java/docs/resolver.html
-      See the current /java/docs/releasenotes.html.
+      <p>See the current set of resolver docs ...
+      <code>xml-commons/java/docs/resolver.xml</code>
+      and <code>xml-commons/java/docs/release-notes.xml</code>
       </p>
       <fixme author="curcuru">Need to either update existing resolver docs to 
       use forrest or provide a stylesheet to translate it (it uses Docbook since 
       ndw used that).  Also need to either move docs or provide correct links 
       to the resolver-specific docs.
       </fixme>
+<p>
+Here is experimental (2002-12-20) rendering of those docs with Forrest and DocBook XSL ...
+</p>
+<ul>
+<li><link href="resolver-article.html">resolver-article.html</link></li>
+<li><link href="resolver-release-notes.html">resolver-release-notes.html</link></li>
+</ul>
 
     </section>
 
