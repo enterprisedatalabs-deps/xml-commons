@@ -230,15 +230,15 @@ Build file for org.apache.xml.resolver. No dependencies.
   <target name="check"
           depends="jar"
           description="Compile and execute any tests.">
-    <echo message="BEGIN Simple test: just call Resolver (manual verification required)."/>
-    <java classname="org.apache.xml.resolver.Catalog">
+    <echo message="BEGIN Simple test: just call resolver (manual verification required)."/>
+    <java fork="true" classname="org.apache.xml.resolver.apps.resolver">
       <classpath>
         <pathelement location="/share/projects/apache/xml-xerces/java/build/xercesImpl.jar"/>
         <pathelement location="${resolver.jar}"/>
         <pathelement path="${java.class.path}"/>
       </classpath>
     </java>
-    <echo message="END Simple test: just call Resolver (manual verification required)."/>
+    <echo message="END Simple test: just call resolver (manual verification required)."/>
   </target>
 
   <!-- Internal Targets -->
