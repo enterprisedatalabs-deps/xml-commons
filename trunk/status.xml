@@ -43,6 +43,10 @@
         and
         <link href="http://marc.theaimsgroup.com/?l=forrest-dev&amp;m=103967656107408">a website with separate distributable components</link>
       </action>
+      <action context="code" dev="open">
+        Fix the bugs that are listed in the 
+        <link href="site:issues">Bug database</link> for "XmlCommons".
+      </action>
     </actions>
     <actions priority="medium">
       <action context="architecture" dev="open">
