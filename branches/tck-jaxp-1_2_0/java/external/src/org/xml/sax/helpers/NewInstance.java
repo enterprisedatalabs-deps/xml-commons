@@ -73,7 +73,10 @@ class NewInstance {
                 if (DO_FALLBACK) {
                     // Fall back to current classloader
                     cl = NewInstance.class.getClassLoader();
-                    providerClass = cl.loadClass(className);
+                    if(cl != null ) 
+                        providerClass = cl.loadClass(className);
+                    else
+                        providerClass = Class.forName(className);
                 } else {
                     throw x;
                 }

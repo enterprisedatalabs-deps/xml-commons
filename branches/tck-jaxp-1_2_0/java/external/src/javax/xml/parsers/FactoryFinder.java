@@ -282,7 +282,10 @@ class FactoryFinder {
                     if (doFallback) {
                         // Fall back to current classloader
                         cl = FactoryFinder.class.getClassLoader();
-                        providerClass = cl.loadClass(className);
+                        if(cl != null)
+                            providerClass = cl.loadClass(className);
+                        else
+                            providerClass = Class.forName(className);
                     } else {
                         throw x;
                     }
