@@ -15,6 +15,10 @@
     <!-- Add todo items. @context is an arbitrary string. -->
     <actions priority="high">
       <action context="docs" dev="open">
+        Finish attending to license inconsistencies as per:
+        <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106255258125081">Re: some issues with docs: license review</link>
+      </action>
+      <action context="docs" dev="open">
         Finish initial website. Follow procedure in
         <link href="howto-forrest.html">How-to Forrest</link>
       </action>
