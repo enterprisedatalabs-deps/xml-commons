@@ -36,18 +36,18 @@ package org.xml.sax;
  */
 public class SAXException extends Exception {
 
+    // constant affirming that this class's serialized form is compatible 
+    // with SAXException from SAX 2.0.0
+    private static final long serialVersionUID = 583241635256073760L;
 
     /**
      * Create a new SAXException.
      */
-    /****
-     * commented out by neilg for JAXP 1.2 compatibiliby.
     public SAXException ()
     {
 	super();
 	this.exception = null;
     }
-    ****/
     
     
     /**

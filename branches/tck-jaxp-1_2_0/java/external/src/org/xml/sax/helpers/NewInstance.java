@@ -3,6 +3,7 @@
 // Written by Edwin Goei, edwingo@apache.org
 // and by David Brownell, dbrownell@users.sourceforge.net
 // NO WARRANTY!  This class is in the Public Domain.
+
 // $Id$
 
 package org.xml.sax.helpers;
@@ -30,10 +31,10 @@ import java.lang.reflect.InvocationTargetException;
  * on versions of Java 2 and later.</p>
  *
  * <p>This is <strong>not</strong> the NewInstance accompanying SAX 2.0.1; it
- * represents some fixes to that code.
+ * represents many fixes to that code.
  *
  * @author Edwin Goei, David Brownell, Neil Graham
- * @version $Id$
+ * @version 2.0.1 (sax2r2)
  */
 class NewInstance {
 

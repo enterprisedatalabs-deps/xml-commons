@@ -31,16 +31,17 @@ package org.xml.sax;
 public class SAXNotSupportedException extends SAXException
 {
 
+    // constant affirming that this class's serialized form is compatible 
+    // with SAXNotSupportedException from SAX 2.0.0
+    private static final long serialVersionUID = -1422818934641823846L;
+
     /**
      * Construct a new exception with no message.
      */
-    /****
-     * commented out by neilg for JAXP 1.2 compatibiliby.
     public SAXNotSupportedException ()
     {
 	super();
     }
-    *****/
 
 
     /**

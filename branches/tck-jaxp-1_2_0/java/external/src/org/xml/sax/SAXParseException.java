@@ -36,6 +36,10 @@ package org.xml.sax;
  */
 public class SAXParseException extends SAXException {
     
+    // constant affirming that this class's serialized form is compatible 
+    // with SAXParseException from SAX 2.0.0
+    private static final long serialVersionUID = -5651165872476709336L;
+
     
     //////////////////////////////////////////////////////////////////////
     // Constructors.
