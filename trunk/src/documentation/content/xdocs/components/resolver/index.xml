@@ -23,7 +23,22 @@
         <li>
           <link href="tips.html">Tips</link>
           - various things to help you get started, such as configuration
-          files and default catalogs.
+          files, default catalogs, and hints for configuring some tools.
+        </li>
+      </ul>
+    </section>
+
+    <section id="info">
+      <title>Further information</title>
+      <ul>
+        <li>
+          <link href="http://www.oasis-open.org/committees/entity/">OASIS
+          Entity Resolution Technical Committee</link>
+        </li>
+        <li>Mail discussion archives for the
+          <link href="http://lists.oasis-open.org/archives/entity-resolution/">OASIS TC</link>
+          and
+          <link href="http://lists.oasis-open.org/archives/entity-resolution-comment/">public comments</link>.
         </li>
       </ul>
     </section>
