@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<site label="xml-commons" href="" xmlns="http://apache.org/forrest/linkmap/1.0">
+
+  <about label="About">
+    <index label="Index" href="index.html"/>
+    <licenses label="Licenses" href="licenses.html"/>
+    <download label="Download" href="http://xml.apache.org/dist/commons/"/>
+    <history label="History" href="history.html"/>
+  </about>
+
+  <components label="Components" href="components/">
+    <overview label="Overview" href="index.html"/>
+    <resolver label="Resolver" href="resolver/">
+      <overview label="Overview" href="index.html"/>
+      <article label="Article" href="resolver-article.html"/>
+      <release-notes label="Release Notes" href="resolver-release-notes.html"/>
+    </resolver>
+    <which label="Which" href="which/">
+      <overview label="Overview" href="index.html"/>
+    </which>
+    <external label="External" href="external/">
+      <overview label="Overview" href="index.html"/>
+    </external>
+  </components>
+
+  <getting-involved label="Getting Involved">
+    <cvs label="CVS" href="http://cvs.apache.org/viewcvs/xml-commons/"/>
+    <mail-lists label="Mail lists" href="index.html#mailing"/>
+    <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/"/>
+    <issues label="Bugs and Issues" href="http://nagoya.apache.org/bugzilla/"/>
+  </getting-involved>
+
+  <website label="Website">
+    <changes label="Changes" href="changes.html"/>
+    <todo label="Todo" href="todo.html"/>
+    <howto-forrest label="How-to Forrest" href="howto-forrest.html"/>
+  </website>
+
+  <external-refs>
+    <xml.apache.org href="http://xml.apache.org/">
+      <cocoon href="cocoon/">
+        <catalogs href="userdocs/concepts/catalog.html"/>
+      </cocoon>
+      <commons href="commons/">
+      </commons>
+      <forrest href="forrest/"/>
+    </xml.apache.org>
+  </external-refs>
+
+</site>

@@ -84,12 +84,12 @@ There is a hard-coded path in the sitemap to the DocBook XSL stylesheets.
       <title>Still to do</title>
 <ul>
 <li>Ask the '<code>forrestbot</code>' to build the xml-commons site.
-See <link href="http://forrestbot.cocoondev.org/">http://forrestbot.cocoondev.org/"></link>
+See <link href="http://forrestbot.cocoondev.org/">http://forrestbot.cocoondev.org/</link>
 </li>
 <li>
 Decide how to build the website and combine the needs of the separate
 components. See the isses listed on the
-<link href="todo.html">To Do List</link>
+<link href="site:todo">To Do List</link>
 </li>
 <li>Synchronise changes with any from README.html until we are in production</li>
 <li>Commit the HTML/PDF result to xml-site/targets CVS</li>
