@@ -79,7 +79,7 @@ import org.xml.sax.InputSource;
  * <p>If you have your own DTDs or schemas, you can extend this class and
  * set the BootstrapResolver in your CatalogManager.</p>
  *
- * @see CatalogManager
+ * @see org.apache.xml.resolver.CatalogManager
  *
  * @author Norman Walsh
  * <a href="mailto:Norman.Walsh@Sun.COM">Norman.Walsh@Sun.COM</a>
