@@ -27,7 +27,7 @@ Build file for org.apache.env.Which service. No dependencies.
   <property name="build.classes.dir" value="${build.dir}/classes"/>
   <property name="docs.dir" value="${build.dir}"/>
   <property name="docs.user.dir" value="${docs.dir}/docs"/>
-  <property name="docs.java.dir" value="${docs.user.dir}/javadocs"/>
+  <property name="docs.java.dir" value="${docs.dir}/apidocs/which"/>
   <property name="docs.printer.dir" value="${docs.user.dir}/printer"/>
   
   <!-- Source constants and directories -->

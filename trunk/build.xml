@@ -38,10 +38,11 @@ just creates a distribution out of all of them.
   <!-- Overall distribution unit -->
   <property name="dist.basename" value="xml-commons-${version}"/> 
   <property name="dist.dir" value="${tmp.dir}/build"/>
+  <property name="site.dir" value="${dist.dir}/site"/>
 
   <!-- Public Targets -->
   <target name="all"
-          depends="docs,jars,dist"
+          depends="site,jars,javadocs,dist"
           description="Default all target; calls every sub-build file directly.">
   </target>
 
@@ -70,9 +71,6 @@ just creates a distribution out of all of them.
       <!-- Assumption! Each subproject creates built files within itself -->
       <fileset dir="java/"/>
     </copy>  
-
-    <!-- Copy the documentation that has already been built by Forrest -->
-    <!-- No need, because forrest builds directly into ${dist.dir}/site/ -->
 
     <!-- Copy pertinent top-level files -->
     <copy todir="${dist.dir}/${dist.basename}">
@@ -105,13 +103,11 @@ just creates a distribution out of all of them.
     </ant>
   </target>
 
-  <target name="docs">
-    <!-- call forrest to prepare the docs -->
-    <ant target="site" />
-
+  <target name="javadocs">
     <!-- copy the various javadocs into the website docs -->
-<!-- FIXME: not yet done -->
-
+    <copy todir="${site.dir}/components/apidocs">
+      <fileset dir="java/build/apidocs"/>
+    </copy>  
   </target>
   
   <!-- import the Forrest build targets -->
