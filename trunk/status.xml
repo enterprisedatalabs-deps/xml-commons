@@ -78,6 +78,13 @@
 
   <changes>
     <!-- Add new releases here -->
+    <release version="1.0" date="not-yet-released">
+      <action type="add" context="docs" dev="crossley"
+        due-to="Nicola Ken Barozzi" due-to-email="nicolaken@apache.org">
+        Added the brilliant 
+        <link href="http://nagoya.apache.org/eyebrowse/BrowseList?listName=commons-dev@xml.apache.org&amp;by=thread&amp;from=320776">xml-commons logo</link>.
+      </action>
+    </release>
     <release version="0.5" date="2003-09-05">
       <action type="add" context="docs" dev="curcuru">
         Note that this release number is only the release number of the 
