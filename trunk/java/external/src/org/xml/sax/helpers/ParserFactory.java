@@ -39,15 +39,12 @@ import org.xml.sax.Parser;
  * <p>Note that the application still requires an XML parser that
  * implements SAX1.</p>
  *
- * <p>Note that this is <strong>not</strong> the ParserFactory shipped with SAX 2.0.1;
- * this class takes into account the needs of J2EE 1.4 AccessControllers.</p>
- *
  * @deprecated This class works with the deprecated
  *             {@link org.xml.sax.Parser Parser}
  *             interface.
  * @since SAX 1.0
  * @author David Megginson
- * @version 2.0r2pre3
+ * @version 2.0.1 (sax2r2)
  */
 public class ParserFactory {
     
@@ -88,8 +85,7 @@ public class ParserFactory {
 	NullPointerException,
 	ClassCastException
     {
-    SecuritySupport ss = SecuritySupport.getInstance();
-	String className = ss.getSystemProperty("org.xml.sax.parser");
+	String className = System.getProperty("org.xml.sax.parser");
 	if (className == null) {
 	    throw new NullPointerException("No value for sax.parser property");
 	} else {

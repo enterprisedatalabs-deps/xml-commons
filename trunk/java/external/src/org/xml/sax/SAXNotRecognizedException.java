@@ -34,13 +34,10 @@ public class SAXNotRecognizedException extends SAXException
     /**
      * Default constructor.
      */
-    /****
-     * commented out by neilg for JAXP 1.2 compatibiliby.
     public SAXNotRecognizedException ()
     {
 	super();
     }
-    *****/
 
 
     /**

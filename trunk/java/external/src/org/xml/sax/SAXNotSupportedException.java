@@ -34,13 +34,10 @@ public class SAXNotSupportedException extends SAXException
     /**
      * Construct a new exception with no message.
      */
-    /****
-     * commented out by neilg for JAXP 1.2 compatibiliby.
     public SAXNotSupportedException ()
     {
 	super();
     }
-    *****/
 
 
     /**

@@ -100,7 +100,6 @@ public abstract class DocumentBuilder {
     protected DocumentBuilder () {
     }
 
-    private static final boolean DEBUG = false ;
     /**
      * Parse the content of the given <code>InputStream</code> as an XML 
      * document and return a new DOM {@link org.w3c.dom.Document} object.
@@ -190,12 +189,11 @@ public abstract class DocumentBuilder {
             throw new IllegalArgumentException("File cannot be null");
         }
         
-        String escapedURI = FilePathToURI.filepath2URI(f.getAbsolutePath()) ;
-
-        if(DEBUG)
-            System.out.println("Escaped URI = " + escapedURI) ;
-
-        InputSource in = new InputSource(escapedURI);
+        String uri = "file:" + f.getAbsolutePath();
+    if (File.separatorChar == '\\') {
+        uri = uri.replace('\\', '/');
+    }
+        InputSource in = new InputSource(uri);
         return parse(in);
     }
 

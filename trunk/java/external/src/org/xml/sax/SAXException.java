@@ -40,14 +40,11 @@ public class SAXException extends Exception {
     /**
      * Create a new SAXException.
      */
-    /****
-     * commented out by neilg for JAXP 1.2 compatibiliby.
     public SAXException ()
     {
 	super();
 	this.exception = null;
     }
-    ****/
     
     
     /**
