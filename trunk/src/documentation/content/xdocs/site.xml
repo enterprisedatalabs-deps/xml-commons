@@ -5,6 +5,8 @@
     <index label="Index" href="index.html"/>
     <licenses label="Licenses" href="licenses.html"/>
     <download label="Download" href="http://xml.apache.org/dist/commons/"/>
+    <changes label="Changes" href="changes.html"/>
+    <todo label="Todo" href="todo.html"/>
     <history label="History" href="history.html"/>
   </about>
 
@@ -31,19 +33,16 @@
     <mail-lists label="Mail lists" href="index.html#mailing"/>
     <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/?l=xml-commons-dev"/>
     <issues label="Bugs and Issues" href="http://nagoya.apache.org/bugzilla/"/>
-  </getting-involved>
-
-  <website label="Website">
-    <changes label="Changes" href="changes.html"/>
-    <todo label="Todo" href="todo.html"/>
     <howto-forrest label="How-to Forrest" href="howto-forrest.html"/>
-  </website>
+  </getting-involved>
 
   <external-refs>
     <xml.apache.org href="http://xml.apache.org/">
       <commons href="commons/">
       </commons>
-      <forrest href="forrest/"/>
+      <forrest href="forrest/">
+        <your-project href="your-project.html"/>
+      </forrest>
     </xml.apache.org>
     <cocoon href="http://cocoon.apache.org/2.1/">
       <catalogs href="userdocs/concepts/catalog.html"/>
