@@ -1,15 +1,25 @@
 <!DOCTYPE article
-  PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN"
-  "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+  PUBLIC "-//OASIS//DTD DocBook XML V4.2//EN"
+  "http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd">
 <article>
 <articleinfo>
 <title>XML Entity and URI Resolvers</title>
-<subtitle>Version 1.3</subtitle>
-<pubdate>13 Nov 2002</pubdate>
+<subtitle>Version 1.4 of this document</subtitle>
+<pubdate>6 July 2003</pubdate>
+<!-- 
 <releaseinfo role="meta">$Id$
 </releaseinfo>
+-->
 
 <!--
+<revhistory>
+<revision>
+<revnumber>1.4</revnumber>
+<date>6 Jul 2003</date>
+<authorinitials>dc</authorinitials>
+<revremark>Add ASF as copyright holder since 2003.
+</revremark>
+</revision>
 <revhistory>
 <revision>
 <revnumber>1.3</revnumber>
@@ -82,6 +92,10 @@ the DocBook Technical Committee, which he chairs.</para>
 </author>
 
 <copyright>
+  <year>2003</year>
+  <holder>The Apache Software Foundation.</holder>
+</copyright>
+<copyright>
   <year>2001</year><year>2002</year>
   <holder>Sun Microsystems, Inc.</holder>
 </copyright>
@@ -143,7 +157,7 @@ local files (or just other URIs).</para>
 
 <section><title>Resolver Classes Version 1.1</title>
 
-<para>The <ulink url="resolver-1.1.zip" role="linktable" xreflabel="Resolver
+<para>The <ulink url="http://xml.apache.org/dist/commons/" role="linktable" xreflabel="Resolver
 Classes">Resolver classes</ulink> that are described
 in this article greatly simplify the task of using Catalog files
 to perform entity resolution. Many users will want to simply use
