@@ -59,10 +59,10 @@
     <include name="LICENSE.sax.txt" />
     <include name="README.sax.txt" />
   </patternset>
-  <property name="licenses.asf.dir" value="../.."/>
+  <property name="licenses.asf.dir" value="."/>
   <patternset id="licenses.asf" >
-    <include name="LICENSE.txt" />
-    <include name="README.txt" />
+    <include name="LICENSE" />  
+    <include name="NOTICE" />  
   </patternset>
   <property name="keys.external.dir" value="."/>
   <patternset id="keys.external">
