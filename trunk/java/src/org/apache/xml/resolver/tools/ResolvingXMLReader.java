@@ -59,11 +59,7 @@
 
 package org.apache.xml.resolver.tools;
 
-import java.io.IOException;
-import java.net.URL;
-
 import org.xml.sax.*;
-import org.xml.sax.helpers.XMLFilterImpl;
 
 import javax.xml.parsers.*;
 

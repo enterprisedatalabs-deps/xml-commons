@@ -59,10 +59,7 @@
 
 package org.apache.xml.resolver.readers;
 
-import java.lang.Integer;
-import java.util.Vector;
 import java.util.Hashtable;
-import java.util.Enumeration;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -74,11 +71,8 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.ParserConfigurationException;
 
 import org.apache.xml.resolver.Catalog;
-import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.readers.CatalogReader;
-import org.apache.xml.resolver.helpers.Debug;
-import org.apache.xml.resolver.helpers.PublicId;
 import org.apache.xml.resolver.helpers.Namespaces;
 
 import org.xml.sax.SAXException;

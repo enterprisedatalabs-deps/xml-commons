@@ -71,7 +71,6 @@ import javax.xml.parsers.*;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
-import org.apache.xml.resolver.helpers.Debug;
 
 /**
  * <p>A SAX Parser that performs catalog-based entity resolution.</p>

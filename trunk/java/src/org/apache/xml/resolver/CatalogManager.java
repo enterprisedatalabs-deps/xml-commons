@@ -59,11 +59,6 @@
 
 package org.apache.xml.resolver;
 
-import java.lang.ClassNotFoundException;
-import java.lang.IllegalAccessException;
-import java.lang.InstantiationException;
-import java.lang.SecurityException;
-import java.lang.ClassCastException;
 import java.net.URL;
 import java.net.MalformedURLException;
 

@@ -64,15 +64,12 @@ import java.io.IOException;
 import java.net.URL;
 import java.net.MalformedURLException;
 import java.util.Vector;
-import java.util.Date;
-import java.util.GregorianCalendar;
 
 import org.xml.sax.*;
 import org.xml.sax.helpers.*;
 
 import javax.xml.parsers.*;
 import javax.xml.transform.*;
-import javax.xml.transform.sax.SAXSource;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;

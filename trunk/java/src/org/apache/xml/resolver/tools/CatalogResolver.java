@@ -59,8 +59,6 @@
 
 package org.apache.xml.resolver.tools;
 
-import java.lang.ClassNotFoundException;
-import java.lang.ClassCastException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -75,7 +73,6 @@ import javax.xml.transform.sax.SAXSource;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
-import org.apache.xml.resolver.helpers.Debug;
 
 /**
  * <p>A SAX EntityResolver/JAXP URIResolver that uses catalogs.</p>

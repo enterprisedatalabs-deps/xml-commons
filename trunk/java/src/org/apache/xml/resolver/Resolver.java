@@ -59,32 +59,17 @@
 
 package org.apache.xml.resolver;
 
-import java.lang.Integer;
 import java.io.IOException;
-import java.io.File;
 import java.io.InputStream;
-import java.io.DataInputStream;
-import java.io.PrintWriter;
-import java.io.FileWriter;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.io.FileNotFoundException;
 import java.util.Enumeration;
-import java.util.Hashtable;
 import java.util.Vector;
 import java.net.URL;
 import java.net.URLConnection;
-import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
-import org.apache.xml.resolver.readers.CatalogReader;
 import org.apache.xml.resolver.readers.SAXCatalogReader;
 import org.apache.xml.resolver.readers.OASISXMLCatalogReader;
-import org.apache.xml.resolver.readers.ExtendedXMLCatalogReader;
 import org.apache.xml.resolver.readers.TR9401CatalogReader;
-import org.apache.xml.resolver.readers.TextCatalogReader;
-import org.apache.xml.resolver.helpers.Debug;
-import org.xml.sax.SAXException;
-import org.xml.sax.EntityResolver;
 import javax.xml.parsers.SAXParserFactory;
 
 /**

@@ -59,7 +59,6 @@
 
 package org.apache.xml.resolver.apps;
 
-import java.io.IOException;
 import java.net.URL;
 import java.net.MalformedURLException;
 

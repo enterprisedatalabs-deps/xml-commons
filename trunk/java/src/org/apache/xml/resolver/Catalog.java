@@ -59,12 +59,10 @@
 
 package org.apache.xml.resolver;
 
-import java.lang.Integer;
 import java.io.IOException;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
-import java.io.File;
 import java.io.DataInputStream;
 import java.util.Enumeration;
 import java.util.Hashtable;

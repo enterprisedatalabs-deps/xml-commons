@@ -59,8 +59,6 @@
 
 package org.apache.xml.resolver.readers;
 
-import java.lang.Integer;
-import java.io.DataInputStream;
 import java.io.InputStream;
 import java.io.IOException;
 import java.io.FileNotFoundException;
@@ -73,8 +71,6 @@ import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.readers.CatalogReader;
-import org.apache.xml.resolver.helpers.Debug;
-import org.apache.xml.resolver.helpers.PublicId;
 
 /**
  * <p>Parses plain text Catalog files.</p>
