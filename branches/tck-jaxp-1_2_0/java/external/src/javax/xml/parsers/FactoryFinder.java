@@ -154,6 +154,7 @@ class FactoryFinder {
             FileInputStream fis = ss.getFileInputStream(new File(configFile));
             Properties props = new Properties();
             props.load(fis);
+            fis.close();              
             String factoryClassName = props.getProperty(factoryId);
             if (factoryClassName != null) {
                 dPrint("found in jaxp.properties, value=" + factoryClassName);
