@@ -138,6 +138,7 @@ class FactoryFinder {
         synchronized (FactoryFinder.class) {    
             
             boolean runBlock = false;
+            FileInputStream fis = null;
 
             try {
                 if (lastModified >= 0) {
@@ -166,9 +167,8 @@ class FactoryFinder {
                    // Try to read from $java.home/lib/jaxp.properties
                        jaxpProperties = new Properties();
                    
-                       FileInputStream fis = ss.getFileInputStream(f);
+                       fis = ss.getFileInputStream(f);
                        jaxpProperties.load(fis);
-                       fis.close();
                 }       
                 
            } catch (Exception x) {
@@ -177,6 +177,16 @@ class FactoryFinder {
                // assert(x instanceof FileNotFoundException
                //        || x instanceof SecurityException)
                // In both cases, ignore and continue w/ next location
+           }
+           finally {
+               // try to close the input stream if one was opened.
+               if (fis != null) {
+                   try {
+                       fis.close();
+                   }
+                   // Ignore the exception.
+                   catch (IOException exc) {}
+               }
            }
        }
             
@@ -336,10 +346,17 @@ class FactoryFinder {
             // XXX Does not handle all possible input as specified by the
             // Jar Service Provider specification
             factoryClassName = rd.readLine();
-            rd.close();
         } catch (IOException x) {
             // No provider found
             return null;
+        }
+        finally {
+            try {
+                // try to close the reader.
+                rd.close();
+            }
+            // Ignore the exception.
+            catch (IOException exc) {}
         }
 
         if (factoryClassName != null &&
