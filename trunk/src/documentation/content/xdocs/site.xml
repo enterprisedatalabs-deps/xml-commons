@@ -38,13 +38,13 @@
 
   <external-refs>
     <xml.apache.org href="http://xml.apache.org/">
-      <cocoon href="cocoon/">
-        <catalogs href="userdocs/concepts/catalog.html"/>
-      </cocoon>
       <commons href="commons/">
       </commons>
       <forrest href="forrest/"/>
     </xml.apache.org>
+    <cocoon href="http://cocoon.apache.org/2.1/">
+      <catalogs href="userdocs/concepts/catalog.html"/>
+    </cocoon>
   </external-refs>
 
 </site>
