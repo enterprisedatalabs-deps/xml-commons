@@ -86,7 +86,7 @@
 
   <changes>
     <!-- Add new releases here -->
-    <release version="1.0" date="not-yet-released">
+    <release version="xml-commons-1.0" date="not-yet-released">
       <action type="add" context="docs" dev="crossley"
         due-to="Nicola Ken Barozzi" due-to-email="nicolaken@apache.org">
         Added the brilliant 
@@ -126,7 +126,18 @@
       </action>
     </release>
 
-    <release version="1.0b2a" date="2002-11-12">
+    <release version="xml-commons-resolver-1.1" date="not-yet-released">
+      <action type="add" context="docs" dev="ndw">
+        Added brief descriptions of new functionality to the
+        <link href="site:components/resolver/release-notes">release notes</link>.
+      </action>
+      <action type="add" context="docs" dev="crossley">
+        Copied the docs built by forrest into the distribution and linked
+        to javadocs.
+      </action>
+    </release>
+
+    <release version="xml-commons-resolver-1.0" date="2002-11-12">
       <action type="add" context="build" dev="curcuru">
         This release includes just the 1.0 XmlResolver component, by request
         from coccoon-dev and others. It is released for users who just want
@@ -137,20 +148,21 @@
       </action>
     </release>
 
-    <release version="1.0b2" date="2002-02-06">
+    <release version="xml-commons-1.0b2" date="2002-02-06">
       <action type="add" context="docs" dev="curcuru">
         Various LICENSE.* and README.* files for our external sources.
       </action>
       <action type="add" context="code" dev="curcuru">
-        New code! org.apache.xml.resolver.Resolver: Norm Walsh's entity
-        resolver utility is now checked in and building!
+        New code! org.apache.xml.resolver.Resolver: Norm Walsh's
+        <link href="site:components/resolver/overview">entity resolver</link>
+        utility is now checked in and building!
       </action>
       <action type="add" context="code">
         Minor javadoc fixes.
       </action>
     </release>
 
-    <release version="1.0b1" date="2002-01-11">
+    <release version="xml-commons-1.0b1" date="2002-01-11">
       <action type="add" context="code" dev="curcuru">
         <link href="site:components/which/overview">Which</link> -
         org.apache.env.Which - a simple environment check utility for
