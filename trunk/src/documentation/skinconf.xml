@@ -11,8 +11,8 @@ be used to configure the chosen Forrest skin.
   <!ENTITY % link.att 'name CDATA #REQUIRED href CDATA #REQUIRED'>
   <!ELEMENT skinconfig (disable-search?, disable-print-link?, disable-pdf-link?,
   disable-xml-link?, disable-compliance-links?, searchsite-domain?, searchsite-name?,
-  project-name, project-url, project-logo, group-name?, group-url?, group-logo?,
-  host-url?, host-logo?, year?, vendor?, trail?, credits?)*>
+  project-name, project-description, project-url, project-logo, group-name?, group-description?, group-url?, group-logo?,
+  host-url?, host-logo?, year?, vendor?, trail?, toc?, credits?)*>
   <!ELEMENT credits (credit*)>
   <!ELEMENT credit (name, url, image?, width?, height?)>
   <!-- id uniquely identifies the tool, and role indicates its function -->
@@ -26,9 +26,11 @@ be used to configure the chosen Forrest skin.
   <!ELEMENT searchsite-domain (#PCDATA)>
   <!ELEMENT searchsite-name (#PCDATA)>  
   <!ELEMENT project-name (#PCDATA)>
+  <!ELEMENT project-description (#PCDATA)>
   <!ELEMENT project-url (#PCDATA)>
   <!ELEMENT project-logo (#PCDATA)>
   <!ELEMENT group-name (#PCDATA)>
+  <!ELEMENT group-description (#PCDATA)>
   <!ELEMENT group-url (#PCDATA)>
   <!ELEMENT group-logo (#PCDATA)>
   <!ELEMENT host-url (#PCDATA)>
@@ -48,13 +50,15 @@ be used to configure the chosen Forrest skin.
   <!ELEMENT image (#PCDATA)>
   <!ELEMENT width (#PCDATA)>
   <!ELEMENT height (#PCDATA)>
+  <!ELEMENT toc EMPTY>
+  <!ATTLIST toc level CDATA #IMPLIED>
   ]>
 
 <skinconfig>
   <!-- Do we want to disable the Google search box? -->
   <disable-search>false</disable-search>
-  <!-- Do we want to disable the print link? -->
-  <disable-print-link>false</disable-print-link>  
+  <!-- Do we want to disable the print link? If enabled, invalid HTML 4.0.1 -->
+  <disable-print-link>true</disable-print-link>  
   <!-- Do we want to disable the PDF link? -->
   <disable-pdf-link>false</disable-pdf-link>
   <!-- Do we want to disable the xml source link? -->
@@ -68,12 +72,14 @@ be used to configure the chosen Forrest skin.
   <!-- mandatory project logo
        skin: forrest-site renders it at the top -->
   <project-name>xml-commons</project-name>
+  <project-description>Apache XML Commons</project-description>
   <project-url>http://xml.apache.org/xml-commons/</project-url>
   <project-logo>images/project-logo.gif</project-logo>
 
   <!-- optional group logo
        skin: forrest-site renders it at the top-left corner -->
   <group-name>Apache XML</group-name>
+  <group-description>Apache XML</group-description>
   <group-url>http://xml.apache.org/</group-url>
   <group-logo>images/group-logo.gif</group-logo>
 
@@ -94,6 +100,12 @@ be used to configure the chosen Forrest skin.
     <link2 name="xml.apache" href="http://xml.apache.org/"/>
     <link3 name="commons" href="http://xml.apache.org/commons/"/>
   </trail>
+
+  <!-- Configure how many "section" levels need to be included in the
+  generated Table of Contents (TOC). By default, if no toc element is provided
+  below, then 2 levels are included. Level 0 does not generate any TOC at all.
+  -->
+  <toc level="2"/>
 
   <!-- Credits are typically rendered as a set of small clickable images in the
   page footer -->
