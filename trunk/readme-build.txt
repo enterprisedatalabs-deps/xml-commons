@@ -14,6 +14,8 @@ installed). See http://xml.apache.org/commons/howto-forrest.html
 The website update cronjob happens via user dims at 01:00 and 13:00 GMT.
 
 ------------------------------------------------------------------------
+Step 1
+------
 cd xml-commons
 ant -projecthelp
 ... No point repeating the options here, but one hint:
@@ -24,6 +26,8 @@ ant all
 distribution.
 
 ------------------------------------------------------------------------
+Step 2
+------
 cd xml-commons/java
 ant -buildfile resolver.xml dist
 ... Builds separate resolver distribution and copies over some relevant
