@@ -151,61 +151,70 @@ class FactoryFinder {
         } catch (SecurityException se) {
             // Ignore and continue w/ next location
         }
-               
-        String javah = ss.getSystemProperty("java.home");
-        String configFile = javah + File.separator +
+
+        boolean fExists = false;
+        File f = null;
+        try {               
+            String javah = ss.getSystemProperty("java.home");
+            String configFile = javah + File.separator +
                 "lib" + File.separator + "jaxp.properties";
-        File f = new File(configFile);
-        
-        boolean fExists = ss.getFileExists(f);
+            
+            f = new File(configFile);
+            fExists = ss.getFileExists(f);
+            
+        } catch (SecurityException se) {
+            
+            // If there is a security exception, move on to next location.
+            lastModified = -1;
+            jaxpProperties = null;            
+        }    
         
         synchronized (FactoryFinder.class) {    
             
             boolean runBlock = false;
 
-            if (lastModified >= 0) {
+            try {
+                if (lastModified >= 0) {
 
-                // File has been modified, or didn't previously exist. 
-                // Need to reload properties    
-                if ((fExists) && 
-                      (lastModified < (lastModified = ss.getLastModified(f)))) {  
-                       runBlock = true;
+                    // File has been modified, or didn't previously exist. 
+                    // Need to reload properties    
+                    if ((fExists) && 
+                          (lastModified < (lastModified = ss.getLastModified(f)))) {  
+                          runBlock = true;
+                    } else {
+                        if (!fExists) {
+                         // file existed, but it's been deleted.
+                         lastModified = -1;
+                         jaxpProperties = null;
+                        }
+                    }        
                 } else {
-                   if (!fExists) {
-                      // file existed, but it's been deleted.
-                      lastModified = -1;
-                      jaxpProperties = null;
-                    }
-                }        
-            } else {
-                if (fExists) { 
-                    // File didn't exist, but it does now.
-                    runBlock = true;
-                    lastModified = ss.getLastModified(f);
-                }    
-            }
-            
-            if (runBlock == true) {
-               // Try to read from $java.home/lib/jaxp.properties
-                try {
- 
-                   jaxpProperties = new Properties();
+                    if (fExists) { 
+                        // File didn't exist, but it does now.
+                        runBlock = true;
+                        lastModified = ss.getLastModified(f);
+                    }    
+                }
+         
+                if (runBlock == true) {
+                   // Try to read from $java.home/lib/jaxp.properties
+                       jaxpProperties = new Properties();
                    
-                   FileInputStream fis = ss.getFileInputStream(f);
-                   jaxpProperties.load(fis);
-                   fis.close();
+                       FileInputStream fis = ss.getFileInputStream(f);
+                       jaxpProperties.load(fis);
+                       fis.close();
+                }       
                 
-               } catch (Exception x) {
-                   lastModified = -1;
-                   jaxpProperties = null;
-                // assert(x instanceof FileNotFoundException
-                //        || x instanceof SecurityException)
-                // In both cases, ignore and continue w/ next location
-               }
-            }   
-        }
+           } catch (Exception x) {
+               lastModified = -1;
+               jaxpProperties = null;
+               // assert(x instanceof FileNotFoundException
+               //        || x instanceof SecurityException)
+               // In both cases, ignore and continue w/ next location
+           }
+       }
             
-        if (jaxpProperties != null) {            
+       if (jaxpProperties != null) {            
             String factoryClassName = jaxpProperties.getProperty(factoryId);
             if (factoryClassName != null) {
                 dPrint("found in jaxp.properties, value=" + factoryClassName);
