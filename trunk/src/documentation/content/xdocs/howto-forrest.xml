@@ -68,7 +68,6 @@ See temporary demo at
 <link href="http://cvs.apache.org/~crossley/commons/">http://cvs.apache.org/~crossley/commons/</link>
 </li>
 <li>Synchronise changes with any to README.html until we are in production</li>
-<li>Commit src/documentation/* to xml-commons CVS</li>
 <li>Commit the HTML/PDF result to xml-site/targets CVS</li>
 <li>Add link to xml.apache.org/index.html</li>
 <li>Later get Forrest to automatically build our website by extracting sources
