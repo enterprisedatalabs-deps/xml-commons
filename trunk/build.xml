@@ -14,6 +14,13 @@ just creates a distribution out of all of them.
   <property file="build.properties"/>
 
   <!-- Name and version information -->
+  <!-- NOTE: In the future, it's likely we will be releasing each 
+       component individually, so there really isn't a need for a 
+       version number for the whole xml-commons project.  This section
+       and the distro stuff in this file needs to be reworked.
+       Note, however, the docs section in this file, esp. forrest stuff, 
+       should be kept for the whole xml-commons project. Sep-03 -sc
+  -->
   <!-- Versions similar to Xalan builds: major.minor [isbeta release | release] 
        Version flow: 
         Beta builds leading up to 1.0 gold: 1.0.b1, 1.0.b2, ... 
@@ -29,7 +36,7 @@ just creates a distribution out of all of them.
   <property name="version.major" value="1"/>
   <property name="version.minor" value="0"/>
   <property name="version.isbeta" value="b"/><!-- values: 'b'|'' -->
-  <property name="version.release" value="2"/>
+  <property name="version.release" value="3"/>
   <property name="version" value="${version.major}.${version.minor}.${version.isbeta}${version.release}" />
   
   <!-- Location of the system's temporary directory; all output sent here -->
