@@ -41,7 +41,7 @@ just creates a distribution out of all of them.
 
   <!-- Public Targets -->
   <target name="all"
-          depends="jars,dist"
+          depends="docs,jars,dist"
           description="Default all target; calls every sub-build file directly.">
   </target>
 
@@ -70,6 +70,9 @@ just creates a distribution out of all of them.
       <!-- Assumption! Each subproject creates built files within itself -->
       <fileset dir="java/"/>
     </copy>  
+
+    <!-- Copy the documentation that has already been built by Forrest -->
+    <!-- No need, because forrest builds directly into ${dist.dir}/site/ -->
 
     <!-- Copy pertinent top-level files -->
     <copy todir="${dist.dir}/${dist.basename}">
@@ -101,6 +104,16 @@ just creates a distribution out of all of them.
     <ant dir="java" antfile="resolver.xml" target="clean" >
     </ant>
   </target>
+
+  <target name="docs">
+    <!-- call forrest to prepare the docs -->
+    <ant target="site" />
+
+    <!-- copy the various javadocs into the website docs -->
+<!-- FIXME: not yet done -->
+
+  </target>
   
+  <!-- import the Forrest build targets -->
   &forrest-targets;
 </project>
