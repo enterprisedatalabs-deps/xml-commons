@@ -90,45 +90,45 @@ import javax.xml.parsers.*;
  * @version 1.0
  */
 public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser {
-    /** The catalog object needs to be stored by the object so that
-     * SAX callbacks can use it.
-     */
-    protected Catalog catalog = null;
+  /** The catalog object needs to be stored by the object so that
+   * SAX callbacks can use it.
+   */
+  protected Catalog catalog = null;
 
-    /** Set the current catalog. */
-    public void setCatalog (Catalog catalog) {
-	this.catalog = catalog;
-    }
+  /** Set the current catalog. */
+  public void setCatalog (Catalog catalog) {
+    this.catalog = catalog;
+  }
 
-    /** Get the current catalog. */
-    public Catalog getCatalog () {
-	return catalog;
-    }
+  /** Get the current catalog. */
+  public Catalog getCatalog () {
+    return catalog;
+  }
 
-    /** The constructor */
-    public XCatalogReader(SAXParserFactory parserFactory) {
-      super(parserFactory);
-    }
+  /** The constructor */
+  public XCatalogReader(SAXParserFactory parserFactory) {
+    super(parserFactory);
+  }
 
-    // ----------------------------------------------------------------------
-    // Implement the SAX DocumentHandler interface
+  // ----------------------------------------------------------------------
+  // Implement the SAX DocumentHandler interface
 
-    /** <p>The SAX <code>setDocumentLocator</code> method does nothing.</p> */
-    public void setDocumentLocator (Locator locator) {
-	return;
-    }
+  /** <p>The SAX <code>setDocumentLocator</code> method does nothing.</p> */
+  public void setDocumentLocator (Locator locator) {
+    return;
+  }
 
-    /** <p>The SAX <code>startDocument</code> method does nothing.</p> */
-    public void startDocument ()
-	throws SAXException {
-	return;
-    }
+  /** <p>The SAX <code>startDocument</code> method does nothing.</p> */
+  public void startDocument ()
+    throws SAXException {
+    return;
+  }
 
-    /** <p>The SAX <code>endDocument</code> method does nothing.</p> */
-    public void endDocument ()
-	throws SAXException {
-	return;
-    }
+  /** <p>The SAX <code>endDocument</code> method does nothing.</p> */
+  public void endDocument ()
+    throws SAXException {
+    return;
+  }
 
   /**
    * <p>The SAX <code>startElement</code> method recognizes elements
@@ -155,26 +155,26 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
       entryType = catalog.BASE;
       entryArgs.add(atts.getValue("HRef"));
 
-      Debug.message(4, "Base", atts.getValue("HRef"));
+      catalog.getCatalogManager().debug.message(4, "Base", atts.getValue("HRef"));
     } else if (localName.equals("Delegate")) {
       entryType = catalog.DELEGATE_PUBLIC;
       entryArgs.add(atts.getValue("PublicId"));
       entryArgs.add(atts.getValue("HRef"));
 
-      Debug.message(4, "Delegate",
+      catalog.getCatalogManager().debug.message(4, "Delegate",
 		    PublicId.normalize(atts.getValue("PublicId")),
 		    atts.getValue("HRef"));
     } else if (localName.equals("Extend")) {
       entryType = catalog.CATALOG;
       entryArgs.add(atts.getValue("HRef"));
 
-      Debug.message(4, "Extend", atts.getValue("HRef"));
+      catalog.getCatalogManager().debug.message(4, "Extend", atts.getValue("HRef"));
     } else if (localName.equals("Map")) {
       entryType = catalog.PUBLIC;
       entryArgs.add(atts.getValue("PublicId"));
       entryArgs.add(atts.getValue("HRef"));
 
-      Debug.message(4, "Map",
+      catalog.getCatalogManager().debug.message(4, "Map",
 		    PublicId.normalize(atts.getValue("PublicId")),
 		    atts.getValue("HRef"));
     } else if (localName.equals("Remap")) {
@@ -182,14 +182,14 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
       entryArgs.add(atts.getValue("SystemId"));
       entryArgs.add(atts.getValue("HRef"));
 
-      Debug.message(4, "Remap",
+      catalog.getCatalogManager().debug.message(4, "Remap",
 		    atts.getValue("SystemId"),
 		    atts.getValue("HRef"));
     } else if (localName.equals("XMLCatalog")) {
       // nop, start of catalog
     } else {
       // This is equivalent to an invalid catalog entry type
-      Debug.message(1, "Invalid catalog entry type", localName);
+      catalog.getCatalogManager().debug.message(1, "Invalid catalog entry type", localName);
     }
 
     if (entryType >= 0) {
@@ -198,9 +198,9 @@ public class XCatalogReader extends SAXCatalogReader implements SAXCatalogParser
 	catalog.addEntry(ce);
       } catch (CatalogException cex) {
 	if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	  Debug.message(1, "Invalid catalog entry type", localName);
+	  catalog.getCatalogManager().debug.message(1, "Invalid catalog entry type", localName);
 	} else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	  Debug.message(1, "Invalid catalog entry", localName);
+	  catalog.getCatalogManager().debug.message(1, "Invalid catalog entry", localName);
 	}
       }
     }

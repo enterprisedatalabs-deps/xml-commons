@@ -170,7 +170,7 @@ public class TR9401CatalogReader extends TextCatalogReader {
 	  }
 	  unknownEntry.addElement(token);
 	} else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	  Debug.message(1, "Invalid catalog entry", token);
+	  catalog.getCatalogManager().debug.message(1, "Invalid catalog entry", token);
 	  unknownEntry = null;
 	}
       }

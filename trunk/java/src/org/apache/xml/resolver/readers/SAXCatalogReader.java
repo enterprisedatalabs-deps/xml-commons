@@ -71,6 +71,7 @@ import java.net.URLConnection;
 import java.net.MalformedURLException;
 import java.net.UnknownHostException;
 import org.apache.xml.resolver.Catalog;
+import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.readers.CatalogReader;
@@ -159,6 +160,33 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     return parserClass;
   }
 
+  /** The debug class to use for this reader.
+   *
+   * This is a bit of a hack. Anyway, whenever we read for a catalog,
+   * we extract the debug object
+   * from the catalog's manager so that we can use it to print messages.
+   *
+   * In production, we don't really expect any messages so it doesn't
+   * really matter. But it's still a bit of a hack.
+   */
+  protected Debug debug = CatalogManager.getStaticManager().debug;
+
+  /** The constructor */
+  public SAXCatalogReader() {
+    parserFactory = null;
+    parserClass = null;
+  }
+
+  /** The constructor */
+  public SAXCatalogReader(SAXParserFactory parserFactory) {
+    this.parserFactory = parserFactory;
+  }
+
+  /** The constructor */
+  public SAXCatalogReader(String parserClass) {
+    this.parserClass = parserClass;
+  }
+
   /** Set the SAXCatalogParser class for the given namespace/root
      * element type.
      */
@@ -184,22 +212,6 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     }
   }
 
-  /** The constructor */
-  public SAXCatalogReader() {
-    parserFactory = null;
-    parserClass = null;
-  }
-
-  /** The constructor */
-  public SAXCatalogReader(SAXParserFactory parserFactory) {
-    this.parserFactory = parserFactory;
-  }
-
-  /** The constructor */
-  public SAXCatalogReader(String parserClass) {
-    this.parserClass = parserClass;
-  }
-
   /**
    * <p>Parse an XML Catalog file.</p>
    *
@@ -221,11 +233,13 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       url = new URL("file:///" + fileUrl);
     }
 
+    debug = catalog.getCatalogManager().debug;
+
     try {
       URLConnection urlCon = url.openConnection();
       readCatalog(catalog, urlCon.getInputStream());
     } catch (FileNotFoundException e) {
-      Debug.message(1, "Failed to load catalog, file not found",
+      catalog.getCatalogManager().debug.message(1, "Failed to load catalog, file not found",
 		    url.toString());
     }
   }
@@ -245,9 +259,11 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
 
     // Create an instance of the parser
     if (parserFactory == null && parserClass == null) {
-      Debug.message(1, "Cannot read SAX catalog without a parser");
+      debug.message(1, "Cannot read SAX catalog without a parser");
       throw new CatalogException(CatalogException.UNPARSEABLE);
     }
+
+    debug = catalog.getCatalogManager().debug;
 
     this.catalog = catalog;
 
@@ -350,9 +366,9 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       if (saxParserClass == null) {
 	abandonHope = true;
 	if (namespaceURI == null) {
-	  Debug.message(2, "No Catalog parser for " + name);
+	  debug.message(2, "No Catalog parser for " + name);
 	} else {
-	  Debug.message(2, "No Catalog parser for "
+	  debug.message(2, "No Catalog parser for "
 			+ "{" + namespaceURI + "}"
 			+ name);
 	}
@@ -369,19 +385,19 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       } catch (ClassNotFoundException cnfe) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, cnfe.toString());
+	debug.message(2, cnfe.toString());
       } catch (InstantiationException ie) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, ie.toString());
+	debug.message(2, ie.toString());
       } catch (IllegalAccessException iae) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, iae.toString());
+	debug.message(2, iae.toString());
       } catch (ClassCastException cce ) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, cce.toString());
+	debug.message(2, cce.toString());
       }
     } else {
       saxParser.startElement(name, atts);
@@ -411,9 +427,9 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       if (saxParserClass == null) {
 	abandonHope = true;
 	if (namespaceURI == null) {
-	  Debug.message(2, "No Catalog parser for " + localName);
+	  debug.message(2, "No Catalog parser for " + localName);
 	} else {
-	  Debug.message(2, "No Catalog parser for "
+	  debug.message(2, "No Catalog parser for "
 			+ "{" + namespaceURI + "}"
 			+ localName);
 	}
@@ -430,19 +446,19 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       } catch (ClassNotFoundException cnfe) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, cnfe.toString());
+	debug.message(2, cnfe.toString());
       } catch (InstantiationException ie) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, ie.toString());
+	debug.message(2, ie.toString());
       } catch (IllegalAccessException iae) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, iae.toString());
+	debug.message(2, iae.toString());
       } catch (ClassCastException cce ) {
 	saxParser = null;
 	abandonHope = true;
-	Debug.message(2, cce.toString());
+	debug.message(2, cce.toString());
       }
     } else {
       saxParser.startElement(namespaceURI, localName, qName, atts);

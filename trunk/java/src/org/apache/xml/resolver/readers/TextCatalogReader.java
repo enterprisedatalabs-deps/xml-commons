@@ -147,8 +147,8 @@ public class TextCatalogReader implements CatalogReader {
     try {
       readCatalog(catalog, urlCon.getInputStream());
     } catch (FileNotFoundException e) {
-      Debug.message(1, "Failed to load catalog, file not found",
-		    catURL.toString());
+      catalog.getCatalogManager().debug.message(1, "Failed to load catalog, file not found",
+						catURL.toString());
     }
   }
 
@@ -205,7 +205,7 @@ public class TextCatalogReader implements CatalogReader {
 	  }
 	  unknownEntry.addElement(token);
 	} else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	  Debug.message(1, "Invalid catalog entry", token);
+	  catalog.getCatalogManager().debug.message(1, "Invalid catalog entry", token);
 	  unknownEntry = null;
 	}
       }

@@ -132,16 +132,16 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
 	entryArgs.add(baseURI);
 	baseURIStack.push(baseURI);
 
-	Debug.message(4, "xml:base", baseURI);
+	debug.message(4, "xml:base", baseURI);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (base)", localName);
+	    debug.message(1, "Invalid catalog entry (base)", localName);
 	  }
 	}
 
@@ -157,7 +157,7 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
 	  entryArgs.add(atts.getValue("suffix"));
 	  entryArgs.add(atts.getValue("uri"));
 
-	  Debug.message(4, "uriSuffix",
+	  debug.message(4, "uriSuffix",
 			atts.getValue("suffix"),
 			atts.getValue("uri"));
 	}
@@ -167,13 +167,13 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
 	  entryArgs.add(atts.getValue("suffix"));
 	  entryArgs.add(atts.getValue("uri"));
 
-	  Debug.message(4, "systemSuffix",
+	  debug.message(4, "systemSuffix",
 			atts.getValue("suffix"),
 			atts.getValue("uri"));
 	}
       } else {
 	// This is equivalent to an invalid catalog entry type
-	Debug.message(1, "Invalid catalog entry type", localName);
+	debug.message(1, "Invalid catalog entry type", localName);
       }
 
       if (entryType >= 0) {
@@ -182,9 +182,9 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry", localName);
+	    debug.message(1, "Invalid catalog entry", localName);
 	  }
 	}
       }
@@ -217,16 +217,16 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
 	entryType = catalog.BASE;
 	entryArgs.add(baseURI);
 
-	Debug.message(4, "(reset) xml:base", baseURI);
+	debug.message(4, "(reset) xml:base", baseURI);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (rbase)", localName);
+	    debug.message(1, "Invalid catalog entry (rbase)", localName);
 	  }
 	}
       }

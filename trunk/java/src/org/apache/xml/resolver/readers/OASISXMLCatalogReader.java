@@ -91,8 +91,8 @@ import org.w3c.dom.*;
  */
 public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalogParser {
   /** The catalog object needs to be stored by the object so that
-     * SAX callbacks can use it.
-     */
+   * SAX callbacks can use it.
+   */
   protected Catalog catalog = null;
 
   /** The namespace name of OASIS ERTC catalogs */
@@ -108,6 +108,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
   /** Set the current catalog. */
   public void setCatalog (Catalog catalog) {
     this.catalog = catalog;
+    debug = catalog.getCatalogManager().debug;
   }
 
   /** Get the current catalog. */
@@ -195,16 +196,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	entryArgs.add(baseURI);
 	baseURIStack.push(baseURI);
 
-	Debug.message(4, "xml:base", baseURI);
+	debug.message(4, "xml:base", baseURI);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (base)", localName);
+	    debug.message(1, "Invalid catalog entry (base)", localName);
 	  }
 	}
 
@@ -224,7 +225,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	} else if (override.equals("system")) {
 	  override = "no";
 	} else {
-	  Debug.message(1,
+	  debug.message(1,
 			"Invalid prefer: must be 'system' or 'public'",
 			localName);
 	  override = catalog.getDefaultOverride();
@@ -234,16 +235,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	entryArgs.add(override);
 	overrideStack.push(override);
 
-	Debug.message(4, "override", override);
+	debug.message(4, "override", override);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (override)", localName);
+	    debug.message(1, "Invalid catalog entry (override)", localName);
 	  }
 	}
 
@@ -260,7 +261,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("publicIdStartString"));
 	  entryArgs.add(atts.getValue("catalog"));
 
-	  Debug.message(4, "delegatePublic",
+	  debug.message(4, "delegatePublic",
 			PublicId.normalize(atts.getValue("publicIdStartString")),
 			atts.getValue("catalog"));
 	}
@@ -270,7 +271,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("systemIdStartString"));
 	  entryArgs.add(atts.getValue("catalog"));
 
-	  Debug.message(4, "delegateSystem",
+	  debug.message(4, "delegateSystem",
 			atts.getValue("systemIdStartString"),
 			atts.getValue("catalog"));
 	}
@@ -280,7 +281,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("uriStartString"));
 	  entryArgs.add(atts.getValue("catalog"));
 
-	  Debug.message(4, "delegateURI",
+	  debug.message(4, "delegateURI",
 			atts.getValue("uriStartString"),
 			atts.getValue("catalog"));
 	}
@@ -290,7 +291,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("systemIdStartString"));
 	  entryArgs.add(atts.getValue("rewritePrefix"));
 
-	  Debug.message(4, "rewriteSystem",
+	  debug.message(4, "rewriteSystem",
 			atts.getValue("systemIdStartString"),
 			atts.getValue("rewritePrefix"));
 	}
@@ -300,7 +301,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("uriStartString"));
 	  entryArgs.add(atts.getValue("rewritePrefix"));
 
-	  Debug.message(4, "rewriteURI",
+	  debug.message(4, "rewriteURI",
 			atts.getValue("uriStartString"),
 			atts.getValue("rewritePrefix"));
 	}
@@ -309,7 +310,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryType = Catalog.CATALOG;
 	  entryArgs.add(atts.getValue("catalog"));
 
-	  Debug.message(4, "nextCatalog", atts.getValue("catalog"));
+	  debug.message(4, "nextCatalog", atts.getValue("catalog"));
 	}
       } else if (localName.equals("public")) {
 	if (checkAttributes(atts, "publicId", "uri")) {
@@ -317,7 +318,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("publicId"));
 	  entryArgs.add(atts.getValue("uri"));
 
-	  Debug.message(4, "public",
+	  debug.message(4, "public",
 			PublicId.normalize(atts.getValue("publicId")),
 			atts.getValue("uri"));
 	}
@@ -327,7 +328,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("systemId"));
 	  entryArgs.add(atts.getValue("uri"));
 
-	  Debug.message(4, "system",
+	  debug.message(4, "system",
 			atts.getValue("systemId"),
 			atts.getValue("uri"));
 	}
@@ -337,7 +338,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(atts.getValue("name"));
 	  entryArgs.add(atts.getValue("uri"));
 
-	  Debug.message(4, "uri",
+	  debug.message(4, "uri",
 			atts.getValue("name"),
 			atts.getValue("uri"));
 	}
@@ -347,7 +348,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	// nop, a group
       } else {
 	// This is equivalent to an invalid catalog entry type
-	Debug.message(1, "Invalid catalog entry type", localName);
+	debug.message(1, "Invalid catalog entry type", localName);
       }
 
       if (entryType >= 0) {
@@ -356,9 +357,9 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry", localName);
+	    debug.message(1, "Invalid catalog entry", localName);
 	  }
 	}
       }
@@ -374,16 +375,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	entryArgs.add(baseURI);
 	baseURIStack.push(baseURI);
 
-	Debug.message(4, "xml:base", baseURI);
+	debug.message(4, "xml:base", baseURI);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (base)", localName);
+	    debug.message(1, "Invalid catalog entry (base)", localName);
 	  }
 	}
 
@@ -422,7 +423,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	entryArgs.add(atts.getValue("uri"));
       } else {
 	// This is equivalent to an invalid catalog entry type
-	Debug.message(1, "Invalid catalog entry type", localName);
+	debug.message(1, "Invalid catalog entry type", localName);
       }
 
       if (entryType >= 0) {
@@ -431,9 +432,9 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry", localName);
+	    debug.message(1, "Invalid catalog entry", localName);
 	  }
 	}
       }
@@ -442,7 +443,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 
   public boolean checkAttributes (Attributes atts, String attName) {
     if (atts.getValue(attName) == null) {
-      Debug.message(1, "Error: required attribute " + attName + " missing.");
+      debug.message(1, "Error: required attribute " + attName + " missing.");
       return false;
     } else {
       return true;
@@ -479,16 +480,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	entryType = catalog.BASE;
 	entryArgs.add(baseURI);
 
-	Debug.message(4, "(reset) xml:base", baseURI);
+	debug.message(4, "(reset) xml:base", baseURI);
 
 	try {
 	  CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	  catalog.addEntry(ce);
 	} catch (CatalogException cex) {
 	  if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	    Debug.message(1, "Invalid catalog entry type", localName);
+	    debug.message(1, "Invalid catalog entry type", localName);
 	  } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	    Debug.message(1, "Invalid catalog entry (rbase)", localName);
+	    debug.message(1, "Invalid catalog entry (rbase)", localName);
 	  }
 	}
       }
@@ -505,16 +506,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  entryArgs.add(override);
 	  overrideStack.push(override);
 
-	  Debug.message(4, "(reset) override", override);
+	  debug.message(4, "(reset) override", override);
 
 	  try {
 	    CatalogEntry ce = new CatalogEntry(entryType, entryArgs);
 	    catalog.addEntry(ce);
 	  } catch (CatalogException cex) {
 	    if (cex.getExceptionType() == CatalogException.INVALID_ENTRY_TYPE) {
-	      Debug.message(1, "Invalid catalog entry type", localName);
+	      debug.message(1, "Invalid catalog entry type", localName);
 	    } else if (cex.getExceptionType() == CatalogException.INVALID_ENTRY) {
-	      Debug.message(1, "Invalid catalog entry (roverride)", localName);
+	      debug.message(1, "Invalid catalog entry (roverride)", localName);
 	    }
 	  }
 	}

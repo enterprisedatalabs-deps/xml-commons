@@ -229,11 +229,12 @@ public class DOMCatalogReader implements CatalogReader {
 
     if (domParserClass == null) {
       if (namespaceURI == null) {
-	Debug.message(1, "No Catalog parser for " + localName);
+	catalog.getCatalogManager().debug.message(1, "No Catalog parser for "
+						  + localName);
       } else {
-	Debug.message(1, "No Catalog parser for "
-		      + "{" + namespaceURI + "}"
-		      + localName);
+	catalog.getCatalogManager().debug.message(1, "No Catalog parser for "
+						  + "{" + namespaceURI + "}"
+						  + localName);
       }
       return;
     }
@@ -243,16 +244,16 @@ public class DOMCatalogReader implements CatalogReader {
     try {
       domParser = (DOMCatalogParser) Class.forName(domParserClass).newInstance();
     } catch (ClassNotFoundException cnfe) {
-      Debug.message(1, "Cannot load XML Catalog Parser class", domParserClass);
+      catalog.getCatalogManager().debug.message(1, "Cannot load XML Catalog Parser class", domParserClass);
       throw new CatalogException(CatalogException.UNPARSEABLE);
     } catch (InstantiationException ie) {
-      Debug.message(1, "Cannot instantiate XML Catalog Parser class", domParserClass);
+      catalog.getCatalogManager().debug.message(1, "Cannot instantiate XML Catalog Parser class", domParserClass);
       throw new CatalogException(CatalogException.UNPARSEABLE);
     } catch (IllegalAccessException iae) {
-      Debug.message(1, "Cannot access XML Catalog Parser class", domParserClass);
+      catalog.getCatalogManager().debug.message(1, "Cannot access XML Catalog Parser class", domParserClass);
       throw new CatalogException(CatalogException.UNPARSEABLE);
     } catch (ClassCastException cce ) {
-      Debug.message(1, "Cannot cast XML Catalog Parser class", domParserClass);
+      catalog.getCatalogManager().debug.message(1, "Cannot cast XML Catalog Parser class", domParserClass);
       throw new CatalogException(CatalogException.UNPARSEABLE);
     }
 
