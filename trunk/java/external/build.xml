@@ -6,7 +6,7 @@
 -->
 <project name="xml-commons" default="jar" basedir=".">
 
-  <property name="external-module" value="SAX,SAX2-ext 1.0,DOM2,JAXP" />
+  <property name="external-module" value="JAXP 1.1, DOM2, SAX2, SAX2-ext 1.0" />
   <property name="src.dir" value="src" />
   <property name="docs.dir" value="xdocs" />
   <property name="build.dir" value="build" />
