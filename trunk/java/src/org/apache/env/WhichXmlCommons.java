@@ -213,6 +213,12 @@ public class WhichXmlCommons implements WhichProject
 
         // Try to find older jaxp.jar in the classpath, etc.
         int ignored = WhichJar.searchClasspaths(hash, "jaxp.jar", options);
+        
+        // Also try to find varous Sun shipped classes from JAXP packs, etc.
+        ignored = WhichJar.searchClasspaths(hash, "dom.jar", options);
+        ignored = WhichJar.searchClasspaths(hash, "sax.jar", options);
+        ignored = WhichJar.searchClasspaths(hash, "jaxp-api.jar", options);
+        
 
         return status;
     }

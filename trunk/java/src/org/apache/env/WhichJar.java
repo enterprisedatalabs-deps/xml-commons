@@ -157,6 +157,20 @@ public abstract class WhichJar  // prevent instantiation; provide static service
 
         // Grab the actual path from the System
         String path = System.getProperty(pathName);
+        if (null == path)
+        {
+            // Protect cases where the path isn't found
+            hash.put(
+                jarName
+                + WhichConstant.ITEM_DESC[WhichConstant.ITEM_WARNING],
+                    "searchPath [" + pathName
+                    + "] not found!");
+
+            return (WhichConstant.isStrict(options)
+                              ? WhichConstant.ITEM_WARNING
+                              : WhichConstant.ITEM_NOTFOUND);
+        }
+        
         StringTokenizer st = new StringTokenizer(path, File.pathSeparator);
         int retVal = WhichConstant.ITEM_UNKNOWN;
         boolean jarFound = false;
@@ -238,6 +252,20 @@ public abstract class WhichJar  // prevent instantiation; provide static service
 
         // Grab the actual path(s) from the System
         String path = System.getProperty(pathName);
+        if (null == path)
+        {
+            // Protect cases where the path isn't found
+            hash.put(
+                jarName
+                + WhichConstant.ITEM_DESC[WhichConstant.ITEM_WARNING],
+                    " searchDirs [" + pathName
+                    + "] not found!");
+
+            return (WhichConstant.isStrict(options)
+                              ? WhichConstant.ITEM_WARNING
+                              : WhichConstant.ITEM_NOTFOUND);
+        }
+
         StringTokenizer st = new StringTokenizer(path, File.pathSeparator);
         int retVal = WhichConstant.ITEM_UNKNOWN;
 

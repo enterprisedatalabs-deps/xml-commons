@@ -177,7 +177,6 @@ public class Which
         try
         {
             hash.put("java" + WhichConstant.TAG_VERSION, System.getProperty("java.version"));
-            hash.put("java.runtime.name", System.getProperty("java.runtime.name"));
             hash.put("file.encoding", System.getProperty("file.encoding"));
             hash.put("java.vendor", System.getProperty("java.vendor"));
             hash.put("os.name", System.getProperty("os.name"));
@@ -185,6 +184,15 @@ public class Which
         catch (Exception e)
         {
             hash.put("Which" + WhichConstant.TAG_ERROR, "Accessing System.getProperty(...) threw: " + e.toString());
+        }
+        try
+        {
+            // Not available on JDK 1.1.x
+            hash.put("java.runtime.name", System.getProperty("java.runtime.name"));
+        } 
+        catch (Exception e)
+        {
+            hash.put("Which" + WhichConstant.TAG_ERROR + "11x", "Accessing System.getProperty(java.runtime.name) threw: " + e.toString());
         
         }
     }
@@ -230,11 +238,14 @@ public class Which
                 Hashtable subHash = new Hashtable();
                 WhichProject proj = WhichFactory.newWhichProject(projName,
                                         options);
-                int tmpRetVal = proj.getInfo(subHash, options);
+                int subStatus = proj.getInfo(subHash, options);
+                
+                subHash.put(projName + WhichConstant.TAG_STATUS,
+                        WhichConstant.ITEM_DESC[subStatus]);
 
                 hash.put(projName + WhichConstant.TAG_HASHINFO, subHash);
 
-                retVal = Math.max(tmpRetVal, retVal);
+                retVal = Math.max(subStatus, retVal);
             }
             catch (Exception e)
             {
@@ -243,6 +254,7 @@ public class Which
                 hash.put(projName
                          + WhichConstant.ITEM_DESC[WhichConstant.ITEM_ERROR],
                              "newWhichProject threw: " + e.toString());
+                e.printStackTrace();     
 
                 retVal = Math.max(WhichConstant.ITEM_ERROR, retVal);
             }
