@@ -164,7 +164,7 @@ to perform entity resolution. Many users will want to simply use
 these classes directly <quote>out of the box</quote> with their applications
 (such as Xalan and Saxon), but developers may also be interested in
 the
-<ulink url="apidocs/index.html" role="linktable" xreflabel="JavaDoc API Documentation">JavaDoc
+<ulink url="../apidocs/resolver/index.html" role="linktable" xreflabel="JavaDoc API Documentation">JavaDoc
 API Documentation</ulink>.
 </para>
 
@@ -800,7 +800,7 @@ in <xref linkend="ex1"/> demonstrates how straightforward this is:</para>
 <filename>CatalogManager.properties</filename> file on your 
 <envar>CLASSPATH</envar>.
 (For all the
-gory details about these classes, consult <ulink url="apidocs/index.html">the
+gory details about these classes, consult <ulink url="../apidocs/resolver/index.html">the
 API documentation</ulink>.) You can explicitly parse your own catalogs (perhaps
 taken from command line arguments or a Preferences dialog) instead of or in
 addition to the system catalogs.</para>
