@@ -78,6 +78,11 @@ Also, you may need to adjust src/documentation/sitemap.xmap
           description="This is the default target.  Compiles the program and docs.">
   </target>
 
+  <target name="gump"
+          depends="jar,javadocs"
+          description="This is the gump target.  Compiles the program and generates javadoc.">
+  </target>
+
   <target name="compile" depends="init"
     description="Compile all classes">
 
