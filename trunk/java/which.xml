@@ -46,7 +46,7 @@ Build file for org.apache.env.Which service. No dependencies.
   <property name="build.optimize" value="off"/>
   
   <!-- Document constants -->
-  <property name="company.name" value="Apache"/>
+  <property name="company.name" value="Apache Software Foundation"/>
   
   <property name="copyright.date" value="2001"/>
   <property name="copyright.message"
