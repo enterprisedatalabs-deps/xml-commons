@@ -3,9 +3,6 @@
 <document> 
   <header> 
     <title>Resolver overview</title> 
-    <authors>
-      <person name="Norman Walsh" email="ndw@apache.org"/> 
-    </authors> 
   </header> 
   <body> 
     <anchor id="overview"/>
@@ -23,6 +20,11 @@
         <li>
           <link href="../apidocs/resolver/index.html">API docs</link>
           - the complete Javadocs explain the code.
+        </li>
+        <li>
+          <link href="tips.html">Tips</link>
+          - various things to help you get started, such as configuration
+          files and default catalogs.
         </li>
       </ul>
     </section>

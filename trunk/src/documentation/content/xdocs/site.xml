@@ -15,6 +15,7 @@
       <article label="Article" href="resolver-article.html"/>
       <release-notes label="Release Notes" href="resolver-release-notes.html"/>
       <apidocs label="API docs" href="../apidocs/resolver/index.html"/>
+      <tips label="Tips" href="tips.html"/>
     </resolver>
     <which label="Which" href="which/">
       <overview label="Overview" href="index.html"/>

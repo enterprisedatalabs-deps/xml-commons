@@ -84,6 +84,12 @@
         Added the brilliant 
         <link href="http://nagoya.apache.org/eyebrowse/BrowseList?listName=commons-dev@xml.apache.org&amp;by=thread&amp;from=320776">xml-commons logo</link>.
       </action>
+      <action type="add" context="docs" dev="crossley"
+        due-to="Mark Diggory" due-to-email="mdiggory@latte.harvard.edu">
+        Annotated example CatalogManager.properties for Resolver
+        (see <link href="http://marc.theaimsgroup.com/?l=xml-commons-dev&amp;m=106273408211244">discussion</link>)
+        and new <link href="components/resolver/tips.html">Tips</link> page.
+      </action>
     </release>
     <release version="0.5" date="2003-09-05">
       <action type="add" context="docs" dev="curcuru">
