@@ -157,7 +157,7 @@ local files (or just other URIs).</para>
 
 <section><title>Resolver Classes Version 1.1</title>
 
-<para>The <ulink url="http://xml.apache.org/dist/commons/" role="linktable" xreflabel="Resolver
+<para>The <ulink url="http://xml.apache.org/dist/xml/commons/" role="linktable" xreflabel="Resolver
 Classes">Resolver classes</ulink> that are described
 in this article greatly simplify the task of using Catalog files
 to perform entity resolution. Many users will want to simply use
