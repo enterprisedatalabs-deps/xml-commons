@@ -29,6 +29,8 @@ Build file for org.apache.xml.resolver. No dependencies.
   <property name="docs.user.dir" value="${docs.dir}/docs"/>
   <property name="docs.java.dir" value="${docs.dir}/apidocs/resolver"/>
   <property name="docs.site.dir" value="../build/site"/>
+  <property name="docs.src.dir"
+    value="../src/documentation/content/xdocs/components/resolver"/>
   <property name="dist.basename" value="${name.resolver}-${impl.version}"/> 
 
   <!-- Source constants and directories -->
@@ -168,7 +170,7 @@ Both ways have system-specific pathnames, so both may bust on your system.
       <arg value="org.apache.xml.resolver.tools.CatalogResolver"/>
 -->
       <arg value="-IN"/>
-      <arg value="docs/resolver.xml"/>
+      <arg value="${docs.src.dir}/resolver-article.xml"/>
       <arg value="-OUT"/>
       <arg value="${build.dir}/docs/resolver.html"/>
       <arg value="-XSL"/>
@@ -186,7 +188,7 @@ Both ways have system-specific pathnames, so both may bust on your system.
       <arg value="-ENTITYRESOLVER"/>
       <arg value="org.apache.xml.resolver.tools.CatalogResolver"/>
       <arg value="-IN"/>
-      <arg value="docs/release-notes.xml"/>
+      <arg value="${docs.src.dir}/resolver-release-notes.xml"/>
       <arg value="-OUT"/>
       <arg value="${build.dir}/docs/release-notes.html"/>
       <arg value="-XSL"/>
