@@ -71,11 +71,11 @@ N = Do not apply any license here - foreign stuff or not needed
      |   |                   |-- helpers
      |   |                   |-- readers
      |   |                   `-- tools
-     |   `-- tests
-     |       `-- resolver
-     |           |-- catalogs
-     |           |-- dtds
-     |           `-- src
+L    |   `-- tests
+L    |       `-- resolver
+L    |           |-- catalogs
+L    |           |-- dtds
+L    |           `-- src
 L    `-- src
 L        `-- documentation
 L            |-- content
