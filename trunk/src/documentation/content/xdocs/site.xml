@@ -48,7 +48,7 @@
     <cvs label="CVS" href="http://cvs.apache.org/viewcvs/xml-commons/"/>
     <mail-lists label="Mail lists" href="index.html#mailing"/>
     <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/?l=xml-commons-dev"/>
-    <issues label="Bugs and Issues" href="http://nagoya.apache.org/bugzilla/"/>
+    <issues label="Bugs and Issues" href="http://issues.apache.org/bugzilla/"/>
     <howto-forrest label="How-to Forrest" href="howto-forrest.html"/>
   </getting-involved>
 
