@@ -2,7 +2,7 @@
  * The Apache Software License, Version 1.1
  *
  *
- * Copyright (c) 2001 The Apache Software Foundation.  All rights 
+ * Copyright (c) 2001, 2003 The Apache Software Foundation.  All rights 
  * reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -84,6 +84,12 @@ class FactoryFinder {
     /** Controls debugging output to stderr */
     private static boolean debug;
 
+    /** Cache the contents of the jaxp.properties file, if used. */
+    private static Properties jaxpProperties = null;
+
+    /** Cache the timestamp of the jaxp.properties file, if used. */
+    private static long lastModified = -1;
+
     // Define system property "jaxp.debug" to get output
     static {
         try {
@@ -145,26 +151,67 @@ class FactoryFinder {
         } catch (SecurityException se) {
             // Ignore and continue w/ next location
         }
-
-        // Try to read from $java.home/lib/jaxp.properties
-        try {
-            String javah = ss.getSystemProperty("java.home");
-            String configFile = javah + File.separator +
+               
+        String javah = ss.getSystemProperty("java.home");
+        String configFile = javah + File.separator +
                 "lib" + File.separator + "jaxp.properties";
-            FileInputStream fis = ss.getFileInputStream(new File(configFile));
-            Properties props = new Properties();
-            props.load(fis);
-            fis.close();            
-            String factoryClassName = props.getProperty(factoryId);
+        File f = new File(configFile);
+        
+        boolean fExists = ss.getFileExists(f);
+        
+        synchronized (FactoryFinder.class) {    
+            
+            boolean runBlock = false;
+
+            if (lastModified >= 0) {
+
+                // File has been modified, or didn't previously exist. 
+                // Need to reload properties    
+                if ((fExists) && 
+                      (lastModified < (lastModified = ss.getLastModified(f)))) {  
+                       runBlock = true;
+                } else {
+                   if (!fExists) {
+                      // file existed, but it's been deleted.
+                      lastModified = -1;
+                      jaxpProperties = null;
+                    }
+                }        
+            } else {
+                if (fExists) { 
+                    // File didn't exist, but it does now.
+                    runBlock = true;
+                    lastModified = ss.getLastModified(f);
+                }    
+            }
+            
+            if (runBlock == true) {
+               // Try to read from $java.home/lib/jaxp.properties
+                try {
+ 
+                   jaxpProperties = new Properties();
+                   
+                   FileInputStream fis = ss.getFileInputStream(f);
+                   jaxpProperties.load(fis);
+                   fis.close();
+                
+               } catch (Exception x) {
+                   lastModified = -1;
+                   jaxpProperties = null;
+                // assert(x instanceof FileNotFoundException
+                //        || x instanceof SecurityException)
+                // In both cases, ignore and continue w/ next location
+               }
+            }   
+        }
+            
+        if (jaxpProperties != null) {            
+            String factoryClassName = jaxpProperties.getProperty(factoryId);
             if (factoryClassName != null) {
                 dPrint("found in jaxp.properties, value=" + factoryClassName);
                 return newInstance(factoryClassName, cl, true);
             }
-        } catch (Exception x) {
-            // assert(x instanceof FileNotFoundException
-            //        || x instanceof SecurityException)
-            // In both cases, ignore and continue w/ next location
-        }
+        }   
 
         // Try Jar Service Provider Mechanism
         Object provider = findJarServiceProvider(factoryId);
