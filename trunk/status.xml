@@ -13,8 +13,16 @@
 
   <todo>
     <actions priority="high">
-      <action context="build" dev="curcuru">
+      <action context="build" dev="open">
+        The 'build dist' for resolver is not picking up the tests and examples
+        in xml-commons/java/tests/resolver/
+      </action>
+      <action context="build" dev="open">
         Fix resolver.xml build file to have -src and -bin distros.
+      </action>
+      <action context="build" dev="open">
+        Ensure proper line-endings in .zip and .tar.gz
+        (evidently .zip is for Win and .tar.gz is for UNIX.
       </action>
       <action context="docs" dev="open">
         Finish attending to license inconsistencies as per:
