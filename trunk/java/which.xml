@@ -148,6 +148,7 @@ Build file for org.apache.env.Which service. No dependencies.
     <java classname="org.apache.env.Which">
       <classpath>
         <pathelement location="${env.jar}"/>
+        <pathelement path="${java.class.path}"/>
       </classpath>
     </java> 
     <echo message="END Simple test: just call Which (manual verification required)."/>
