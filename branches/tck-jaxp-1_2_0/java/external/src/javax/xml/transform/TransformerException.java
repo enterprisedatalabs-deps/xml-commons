@@ -54,7 +54,6 @@
 package javax.xml.transform;
 
 import java.lang.reflect.Method;
-import java.lang.IllegalAccessException;
 import java.lang.reflect.InvocationTargetException;
 
 import javax.xml.transform.SourceLocator;

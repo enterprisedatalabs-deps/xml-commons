@@ -55,8 +55,6 @@ package javax.xml.transform.stream;
 
 import javax.xml.transform.*;
 
-import java.lang.String;
-
 import java.io.OutputStream;
 import java.io.Writer;
 import java.io.File;

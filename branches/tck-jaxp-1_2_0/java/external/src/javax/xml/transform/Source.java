@@ -53,12 +53,6 @@
  */
 package javax.xml.transform;
 
-import java.lang.String;
-
-import java.io.InputStream;
-import java.io.Reader;
-
-
 /**
  * An object that implements this interface contains the information
  * needed to act as source input (XML source or transformation instructions).

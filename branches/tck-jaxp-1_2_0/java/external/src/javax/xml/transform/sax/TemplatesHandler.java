@@ -56,7 +56,6 @@ package javax.xml.transform.sax;
 import javax.xml.transform.*;
 
 import org.xml.sax.ContentHandler;
-import org.xml.sax.ext.LexicalHandler;
 
 
 /**

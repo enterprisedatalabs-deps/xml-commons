@@ -55,7 +55,6 @@
 
 package javax.xml.parsers;
 
-import org.xml.sax.Parser;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXNotRecognizedException;
 import org.xml.sax.SAXNotSupportedException;

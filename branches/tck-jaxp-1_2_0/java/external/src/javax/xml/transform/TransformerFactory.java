@@ -53,19 +53,6 @@
  */
 package javax.xml.transform;
 
-import java.io.IOException;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.BufferedReader;
-
-import java.util.Properties;
-import java.util.Enumeration;
-
-import java.lang.reflect.Method;
-import java.lang.reflect.InvocationTargetException;
-
 /**
  * A TransformerFactory instance can be used to create
  * {@link javax.xml.transform.Transformer} and
