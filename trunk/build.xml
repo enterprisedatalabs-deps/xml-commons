@@ -26,7 +26,7 @@ just creates a distribution out of all of them.
   <property name="version.major" value="1"/>
   <property name="version.minor" value="0"/>
   <property name="version.isbeta" value="b"/><!-- values: 'b'|'' -->
-  <property name="version.release" value="1"/>
+  <property name="version.release" value="2"/>
   <property name="version" value="${version.major}.${version.minor}.${version.isbeta}${version.release}" />
   
   <!-- Location of the system's temporary directory; all output sent here -->
