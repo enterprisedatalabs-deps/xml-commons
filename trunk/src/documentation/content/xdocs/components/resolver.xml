@@ -11,9 +11,15 @@
     <anchor id="overview"/>
     <section>
       <title>Overview</title>
-      <p>
-        ### Fixme: add overview of Resolver here.
+      <p>See the current set of resolver docs java/docs/resolver.html
+      See the current /java/docs/releasenotes.html.
       </p>
+      <fixme author="curcuru">Need to either update existing resolver docs to 
+      use forrest or provide a stylesheet to translate it (it uses Docbook since 
+      ndw used that).  Also need to either move docs or provide correct links 
+      to the resolver-specific docs.
+      </fixme>
+
     </section>
 
   </body>

@@ -4,6 +4,7 @@
   <header> 
     <title>Components of xml-commons</title> 
     <authors>
+      <person name="Shane Curcuru" email="curcuru@apache.org"/> 
       <person name="David Crossley" email="crossley@apache.org"/> 
     </authors> 
   </header> 
@@ -12,15 +13,18 @@
     <section>
       <title>Overview</title>
       <p>
-        These are some of the components that are provided by Apache XML
-        Commons.
+        These are some of the components that are provided by the Apache XML
+        Commons project.
       </p>
       <ul>
         <li><link href="resolver.html">Resolver</link>
-          - ### Fixme: add concise description here.
+          An XML Entity and URI Resolver donated by Norman Walsh.
         </li>
         <li><link href="which.html">Which</link>
-          - ### Fixme: add concise description here.
+          A simple environment checking utility for Apache projects by Shane Curcuru
+        </li>
+        <li><link href="external.html">External Interfaces (xml-apis)</link>
+          An Apache-hosted set of externally-defined standards interfaces, namely DOM, SAX, and JAXP.
         </li>
       </ul>
     </section>

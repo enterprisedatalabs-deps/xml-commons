@@ -14,6 +14,7 @@
     <menu-item label="Overview" href="index.html"/>
     <menu-item label="Resolver" href="resolver.html"/>
     <menu-item label="Which" href="which.html"/>
+    <menu-item label="External" href="external.html"/>
   </menu>
 
 </book>
