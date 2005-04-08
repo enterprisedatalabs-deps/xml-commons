@@ -2,9 +2,7 @@
 // http://www.saxproject.org
 // Written by David Megginson
 // NO WARRANTY!  This class is in the Public Domain.
-
 // $Id$
-
 
 package org.xml.sax;
 
@@ -50,6 +48,8 @@ public class SAXNotRecognizedException extends SAXException
 	super(message);
     }
 
+    // Added serialVersionUID to preserve binary compatibility 
+    static final long serialVersionUID = 5440506620509557213L;
 }
 
 // end of SAXNotRecognizedException.java

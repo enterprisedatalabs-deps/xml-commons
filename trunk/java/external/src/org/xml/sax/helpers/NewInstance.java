@@ -3,7 +3,6 @@
 // Written by Edwin Goei, edwingo@apache.org
 // and by David Brownell, dbrownell@users.sourceforge.net
 // NO WARRANTY!  This class is in the Public Domain.
-
 // $Id$
 
 package org.xml.sax.helpers;

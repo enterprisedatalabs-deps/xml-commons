@@ -3,7 +3,6 @@
 // Written by David Megginson
 // and by David Brownell
 // NO WARRANTY!  This class is in the Public Domain.
-
 // $Id$
 
 package org.xml.sax.helpers;
@@ -110,7 +109,7 @@ final public class XMLReaderFactory
 	
 	// 1. try the JVM-instance-wide system property
 	try { className = System.getProperty (property); }
-	catch (Exception e) { /* normally fails for applets */ }
+	catch (RuntimeException e) { /* normally fails for applets */ }
 
 	// 2. if that fails, try META-INF/services/
 	if (className == null) {
@@ -141,6 +140,7 @@ final public class XMLReaderFactory
 	    // EXAMPLE:
 	    // className = "com.example.sax.XmlReader";
 	    // or a $JAVA_HOME/jre/lib/*properties setting...
+            className = "org.apache.xerces.parsers.SAXParser";
 
 // END DISTRIBUTION-SPECIFIC
 	}

@@ -148,6 +148,8 @@ public class SAXException extends Exception {
      */    
     private Exception exception;
     
+    // Added serialVersionUID to preserve binary compatibility 
+    static final long serialVersionUID = 583241635256073760L;
 }
 
 // end of SAXException.java
