@@ -96,7 +96,8 @@ public class TR9401CatalogReader extends TextCatalogReader {
    * identifiers. There is no delegate entry for system identifiers
    * or URIs.</p>
    *
-   * @param fileUrl  The URL or filename of the catalog file to process
+   * @param catalog The Catalog to populate
+   * @param is The input stream from which to read the TR9401 Catalog
    *
    * @throws MalformedURLException Improper fileUrl
    * @throws IOException Error reading catalog file

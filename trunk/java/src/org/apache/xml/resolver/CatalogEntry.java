@@ -219,7 +219,7 @@ public class CatalogEntry {
   /**
    * Construct a catalog entry of the specified type.
    *
-   * @param name The name of the entry type
+   * @param type The entry type
    * @param args A String Vector of arguments
    * @throws InvalidCatalogEntryTypeException if no such entry type
    * exists.

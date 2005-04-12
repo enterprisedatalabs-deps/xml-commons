@@ -464,9 +464,6 @@ public class CatalogManager {
   /**
    * Set the relativeCatalogs setting.
    *
-   * @return The relativeCatalogs setting from the propertyFile or the
-   * defaultRelativeCatalogs.
-   *
    * @see #getRelativeCatalogs()
    */
   public void setRelativeCatalogs (boolean relative) {
@@ -606,8 +603,6 @@ public class CatalogManager {
 
   /**
    * Set the prefer public setting.
-   *
-   * @return True if public identifiers are preferred.
    */
   public void setPreferPublic (boolean preferPublic) {
     this.preferPublic = new Boolean(preferPublic);
