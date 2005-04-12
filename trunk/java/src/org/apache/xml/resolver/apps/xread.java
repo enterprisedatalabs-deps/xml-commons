@@ -90,6 +90,8 @@ import org.apache.xml.resolver.helpers.Debug;
  * <dd>Perform a well-formed parse, not a validating parse.</dd>
  * <dt><code>-v</code> (the default)</dt>
  * <dd>Perform a validating parse.</dd>
+ * <dt><code>-s</code></dt>
+ * <dd>Enable W3C XML Schema validation.</dd>
  * <dt><code>-n</code></dt>
  * <dd>Perform a namespace-ignorant parse.</dd>
  * <dt><code>-N</code> (the default)</dt>
@@ -123,6 +125,7 @@ public class xread
     int     maxErrs    = 10;
     boolean nsAware    = true;
     boolean validating = true;
+    boolean useSchema  = false;
     boolean showWarnings = (debuglevel > 2);
     boolean showErrors = true;
     Vector catalogFiles = new Vector();
@@ -141,6 +144,11 @@ public class xread
 
       if (args[i].equals("-v")) {
 	validating = true;
+	continue;
+      }
+
+      if (args[i].equals("-s")) {
+	useSchema = true;
 	continue;
       }
 
@@ -196,6 +204,9 @@ public class xread
     try {
       reader.setFeature("http://xml.org/sax/features/namespaces", nsAware);
       reader.setFeature("http://xml.org/sax/features/validation", validating);
+      if (useSchema) {
+	reader.setFeature("http://apache.org/xml/features/validation/schema", true);
+      }
     } catch (SAXException e) {
       // nop;
     }
