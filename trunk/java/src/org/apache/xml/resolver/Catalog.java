@@ -1274,7 +1274,7 @@ public class Catalog {
     while (en.hasMoreElements()) {
       CatalogEntry e = (CatalogEntry) en.nextElement();
       if (e.getEntryType() == DOCUMENT) {
-	return e.getEntryArg(1); //FIXME check this
+	return e.getEntryArg(0);
       }
     }
 
