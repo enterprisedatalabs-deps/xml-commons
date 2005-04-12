@@ -84,6 +84,8 @@ public class CatalogException extends Exception {
   public static final int UNPARSEABLE = 6;
   /** XML but parse failed */
   public static final int PARSE_FAILED = 7;
+  /** Text catalog ended in mid-comment */
+  public static final int UNENDED_COMMENT = 8;
 
   /**
    * The embedded exception if tunnelling, or null.
