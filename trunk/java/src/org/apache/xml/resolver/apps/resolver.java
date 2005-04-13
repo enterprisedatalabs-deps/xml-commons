@@ -62,15 +62,10 @@ import java.net.URL;
 import java.net.MalformedURLException;
 import java.util.Vector;
 
-import org.xml.sax.*;
-import org.xml.sax.helpers.*;
-
-import javax.xml.parsers.*;
-import javax.xml.transform.*;
-
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.Debug;
+import org.apache.xml.resolver.helpers.FileURL;
 import org.apache.xml.resolver.tools.CatalogResolver;
 
 /**
@@ -237,9 +232,7 @@ public class resolver {
       // Calculate the appropriate BASE URI
       try {
 	// tack on a basename because URLs point to files not dirs
-	String userdir = System.getProperty("user.dir");
-	userdir.replace('\\', '/');
-	base = new URL("file:///" + userdir + "/basename");
+	base = FileURL.makeURL("basename");
       } catch (MalformedURLException e) {
 	String userdir = System.getProperty("user.dir");
 	userdir.replace('\\', '/');

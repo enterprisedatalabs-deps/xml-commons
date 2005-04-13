@@ -61,13 +61,16 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.net.URL;
 
-import org.xml.sax.*;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+import org.xml.sax.Attributes;
 import org.xml.sax.helpers.XMLFilterImpl;
-
-import javax.xml.parsers.*;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
+
+import org.apache.xml.resolver.helpers.FileURL;
 
 /**
  * A SAX XMLFilter that performs catalog-based entity resolution.
@@ -313,7 +316,7 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
       }
 
       if (allowXMLCatalogPI) {
-	if (catalogManager.allowOasisXMLCatalogPI()) {
+	if (catalogManager.getAllowOasisXMLCatalogPI()) {
 	  catalogManager.debug.message(4,"oasis-xml-catalog PI", pidata);
 
 	  if (catalog != null) {
@@ -347,12 +350,10 @@ public class ResolvingXMLFilter extends XMLFilterImpl {
 
   /** Save the base URI of the document being parsed. */
   private void setupBaseURI(String systemId) {
-    String userdir = System.getProperty("user.dir");
     URL cwd = null;
 
-    userdir.replace('\\', '/');
     try {
-      cwd = new URL("file:///" + userdir + "/basename");
+      cwd = FileURL.makeURL("basename");
     } catch (MalformedURLException mue) {
       cwd = null;
     }

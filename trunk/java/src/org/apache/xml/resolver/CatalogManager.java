@@ -363,25 +363,40 @@ public class CatalogManager {
    * defaultVerbosity.
    */
   private int queryVerbosity () {
+    String defaultVerbStr = Integer.toString(defaultVerbosity);
+
     String verbStr = System.getProperty(pVerbosity);
 
     if (verbStr == null) {
       if (resources==null) readProperties();
-      if (resources==null) return defaultVerbosity;
-      try {
-	verbStr = resources.getString("verbosity");
-      } catch (MissingResourceException e) {
-	return defaultVerbosity;
+      if (resources != null) {
+	try {
+	  verbStr = resources.getString("verbosity");
+	} catch (MissingResourceException e) {
+	  verbStr = defaultVerbStr;
+	}
+      } else {
+	verbStr = defaultVerbStr;
       }
     }
 
+    int verb = defaultVerbosity;
+
     try {
-      int verb = Integer.parseInt(verbStr.trim());
-      return verb;
+      verb = Integer.parseInt(verbStr.trim());
     } catch (Exception e) {
       System.err.println("Cannot parse verbosity: \"" + verbStr + "\"");
-      return defaultVerbosity;
     }
+
+    // This is a bit of a hack. After we've successfully got the verbosity,
+    // we have to use it to set the default debug level,
+    // if the user hasn't already set the default debug level.
+    if (verbosity == null) {
+      debug.setDebug(verb);
+      verbosity = new Integer(verb);
+    }
+
+    return verb;
   }
 
   /**

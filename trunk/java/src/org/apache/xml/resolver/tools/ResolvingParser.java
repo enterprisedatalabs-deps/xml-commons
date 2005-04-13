@@ -62,12 +62,22 @@ import java.net.URL;
 import java.net.MalformedURLException;
 import java.util.Locale;
 
-import org.xml.sax.*;
+import org.xml.sax.Parser;
+import org.xml.sax.InputSource;
+import org.xml.sax.Locator;
+import org.xml.sax.ErrorHandler;
+import org.xml.sax.DTDHandler;
+import org.xml.sax.DocumentHandler;
+import org.xml.sax.AttributeList;
+import org.xml.sax.EntityResolver;
+import org.xml.sax.SAXException;
 
-import javax.xml.parsers.*;
+import javax.xml.parsers.SAXParserFactory;
+import javax.xml.parsers.SAXParser;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
+import org.apache.xml.resolver.helpers.FileURL;
 
 /**
  * A SAX Parser that performs catalog-based entity resolution.
@@ -305,7 +315,7 @@ public class ResolvingParser
       }
 
       if (allowXMLCatalogPI) {
-	if (catalogManager.allowOasisXMLCatalogPI()) {
+	if (catalogManager.getAllowOasisXMLCatalogPI()) {
 	  catalogManager.debug.message(4,"oasis-xml-catalog PI", pidata);
 
 	  if (catalog != null) {
@@ -433,12 +443,10 @@ public class ResolvingParser
     parser.setDocumentHandler(this);
     parser.setDTDHandler(this);
 
-    String userdir = System.getProperty("user.dir");
     URL cwd = null;
 
-    userdir.replace('\\', '/');
     try {
-      cwd = new URL("file:///" + userdir + "/basename");
+      cwd = FileURL.makeURL("basename");
     } catch (MalformedURLException mue) {
       cwd = null;
     }

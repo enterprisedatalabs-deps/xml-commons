@@ -61,15 +61,21 @@ import java.io.InputStream;
 import java.net.URL;
 import java.net.MalformedURLException;
 
-import org.xml.sax.*;
-import org.xml.sax.helpers.*;
+import org.xml.sax.SAXException;
+import org.xml.sax.XMLReader;
+import org.xml.sax.InputSource;
+import org.xml.sax.EntityResolver;
 
-import javax.xml.parsers.*;
-import javax.xml.transform.*;
 import javax.xml.transform.sax.SAXSource;
+import javax.xml.transform.Source;
+import javax.xml.transform.URIResolver;
+import javax.xml.transform.TransformerException;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.parsers.SAXParserFactory;
 
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
+import org.apache.xml.resolver.helpers.FileURL;
 
 /**
  * A SAX EntityResolver/JAXP URIResolver that uses catalogs.
@@ -356,17 +362,8 @@ public class CatalogResolver implements EntityResolver, URIResolver {
       URL url = new URL(uri);
       return url.toString();
     } catch (MalformedURLException mue) {
-      String dir = System.getProperty("user.dir");
-      String file = "";
-
-      if (dir.endsWith("/")) {
-	file = "file://" + dir + uri;
-      } else {
-	file = "file://" + dir + "/" + uri;
-      }
-
       try {
-	URL fileURL = new URL(file);
+	URL fileURL = FileURL.makeURL(uri);
 	return fileURL.toString();
       } catch (MalformedURLException mue2) {
 	// bail

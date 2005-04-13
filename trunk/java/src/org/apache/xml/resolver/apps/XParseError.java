@@ -59,8 +59,10 @@ package org.apache.xml.resolver.apps;
 import java.net.URL;
 import java.net.MalformedURLException;
 
-import org.xml.sax.*;
-import org.xml.sax.helpers.*;
+import org.xml.sax.SAXParseException;
+import org.xml.sax.ErrorHandler;
+
+import org.apache.xml.resolver.helpers.FileURL;
 
 /**
  * An ErrorHandler for xparse.
@@ -101,17 +103,8 @@ public class XParseError implements ErrorHandler {
     showErrors = errors;
     showWarnings = warnings;
 
-    String dir = System.getProperty("user.dir");
-    String file = "";
-
-    if (dir.endsWith("/")) {
-      file = "file:" + dir + "file";
-    } else {
-      file = "file:" + dir + "/" + file;
-    }
-
     try {
-      URL url = new URL(file);
+      URL url = FileURL.makeURL("basename");
       baseURI = url.toString();
     } catch (MalformedURLException mue) {
       // nop;

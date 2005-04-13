@@ -61,18 +61,23 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
 import java.io.DataInputStream;
+
 import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.Vector;
+
 import java.net.URL;
 import java.net.MalformedURLException;
+
+import javax.xml.parsers.SAXParserFactory;
+
 import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.PublicId;
 import org.apache.xml.resolver.readers.CatalogReader;
 import org.apache.xml.resolver.readers.SAXCatalogReader;
 import org.apache.xml.resolver.readers.TR9401CatalogReader;
 import org.apache.xml.resolver.readers.OASISXMLCatalogReader;
-import javax.xml.parsers.SAXParserFactory;
+import org.apache.xml.resolver.helpers.FileURL;
 
 /**
  * Represents OASIS Open Catalog files.
@@ -836,10 +841,10 @@ public class Catalog {
     // properly...
     try {
       // tack on a basename because URLs point to files not dirs
-      String userdir = fixSlashes(System.getProperty("user.dir"));
-      catalogCwd = new URL("file:" + userdir + "/basename");
+      catalogCwd = FileURL.makeURL("basename");
     } catch (MalformedURLException e) {
-      String userdir = fixSlashes(System.getProperty("user.dir"));
+      String userdir = System.getProperty("user.dir");
+      userdir.replace('\\', '/');
       catalogManager.debug.message(1, "Malformed URL on cwd", userdir);
       catalogCwd = null;
     }

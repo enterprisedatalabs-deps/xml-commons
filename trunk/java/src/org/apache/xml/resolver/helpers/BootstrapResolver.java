@@ -225,17 +225,8 @@ public class BootstrapResolver implements EntityResolver, URIResolver {
       URL url = new URL(uri);
       return url.toString();
     } catch (MalformedURLException mue) {
-      String dir = System.getProperty("user.dir");
-      String file = "";
-
-      if (dir.endsWith("/")) {
-	file = "file://" + dir + uri;
-      } else {
-	file = "file://" + dir + "/" + uri;
-      }
-
       try {
-	URL fileURL = new URL(file);
+	URL fileURL = FileURL.makeURL(uri);
 	return fileURL.toString();
       } catch (MalformedURLException mue2) {
 	// bail
