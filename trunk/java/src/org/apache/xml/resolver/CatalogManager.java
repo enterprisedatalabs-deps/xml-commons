@@ -631,7 +631,7 @@ public class CatalogManager {
   private boolean queryUseStaticCatalog () {
     String staticCatalog = System.getProperty(pStatic);
 
-    if (useStaticCatalog == null) {
+    if (staticCatalog == null) {
       if (resources==null) readProperties();
       if (resources==null) return defaultUseStaticCatalog;
       try {
