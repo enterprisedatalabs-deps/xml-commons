@@ -284,6 +284,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 			atts.getValue("systemIdStartString"),
 			atts.getValue("rewritePrefix"));
 	}
+      } else if (localName.equals("systemSuffix")) {
+	if (checkAttributes(atts, "systemIdSuffix", "uri")) {
+	  entryType = Catalog.SYSTEM_SUFFIX;
+	  entryArgs.add(atts.getValue("systemIdSuffix"));
+	  entryArgs.add(atts.getValue("uri"));
+
+	  debug.message(4, "systemSuffix",
+			atts.getValue("systemIdSuffix"),
+			atts.getValue("uri"));
+	}
       } else if (localName.equals("rewriteURI")) {
 	if (checkAttributes(atts, "uriStartString", "rewritePrefix")) {
 	  entryType = Catalog.REWRITE_URI;
@@ -293,6 +303,16 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	  debug.message(4, "rewriteURI",
 			atts.getValue("uriStartString"),
 			atts.getValue("rewritePrefix"));
+	}
+      } else if (localName.equals("uriSuffix")) {
+	if (checkAttributes(atts, "uriSuffix", "uri")) {
+	  entryType = Catalog.URI_SUFFIX;
+	  entryArgs.add(atts.getValue("uriSuffix"));
+	  entryArgs.add(atts.getValue("uri"));
+
+	  debug.message(4, "uriSuffix",
+			atts.getValue("uriSuffix"),
+			atts.getValue("uri"));
 	}
       } else if (localName.equals("nextCatalog")) {
 	if (checkAttributes(atts, "catalog")) {

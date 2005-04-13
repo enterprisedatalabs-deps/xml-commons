@@ -193,7 +193,7 @@ public class CatalogManager {
   /** Current catalog files list. */
   private String catalogFiles = null;
 
-  /** Did the catalgoFiles come from the properties file? */
+  /** Did the catalogFiles come from the properties file? */
   private boolean fromPropertiesFile = false;
 
   /** Default verbosity level if there is no property setting for it. */

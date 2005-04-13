@@ -122,4 +122,31 @@ public class BasicResolverTests extends TestCase {
 
     assertTrue(local.equals(resolved));
   }
+
+  public void testSystemSuffix() {
+    String resolved = null;
+    String local = "file:/usr/local/xml/docbook/4.4/docbookx.dtd";
+
+    try {
+      resolved = catalog.resolveSystem("http://any/random/path/to/docbookx.dtd");
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    assertTrue(local.equals(resolved));
+  }
+
+  public void testUriSuffix() {
+    String resolved = null;
+    String local = "file:/usr/local/xsl/docbook/html/docbook.xsl";
+
+    try {
+      resolved = catalog.resolveURI("http://any/path/to/html/docbook.xsl");
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    assertTrue(local.equals(resolved));
+  }
+
 }

@@ -8,13 +8,13 @@
           uri="file:///local/system-resolver.dtd"/>
 
   <rewriteSystem systemIdStartString="http://rewrite.example.org/"
-		 rewritePrefix="/short/"/>
+		 rewritePrefix="file:///short/"/>
 
   <rewriteSystem systemIdStartString="http://rewrite.example.org/longest/"
-		 rewritePrefix="/longest/"/>
+		 rewritePrefix="file:///longest/"/>
 
   <rewriteSystem systemIdStartString="http://rewrite.example.org/long"
-		 rewritePrefix="/long/"/>
+		 rewritePrefix="file:///long/"/>
 
   <uri name="http://example.org/someURI"
        uri="file:///local/uri"/>
@@ -28,5 +28,11 @@
 		  catalog="delegate-system.xml"/>
 
   <nextCatalog catalog="tr9401.xml"/>
+
+  <systemSuffix systemIdSuffix="/docbookx.dtd"
+		uri="file:///usr/local/xml/docbook/4.4/docbookx.dtd"/>
+
+  <uriSuffix uriSuffix="/html/docbook.xsl"
+	     uri="file:///usr/local/xsl/docbook/html/docbook.xsl"/>
 
 </catalog>
