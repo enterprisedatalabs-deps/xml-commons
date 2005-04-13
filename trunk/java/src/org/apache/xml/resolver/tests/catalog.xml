@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+
+  <public publicId="-//Apache//DTD Resolver Test//EN"
+          uri="file:///local/public-resolver.dtd"/>
+
+  <system systemId="http://example.org/resolver.dtd"
+          uri="file:///local/system-resolver.dtd"/>
+
+  <rewriteSystem systemIdStartString="http://rewrite.example.org/"
+		 rewritePrefix="/short/"/>
+
+  <rewriteSystem systemIdStartString="http://rewrite.example.org/longest/"
+		 rewritePrefix="/longest/"/>
+
+  <rewriteSystem systemIdStartString="http://rewrite.example.org/long"
+		 rewritePrefix="/long/"/>
+
+  <uri name="http://example.org/someURI"
+       uri="file:///local/uri"/>
+
+  <group xml:base="http://www.example.org/">
+    <uri name="http://example.org/someOtherURI"
+	 uri="file:///local/other/uri"/>
+  </group>
+
+  <delegateSystem systemIdStartString="http://delegate.example.org/"
+		  catalog="delegate-system.xml"/>
+
+  <nextCatalog catalog="tr9401.xml"/>
+
+</catalog>

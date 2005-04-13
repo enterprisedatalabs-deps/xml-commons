@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<x:catalog xmlns:x="urn:oasis:names:tc:entity:xmlns:xml:catalog"
+	   xmlns="urn:oasis:names:tc:entity:xmlns:tr9401:catalog">
+
+  <document name="http://example.org/default-document"
+	    uri="file:///default-document"/>
+
+</x:catalog>
+
