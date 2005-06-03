@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2005 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -157,9 +157,9 @@ public class QName implements Serializable {
      * as specified in <a href="http://www.w3.org/TR/REC-xml-names/">Namespaces
      * in XML</a>.</p>
      *
-     * @param namespaceURI Namespace URI of the <code>QName<code>
-     * @param localPart    local part of the <code>QName<code>
-     * @param prefix       prefix of the <code>QName<code>
+     * @param namespaceURI Namespace URI of the <code>QName</code>
+     * @param localPart    local part of the <code>QName</code>
+     * @param prefix       prefix of the <code>QName</code>
      */
     public QName(String namespaceURI, String localPart, String prefix) {
 
