@@ -95,7 +95,7 @@
 
   <target name="javadoc" depends="prepare"
     description="Build javadocs and copy doc over">
-    <javadoc packagenames="org.xml.sax.*,org.w3c.dom.*,javax.xml.parsers.*,javax.xml.transform.*"
+    <javadoc packagenames="org.xml.sax.*,org.w3c.dom.*,javax.xml.*"
       sourcepath="${src.dir}" 
       destdir="${build.javadocs.dir}" 
       version="yes" 
