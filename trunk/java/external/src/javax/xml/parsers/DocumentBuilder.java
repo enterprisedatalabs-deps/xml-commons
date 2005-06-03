@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2005 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -55,6 +55,7 @@ import org.xml.sax.SAXException;
 
 public abstract class DocumentBuilder {
     
+    private static final boolean DEBUG = false;
     
     /** Protected constructor */
     protected DocumentBuilder () {
@@ -173,12 +174,14 @@ public abstract class DocumentBuilder {
         if (f == null) {
             throw new IllegalArgumentException("File cannot be null");
         }
-
-        String uri = "file:" + f.getAbsolutePath();
-        if (File.separatorChar == '\\') {
-            uri = uri.replace('\\', '/');
+        
+        String escapedURI = FilePathToURI.filepath2URI(f.getAbsolutePath());
+        
+        if (DEBUG) {
+            System.out.println("Escaped URI = " + escapedURI);
         }
-        InputSource in = new InputSource(uri);
+
+        InputSource in = new InputSource(escapedURI);
         return parse(in);
     }
 

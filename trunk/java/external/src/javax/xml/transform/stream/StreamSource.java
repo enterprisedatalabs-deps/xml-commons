@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2005 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -243,14 +243,15 @@ public class StreamSource implements Source {
      * @param f Must a non-null File reference.
      */
     public void setSystemId(File f) {
-        String fpath=f.getAbsolutePath();
-        if (File.separatorChar != '/') {
-            fpath = fpath.replace(File.separatorChar, '/');
-        }
-        if( fpath.startsWith("/"))
-          this.systemId= "file://" + fpath;
-        else
-          this.systemId = "file:///" + fpath;
+        this.systemId = FilePathToURI.filepath2URI(f.getAbsolutePath());
+//      String fpath=f.getAbsolutePath();
+//      if (File.separatorChar != '/') {
+//          fpath = fpath.replace(File.separatorChar, '/');
+//      }
+//            if( fpath.startsWith("/"))
+//        this.systemId= "file://" + fpath;
+//      else
+//        this.systemId = "file:///" + fpath;
     }
 
     //////////////////////////////////////////////////////////////////////
