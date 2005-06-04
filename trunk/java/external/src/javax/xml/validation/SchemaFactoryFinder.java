@@ -241,9 +241,9 @@ class SchemaFactoryFinder  {
         }
         
         // platform default
-        if(schemaLanguage.equals("http://www.w3.org/2001/XMLSchema")) {
+        if (schemaLanguage.equals("http://www.w3.org/2001/XMLSchema")) {
             debugPrintln("attempting to use the platform default XML Schema validator");
-            return createInstance("org.apache.xerces.jaxp.validation.xs.SchemaFactoryImpl");
+            return createInstance("org.apache.xerces.jaxp.validation.XMLSchemaFactory");
         }
         
         debugPrintln("all things were tried, but none was found. bailing out.");
