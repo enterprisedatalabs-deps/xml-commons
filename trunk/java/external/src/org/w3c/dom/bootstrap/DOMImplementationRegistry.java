@@ -283,8 +283,13 @@ public final class DOMImplementationRegistry {
                         new BufferedReader(new InputStreamReader(is),
                                 DEFAULT_LINE_LENGTH);
                 }		
-                String serviceValue = rd.readLine();
-                rd.close();
+                String serviceValue = null;
+                try {
+                    serviceValue = rd.readLine();
+                }
+                finally {
+                    rd.close();
+                }
                 if (serviceValue != null && serviceValue.length() > 0) {
                     return serviceValue;
                 }
