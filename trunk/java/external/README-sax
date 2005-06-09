@@ -1,3 +1,26 @@
+SAX 2.0.2 (sax2r3)
+2004-04-27
+
+This is another bugfix release for SAX2.  It makes minimal changes
+(mostly in features and properties) to make SAX2 compliant with the
+new XML 1.1 and Namespaces 1.1 recommendations, including Unicode
+normalization.  The changes are minor and should not affect most
+applications.
+
+One significant point is that this release flags a conflict (which
+already existed) between the JavaDoc for fatalError() and the JavaDoc
+for endDocument().  It is not currently clear whether a SAX
+implementation must invoke the endDocument() callback after reporting
+a fatal error, and the documentation simply mentions this fact and
+advises application writers not to rely on either behaviour until the
+ambiguity is resolved in the next major release.
+
+See CHANGES and ChangeLog for more details.
+
+
+- David Megginson (temporarily filling in for David Brownell)
+
+
 SAX 2.0.1 (sax2r2)
 29-January-2002
 
