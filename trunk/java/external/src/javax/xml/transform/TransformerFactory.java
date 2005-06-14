@@ -113,8 +113,8 @@ public abstract class TransformerFactory {
             return (TransformerFactory) FactoryFinder.find(
             /* The default property name according to the JAXP spec */
             "javax.xml.transform.TransformerFactory",
-            /* The fallback implementation class name, XSLTC */
-            "org.apache.xalan.xsltc.trax.TransformerFactoryImpl");
+            /* The fallback implementation class name */
+            "org.apache.xalan.processor.TransformerFactoryImpl");
         } catch (FactoryFinder.ConfigurationError e) {
             throw new TransformerFactoryConfigurationError(
                 e.getException(),
