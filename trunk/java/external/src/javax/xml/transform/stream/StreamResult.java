@@ -164,10 +164,10 @@ public class StreamResult implements Result {
     	try {
     		// use reflection to call f.toURI().toString().
     		// Avoid compile time dependency on J2SE 1.4.
-    		Method toURIMethod = f.getClass().getMethod("toURI", null);
-    		Object uri = toURIMethod.invoke(f, null);
-    		Method toStringMethod = uri.getClass().getMethod("toString", null);
-    		this.systemId = (String)toStringMethod.invoke(uri, null);
+    		Method toURIMethod = f.getClass().getMethod("toURI", (Class[]) null);
+    		Object uri = toURIMethod.invoke(f, (Object[]) null);
+    		Method toStringMethod = uri.getClass().getMethod("toString", (Class[]) null);
+    		this.systemId = (String)toStringMethod.invoke(uri, (Object[]) null);
     	} 
     	catch (Exception exception)
 	{
