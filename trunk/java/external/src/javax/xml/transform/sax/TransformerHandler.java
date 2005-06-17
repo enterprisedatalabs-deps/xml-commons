@@ -38,7 +38,7 @@ public interface TransformerHandler
      * <code>TransformerHandler</code> to be used for the transformation.</p>
      *
      * @param result A <code>Result</code> instance, should not be
-     *   <code>null<code>.
+     *   <code>null</code>.
      *
      * @throws IllegalArgumentException if result is invalid for some reason.
      */

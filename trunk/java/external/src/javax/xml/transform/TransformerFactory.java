@@ -154,7 +154,7 @@ public abstract class TransformerFactory {
         throws TransformerConfigurationException;
 
     /**
-     * <p>Create a new <code>Transformer<code> that performs a copy
+     * <p>Create a new <code>Transformer</code> that performs a copy
      * of the <code>Source</code> to the <code>Result</code>.
      * i.e. the "<em>identity transform</em>".</p>
      *

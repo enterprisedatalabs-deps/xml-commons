@@ -52,8 +52,8 @@ import javax.xml.namespace.QName;
  *  <li>A==B   (A and B are of the same duration)
  *  <li>A&lt;>B (Comparison between A and B is indeterminate)
  * </ol>
-
- *  * <p>For example, 30 days cannot be meaningfully compared to one month.
+ *
+ * <p>For example, 30 days cannot be meaningfully compared to one month.
  * The {@link #compare(Duration duration)} method implements this
  * relationship.</p>
  * 
@@ -309,7 +309,7 @@ public abstract class Duration {
 	 * 
 	 * <p>If the seconds field carries more digits than milli-second order,
 	 * those will be simply discarded (or in other words, rounded to zero.)  
-	 * For example, for any Calendar value <code>x<code>,</p>
+	 * For example, for any Calendar value <code>x</code>,</p>
 	 * <pre>
 	 * <code>new Duration("PT10.00099S").getTimeInMills(x) == 10000</code>.
 	 * <code>new Duration("-PT10.00099S").getTimeInMills(x) == -10000</code>.
@@ -346,7 +346,7 @@ public abstract class Duration {
 	 * 
 	 * <p>If the seconds field carries more digits than milli-second order,
 	 * those will be simply discarded (or in other words, rounded to zero.)
-	 * For example, for any <code>Date</code> value <code>x<code>,</p>   
+	 * For example, for any <code>Date</code> value <code>x</code>,</p>   
 	 * <pre>
 	 * <code>new Duration("PT10.00099S").getTimeInMills(x) == 10000</code>.
 	 * <code>new Duration("-PT10.00099S").getTimeInMills(x) == -10000</code>.

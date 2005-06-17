@@ -67,7 +67,7 @@ public interface Locator2 extends Locator
      * and comparisons should be case-insensitive.
      *
      * @return Name of the character encoding being used to interpret
-     * * the entity's text, or null if this was not provided for a *
+     * the entity's text, or null if this was not provided for a
      * character stream passed through an InputSource or is otherwise
      * not yet available in the current parsing state.
      */
