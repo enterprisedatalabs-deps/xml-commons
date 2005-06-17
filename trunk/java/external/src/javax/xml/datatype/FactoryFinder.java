@@ -18,15 +18,13 @@
 
 package javax.xml.datatype;
 
+import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
-
-import java.util.Properties;
-import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.URL;
+import java.util.Properties;
 
 /**
  * <p>Implement pluggabile Datatypes.</p>
@@ -383,36 +381,5 @@ class FactoryFinder {
             } 
         }
         return "unknown location";
-    }
-
-
-
-    /**
-     * The following nested classes allow getContextClassLoader() to be
-     * called only on JDK 1.2 and yet run in older JDK 1.1 JVMs
-     */
-    private abstract static class ClassLoaderFinder {
-    	
-    	/**
-    	 * <p>Get Context Class loader.</p>
-    	 * 
-    	 * @return Context class loader.
-    	 */
-        abstract ClassLoader getContextClassLoader();
-    }
-
-	/**
-	 * <p>Actual ClassLoader finder implementation.</p>
-	 */
-    static class ClassLoaderFinderConcrete extends ClassLoaderFinder {
-    	
-    	/**
-    	 * <p>Get Context Class loader.</p>
-    	 * 
-    	 * @return Context class loader.
-    	 */
-        ClassLoader getContextClassLoader() {
-            return Thread.currentThread().getContextClassLoader();
-        }
     }
 }
