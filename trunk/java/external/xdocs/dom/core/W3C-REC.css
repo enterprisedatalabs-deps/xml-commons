@@ -1,28 +1,16 @@
-/* This is an SSI script. Policy:
-   (1) Use CVS
-   (2) send e-mail to w3t-comm@w3.org if you edit this
-*/
+
 /* Style for a "Recommendation" */
 
 /*
-   This is an SSI script. Policy:
-   (1) Use CVS
-   (2) send e-mail to w3t-comm@w3.org if you edit this
+   Copyright 1997-2003 W3C (MIT, ERCIM, Keio). All Rights Reserved.
+   The following software licensing rules apply:
+   http://www.w3.org/Consortium/Legal/copyright-software */
 
-   Acknowledgments:
-
-   - 'background-color' doesn't work on Mac IE 3, but 'background'
-     does (Susan Lesch <lesch@macvirus.com>)
-
-   - 'smaller' leads to illegible text in both Mac IE and Mac NS,
-     'small' is better: works in Mac NS, but is always 12pt in Mac IE
-     3 (Susan Lesch <lesch@macvirus.com>)
-
-   $Id$
-*/
+/* $Id$ */
 
 body {
-  margin: 2em 1em 2em 70px;
+  padding: 2em 1em 2em 70px;
+  margin: 0;
   font-family: sans-serif;
   color: black;
   background: white;
@@ -30,13 +18,24 @@ body {
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
+:link { color: #00C; background: transparent }
+:visited { color: #609; background: transparent }
+a:active { color: #C00; background: transparent }
+
+a:link img, a:visited img { border-style: none } /* no border on img links */
+
+a img { color: white; }        /* trick to hide the border in Netscape 4 */
+@media all {                   /* hide the next rule from Netscape 4 */
+  a img { color: inherit; }    /* undo the color change above */
+}
 
 th, td { /* ns 4 */
   font-family: sans-serif;
 }
 
 h1, h2, h3, h4, h5, h6 { text-align: left }
-h1, h2, h3 { color: #005A9C }
+/* background should be transparent, but WebTV has a bug */
+h1, h2, h3 { color: #005A9C; background: white }
 h1 { font: 170% sans-serif }
 h2 { font: 140% sans-serif }
 h3 { font: 120% sans-serif }
@@ -49,13 +48,12 @@ h6 { font: small-caps 100% sans-serif }
 div.head { margin-bottom: 1em }
 div.head h1 { margin-top: 2em; clear: both }
 div.head table { margin-left: 2em; margin-top: 2em }
-div.head img { color: white; border: none } /* remove border from top image */
 
 p.copyright { font-size: small }
 p.copyright small { font-size: small }
 
 @media screen {  /* hide from IE3 */
-a:hover { background: #ffa } 
+a[href]:hover { background: #ffa }
 }
 
 pre { margin-left: 2em }
@@ -83,12 +81,9 @@ ul.toc {
   pre { speak-punctuation: code } 
 }
 
-/* Things (icons) that should only show up in projection mode */
-.projection { display: none }
-@media projection { .projection { display: inline } }
 
 
 body {
-  background-image: url(http://www.w3.org/StyleSheets/TR/logo-REC);
+  background-image: url(./images/REC.gif);
 }
 
