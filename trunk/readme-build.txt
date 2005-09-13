@@ -17,13 +17,10 @@ The website update cronjob happens via user dims at 01:00 and 13:00 GMT.
 Step 1
 ------
 cd xml-commons
-ant -projecthelp
-... No point repeating the options here, but one hint:
-site, validate, war, and webapp targets are part of Forrest.
+forrest
 
 ant all
-- Builds the documentation, builds each sub-project, and packs the
-distribution.
+... Builds each sub-project, and packs the distribution.
 
 ------------------------------------------------------------------------
 Step 2
