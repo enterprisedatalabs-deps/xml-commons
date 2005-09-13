@@ -290,13 +290,11 @@ or to general&lt;at&gt;xml.apache.org
     </section>
 
     <section id="cvs">
-      <title>Where can I get the code/CVS?</title>
-<p>The xml-commons repository is available through normal and anonymous CVS, or
-through this
-<link href="site:cvs">nifty web
-interface</link>.</p>
-<p>See
-<link href="http://xml.apache.org/cvs.html">xml.apache.org CVS overview</link>.
+      <title>Where can I get the source code?</title>
+<p>The xml-commons source code is available through the
+at <link href="http://svn.apache.org/">ASF Subversion repository</link>.
+See
+<link href="http://xml.apache.org/dev/#svn">SVN overview</link>.
 </p>
     </section>
 
