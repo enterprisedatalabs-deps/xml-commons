@@ -194,7 +194,7 @@ xreflabel="Apache XML Commons">Apache XML Commons</ulink> project.
 
 <para>The most important change in this release is the availability of
 both source and binary forms under a <ulink
-url="../LICENSE.resolver.txt">generous license agreement</ulink>.</para>
+url="LICENSE.resolver.txt">generous license agreement</ulink>.</para>
 
 <para>Other than that, there have been a number of minor bug fixes and the introduction
 of system properties in addition to the <filename>CatalogManager.properties</filename>
