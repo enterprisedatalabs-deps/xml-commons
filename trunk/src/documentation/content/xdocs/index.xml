@@ -292,9 +292,11 @@ or to general&lt;at&gt;xml.apache.org
     <section id="cvs">
       <title>Where can I get the source code?</title>
 <p>The xml-commons source code is available through the
-at <link href="http://svn.apache.org/">ASF Subversion repository</link>.
+<link href="http://svn.apache.org/repos/asf/xml/commons/">ASF Subversion repository</link>
+or
+<link href="http://svn.apache.org/viewcvs.cgi/xml/commons/">browse</link>.
 See
-<link href="http://xml.apache.org/dev/#svn">SVN overview</link>.
+<link href="http://www.apache.org/dev/#svn">SVN overview</link>.
 </p>
     </section>
 

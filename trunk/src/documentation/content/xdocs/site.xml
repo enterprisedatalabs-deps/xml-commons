@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!--
-  Copyright 2002-2004 The Apache Software Foundation
+  Copyright 2002-2005 The Apache Software Foundation
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -45,7 +45,7 @@
   </components>
 
   <getting-involved label="Getting Involved">
-    <cvs label="CVS" href="http://cvs.apache.org/viewcvs/xml-commons/"/>
+    <cvs label="SVN" href="index.html#cvs"/>
     <mail-lists label="Mail lists" href="index.html#mailing"/>
     <mail-archives label="Mail Archives" href="http://marc.theaimsgroup.com/?l=xml-commons-dev"/>
     <issues label="Bugs and Issues" href="http://issues.apache.org/bugzilla/"/>
