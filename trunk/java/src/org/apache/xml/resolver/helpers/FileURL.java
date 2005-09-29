@@ -77,9 +77,9 @@ public abstract class FileURL {
     userdir.replace('\\', '/');
 
     if (userdir.endsWith("/")) {
-      return new URL("file://" + userdir + pathname);
+      return new URL("file:///" + userdir + pathname);
     } else {
-      return new URL("file://" + userdir + "/" + pathname);
+      return new URL("file:///" + userdir + "/" + pathname);
     }
   }
 }
