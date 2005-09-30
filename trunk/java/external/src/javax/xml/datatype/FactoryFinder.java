@@ -320,6 +320,8 @@ class FactoryFinder {
 	 * <p>Configuration Error.</p>
 	 */
     static class ConfigurationError extends Error {
+        
+        private static final long serialVersionUID = -3644413026244211347L;
     	
     	/**
     	 * <p>Exception that caused the error.</p>
