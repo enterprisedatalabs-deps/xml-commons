@@ -93,11 +93,6 @@ import javax.xml.namespace.QName;
 public abstract class Duration {
 		
 	/**
-	 * <p>Debugging <code>true</code> or <code>false</code>.</p> 
-	 */
-	private static final boolean DEBUG = true;
-
-	/**
 	 * <p>Return the name of the XML Schema date/time type that this instance 
 	 * maps to. Type is computed based on fields that are set,
 	 * i.e. {@link #isSet(DatatypeConstants.Field field)} == <code>true</code>.</p>
