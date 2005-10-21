@@ -18,6 +18,8 @@
 
 package javax.xml.namespace;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.Serializable;
 
 import javax.xml.XMLConstants;
@@ -80,7 +82,7 @@ public class QName implements Serializable {
     /**
      * <p>prefix of this <code>QName</code>.</p>
      */
-    private final String prefix;
+    private String prefix;
     
     /**
      * <p><code>String</code> representation of this <code>QName</code>.</p>
@@ -441,5 +443,20 @@ public class QName implements Serializable {
             qNameAsString.substring(1, endOfNamespaceURI),
             qNameAsString.substring(endOfNamespaceURI + 1),
             XMLConstants.DEFAULT_NS_PREFIX);
+    }
+    
+    /*
+     * For old versions of QName which didn't have a prefix field,
+     * <code>ObjectInputStream.defaultReadObject()</code> will initialize
+     * the prefix to <code>null</code> instead of the empty string. This
+     * method fixes up the prefix field if it didn't exist in the serialized
+     * object.
+     */
+    private void readObject(ObjectInputStream in) 
+        throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        if (prefix == null) {
+            prefix = XMLConstants.DEFAULT_NS_PREFIX;
+        }
     }
 }
