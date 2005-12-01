@@ -101,32 +101,26 @@ public class XParseError implements ErrorHandler {
 
   /** SAX2 API */
   public void error(SAXParseException exception) {
-    if (showErrors) {
-      if (errorCount+warningCount < maxMessages) {
+    errorCount++;
+    if (showErrors && (errorCount+warningCount < maxMessages)) {
 	message("Error", exception);
-      }
-      errorCount++;
     }
   }
 
   /** SAX2 API */
   public void fatalError(SAXParseException exception) {
-    if (showErrors) {
-      if (errorCount+warningCount < maxMessages) {
+    errorCount++;
+    fatalCount++;
+    if (showErrors && (errorCount+warningCount < maxMessages)) {
 	message("Fatal error", exception);
-      }
-      errorCount++;
-      fatalCount++;
     }
   }
 
   /** SAX2 API */
   public void warning(SAXParseException exception) {
-    if (showWarnings) {
-      if ((errorCount+warningCount < maxMessages)) {
+    warningCount++;
+    if (showWarnings && (errorCount+warningCount < maxMessages)) {
 	message("Warning", exception);
-      }
-      warningCount++;
     }
   }
 
