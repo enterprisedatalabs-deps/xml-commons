@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2000 World Wide Web Consortium,
- * (Massachusetts Institute of Technology, Institut National de
- * Recherche en Informatique et en Automatique, Keio University). All
- * Rights Reserved. This program is distributed under the W3C's Software
- * Intellectual Property License. This program is distributed in the
- * hope that it will be useful, but WITHOUT ANY WARRANTY; without even
- * the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
- * PURPOSE.
- * See W3C License http://www.w3.org/Consortium/Legal/ for more details.
+ * Copyright (c) 2003 World Wide Web Consortium,
+ *
+ * (Massachusetts Institute of Technology, European Research Consortium for
+ * Informatics and Mathematics, Keio University). All Rights Reserved. This
+ * work is distributed under the W3C(r) Software License [1] in the hope that
+ * it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ * [1] http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231
  */
 
 package org.w3c.dom.events;
@@ -17,18 +17,18 @@ import org.w3c.dom.views.AbstractView;
 /**
  * The <code>MouseEvent</code> interface provides specific contextual 
  * information associated with Mouse events.
- * <p>The <code>detail</code> attribute inherited from <code>UIEvent</code> 
- * indicates the number of times a mouse button has been pressed and 
- * released over the same screen location during a user action. The 
- * attribute value is 1 when the user begins this action and increments by 1 
- * for each full sequence of pressing and releasing. If the user moves the 
- * mouse between the mousedown and mouseup the value will be set to 0, 
- * indicating that no click is occurring.
- * <p>In the case of nested elements mouse events are always targeted at the 
+ * <p> In the case of nested elements mouse events are always targeted at the 
  * most deeply nested element. Ancestors of the targeted element may use 
- * bubbling to obtain notification of mouse events which occur within its 
- * descendent elements.
- * <p>See also the <a href='http://www.w3.org/TR/2000/REC-DOM-Level-2-Events-20001113'>Document Object Model (DOM) Level 2 Events Specification</a>.
+ * bubbling to obtain notification of mouse events which occur within theirs 
+ * descendent elements. 
+ * <p> To create an instance of the <code>MouseEvent</code> interface, use the 
+ * <code>DocumentEvent.createEvent("MouseEvent")</code> method call. 
+ * <p ><b>Note:</b>  When initializing <code>MouseEvent</code> objects using 
+ * <code>initMouseEvent</code> or <code>initMouseEventNS</code>, 
+ * implementations should use the client coordinates <code>clientX</code> 
+ * and <code>clientY</code> for calculation of other coordinates (such as 
+ * target coordinates exposed by DOM Level 0 implementations). 
+ * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
  * @since DOM Level 2
  */
 public interface MouseEvent extends UIEvent {
@@ -57,44 +57,46 @@ public interface MouseEvent extends UIEvent {
     public int getClientY();
 
     /**
-     * Used to indicate whether the 'ctrl' key was depressed during the firing 
-     * of the event.
+     *  <code>true</code> if the control (Ctrl) key modifier is activated. 
      */
     public boolean getCtrlKey();
 
     /**
-     * Used to indicate whether the 'shift' key was depressed during the 
-     * firing of the event.
+     *  <code>true</code> if the shift (Shift) key modifier is activated. 
      */
     public boolean getShiftKey();
 
     /**
-     * Used to indicate whether the 'alt' key was depressed during the firing 
-     * of the event. On some platforms this key may map to an alternative 
-     * key name.
+     *  <code>true</code> if the alt (alternative) key modifier is activated. 
+     * <p ><b>Note:</b>  The Option key modifier on Macintosh systems must be 
+     * represented using this key modifier. 
      */
     public boolean getAltKey();
 
     /**
-     * Used to indicate whether the 'meta' key was depressed during the firing 
-     * of the event. On some platforms this key may map to an alternative 
-     * key name.
+     *  <code>true</code> if the meta (Meta) key modifier is activated. 
+     * <p ><b>Note:</b>  The Command key modifier on Macintosh system must be 
+     * represented using this meta key. 
      */
     public boolean getMetaKey();
 
     /**
-     * During mouse events caused by the depression or release of a mouse 
+     *  During mouse events caused by the depression or release of a mouse 
      * button, <code>button</code> is used to indicate which mouse button 
-     * changed state. The values for <code>button</code> range from zero to 
-     * indicate the left button of the mouse, one to indicate the middle 
-     * button if present, and two to indicate the right button. For mice 
-     * configured for left handed use in which the button actions are 
-     * reversed the values are instead read from right to left.
+     * changed state. <code>0</code> indicates the normal button of the 
+     * mouse (in general on the left or the one button on Macintosh mice, 
+     * used to activate a button or select text). <code>2</code> indicates 
+     * the contextual property (in general on the right, used to display a 
+     * context menu) button of the mouse if present. <code>1</code> 
+     * indicates the extra (in general in the middle and often combined with 
+     * the mouse wheel) button. Some mice may provide or simulate more 
+     * buttons, and values higher than <code>2</code> can be used to 
+     * represent such buttons. 
      */
     public short getButton();
 
     /**
-     * Used to identify a secondary <code>EventTarget</code> related to a UI 
+     *  Used to identify a secondary <code>EventTarget</code> related to a UI 
      * event. Currently this attribute is used with the mouseover event to 
      * indicate the <code>EventTarget</code> which the pointing device 
      * exited and with the mouseout event to indicate the 
@@ -103,39 +105,30 @@ public interface MouseEvent extends UIEvent {
     public EventTarget getRelatedTarget();
 
     /**
-     * The <code>initMouseEvent</code> method is used to initialize the value 
-     * of a <code>MouseEvent</code> created through the 
-     * <code>DocumentEvent</code> interface. This method may only be called 
-     * before the <code>MouseEvent</code> has been dispatched via the 
-     * <code>dispatchEvent</code> method, though it may be called multiple 
-     * times during that phase if necessary. If called multiple times, the 
-     * final invocation takes precedence.
-     * @param typeArg Specifies the event type.
-     * @param canBubbleArg Specifies whether or not the event can bubble.
-     * @param cancelableArg Specifies whether or not the event's default 
-     *   action can be prevented.
-     * @param viewArg Specifies the <code>Event</code>'s 
-     *   <code>AbstractView</code>.
-     * @param detailArg Specifies the <code>Event</code>'s mouse click count.
-     * @param screenXArg Specifies the <code>Event</code>'s screen x 
-     *   coordinate
-     * @param screenYArg Specifies the <code>Event</code>'s screen y 
-     *   coordinate
-     * @param clientXArg Specifies the <code>Event</code>'s client x 
-     *   coordinate
-     * @param clientYArg Specifies the <code>Event</code>'s client y 
-     *   coordinate
-     * @param ctrlKeyArg Specifies whether or not control key was depressed 
-     *   during the <code>Event</code>.
-     * @param altKeyArg Specifies whether or not alt key was depressed during 
-     *   the <code>Event</code>.
-     * @param shiftKeyArg Specifies whether or not shift key was depressed 
-     *   during the <code>Event</code>.
-     * @param metaKeyArg Specifies whether or not meta key was depressed 
-     *   during the <code>Event</code>.
-     * @param buttonArg Specifies the <code>Event</code>'s mouse button.
-     * @param relatedTargetArg Specifies the <code>Event</code>'s related 
-     *   <code>EventTarget</code>.
+     *  The <code>initMouseEvent</code> method is used to initialize the value 
+     * of a <code>MouseEvent</code> object and has the same behavior as 
+     * <code>UIEvent.initUIEvent()</code>. 
+     * @param typeArg  Refer to the <code>UIEvent.initUIEvent()</code> method 
+     *   for a description of this parameter. 
+     * @param canBubbleArg  Refer to the <code>UIEvent.initUIEvent()</code> 
+     *   method for a description of this parameter. 
+     * @param cancelableArg  Refer to the <code>UIEvent.initUIEvent()</code> 
+     *   method for a description of this parameter. 
+     * @param viewArg  Refer to the <code>UIEvent.initUIEvent()</code> method 
+     *   for a description of this parameter. 
+     * @param detailArg  Refer to the <code>UIEvent.initUIEvent()</code> 
+     *   method for a description of this parameter. 
+     * @param screenXArg  Specifies <code>MouseEvent.screenX</code>. 
+     * @param screenYArg  Specifies <code>MouseEvent.screenY</code>. 
+     * @param clientXArg  Specifies <code>MouseEvent.clientX</code>. 
+     * @param clientYArg  Specifies <code>MouseEvent.clientY</code>. 
+     * @param ctrlKeyArg  Specifies <code>MouseEvent.ctrlKey</code>. 
+     * @param altKeyArg  Specifies <code>MouseEvent.altKey</code>. 
+     * @param shiftKeyArg  Specifies <code>MouseEvent.shiftKey</code>. 
+     * @param metaKeyArg  Specifies <code>MouseEvent.metaKey</code>. 
+     * @param buttonArg  Specifies <code>MouseEvent.button</code>. 
+     * @param relatedTargetArg  Specifies 
+     *   <code>MouseEvent.relatedTarget</code>. 
      */
     public void initMouseEvent(String typeArg, 
                                boolean canBubbleArg, 
@@ -152,5 +145,75 @@ public interface MouseEvent extends UIEvent {
                                boolean metaKeyArg, 
                                short buttonArg, 
                                EventTarget relatedTargetArg);
+
+    /**
+     *  This methods queries the state of a modifier using a key identifier. 
+     * See also . 
+     * @param keyIdentifierArg  A modifier key identifier, as defined by the 
+     *   <code>KeyboardEvent.keyIdentifier</code> attribute. Common modifier 
+     *   keys are <code>"Alt"</code>, <code>"AltGraph"</code>, 
+     *   <code>"CapsLock"</code>, <code>"Control"</code>, <code>"Meta"</code>
+     *   , <code>"NumLock"</code>, <code>"Scroll"</code>, or 
+     *   <code>"Shift"</code>. 
+     * <p ><b>Note:</b>    If an application wishes to distinguish between 
+     *   right and left modifiers, this information could be deduced using 
+     *   keyboard events and <code>KeyboardEvent.keyLocation</code>. 
+     * @return  <code>true</code> if it is modifier key and the modifier is 
+     *   activated, <code>false</code> otherwise. 
+     * @since DOM Level 3
+     */
+    public boolean getModifierState(String keyIdentifierArg);
+
+    /**
+     *  The <code>initMouseEventNS</code> method is used to initialize the 
+     * value of a <code>MouseEvent</code> object and has the same behavior 
+     * as <code>UIEvent.initUIEventNS()</code>. 
+     * @param namespaceURI  Refer to the <code>UIEvent.initUIEventNS()</code> 
+     *   method for a description of this parameter. 
+     * @param typeArg  Refer to the <code>UIEvent.initUIEventNS()</code> 
+     *   method for a description of this parameter. 
+     * @param canBubbleArg  Refer to the <code>UIEvent.initUIEventNS()</code> 
+     *   method for a description of this parameter. 
+     * @param cancelableArg  Refer to the <code>UIEvent.initUIEventNS()</code>
+     *    method for a description of this parameter. 
+     * @param viewArg  Refer to the <code>UIEvent.initUIEventNS()</code> 
+     *   method for a description of this parameter. 
+     * @param detailArg  Refer to the <code>UIEvent.initUIEventNS()</code> 
+     *   method for a description of this parameter. 
+     * @param screenXArg  Refer to the 
+     *   <code>MouseEvent.initMouseEvent()</code> method for a description 
+     *   of this parameter. 
+     * @param screenYArg  Refer to the 
+     *   <code>MouseEvent.initMouseEvent()</code> method for a description 
+     *   of this parameter. 
+     * @param clientXArg  Refer to the 
+     *   <code>MouseEvent.initMouseEvent()</code> method for a description 
+     *   of this parameter. 
+     * @param clientYArg  Refer to the 
+     *   <code>MouseEvent.initMouseEvent()</code> method for a description 
+     *   of this parameter. 
+     * @param buttonArg  Refer to the <code>MouseEvent.initMouseEvent()</code>
+     *    method for a description of this parameter. 
+     * @param relatedTargetArg  Refer to the 
+     *   <code>MouseEvent.initMouseEvent()</code> method for a description 
+     *   of this parameter. 
+     * @param modifiersList  A <a href='http://www.w3.org/TR/2000/REC-xml-20001006#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
+     *   object. As an example, <code>"Control Alt"</code> will activated 
+     *   the control and alt modifiers. 
+     * @since DOM Level 3
+     */
+    public void initMouseEventNS(String namespaceURI, 
+                                 String typeArg, 
+                                 boolean canBubbleArg, 
+                                 boolean cancelableArg, 
+                                 AbstractView viewArg, 
+                                 int detailArg, 
+                                 int screenXArg, 
+                                 int screenYArg, 
+                                 int clientXArg, 
+                                 int clientYArg, 
+                                 short buttonArg, 
+                                 EventTarget relatedTargetArg, 
+                                 String modifiersList);
 
 }
