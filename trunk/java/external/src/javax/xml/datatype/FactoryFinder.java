@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2005 The Apache Software Foundation.
+ * Copyright 2003-2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -115,7 +115,7 @@ class FactoryFinder {
 
         classLoader = ss.getContextClassLoader();            
 
-        debugPrintln(
+        if (debug) debugPrintln(
             "Using context class loader: "
             + classLoader);
 
@@ -123,7 +123,7 @@ class FactoryFinder {
             // if we have no Context ClassLoader
             // so use the current ClassLoader
             classLoader = FactoryFinder.class.getClassLoader();
-            debugPrintln(
+            if (debug) debugPrintln(
                 "Using the class loader of FactoryFinder: "
                 + classLoader);                
         }
@@ -190,7 +190,7 @@ class FactoryFinder {
         try {
             String systemProp = ss.getSystemProperty(factoryId);
             if (systemProp != null) {
-                debugPrintln("found " + systemProp + " in the system property " + factoryId);
+                if (debug) debugPrintln("found " + systemProp + " in the system property " + factoryId);
                 return newInstance(systemProp, classLoader);
             }
         } catch (SecurityException se) {
@@ -208,14 +208,14 @@ class FactoryFinder {
 						File f = new File(configFile);
 						firstTime = false;
 						if (ss.doesFileExist(f)) {
-							debugPrintln("Read properties file " + f);
+							if (debug) debugPrintln("Read properties file " + f);
 							cacheProps.load(ss.getFileInputStream(f));
 						}
 					}
 				}
 			}
 			factoryClassName = cacheProps.getProperty(factoryId);
-            debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
+            if (debug) debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
 			
 			if (factoryClassName != null) {
 				return newInstance(factoryClassName, classLoader);
@@ -237,7 +237,7 @@ class FactoryFinder {
                 "Provider for " + factoryId + " cannot be found", null);
         }
 
-        debugPrintln("loaded from fallback value: " + fallbackClassName);
+        if (debug) debugPrintln("loaded from fallback value: " + fallbackClassName);
         return newInstance(fallbackClassName, classLoader);
     }
 
@@ -275,7 +275,7 @@ class FactoryFinder {
             return null;
         }
 
-        debugPrintln("found jar resource=" + serviceId +
+        if (debug) debugPrintln("found jar resource=" + serviceId +
                " using ClassLoader: " + cl);
 
         BufferedReader rd;
@@ -306,7 +306,7 @@ class FactoryFinder {
 
         if (factoryClassName != null &&
             ! "".equals(factoryClassName)) {
-            debugPrintln("found in resource, value="
+            if (debug) debugPrintln("found in resource, value="
                    + factoryClassName);
 
             return newInstance(factoryClassName, cl);

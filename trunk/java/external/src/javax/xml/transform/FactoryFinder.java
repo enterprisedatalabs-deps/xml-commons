@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2005 The Apache Software Foundation.
+ * Copyright 2003-2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,15 +18,12 @@
 
 package javax.xml.transform;
 
-import java.io.File;
-import java.io.FileInputStream;
-
-import java.util.Properties;
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.net.URL;
+import java.util.Properties;
 
 /**
  * This class is duplicated for each JAXP subpackage so keep it in
@@ -118,7 +115,7 @@ class FactoryFinder {
             }
                         
             Object instance = providerClass.newInstance();
-            dPrint("created new instance of " + providerClass +
+            if (debug) dPrint("created new instance of " + providerClass +
                    " using ClassLoader: " + cl);
             return instance;
         } catch (ClassNotFoundException x) {
@@ -158,13 +155,13 @@ class FactoryFinder {
             classLoader = FactoryFinder.class.getClassLoader();
         }
 
-        dPrint("find factoryId =" + factoryId);
+        if (debug) dPrint("find factoryId =" + factoryId);
         
         // Use the system property first
         try {
             String systemProp = ss.getSystemProperty(factoryId);
             if( systemProp!=null) {                
-                dPrint("found system property, value=" + systemProp);
+                if (debug) dPrint("found system property, value=" + systemProp);
                 return newInstance(systemProp, classLoader, true );
             }
         } catch (SecurityException se) {
@@ -184,7 +181,7 @@ class FactoryFinder {
                         File f=new File( configFile );
                         firstTime = false;
                         if(ss.doesFileExist(f)){
-                            dPrint("Read properties file "+f);
+                            if (debug) dPrint("Read properties file "+f);
                             //cacheProps.load( new FileInputStream(f));
                             cacheProps.load(ss.getFileInputStream(f));
                         }
@@ -194,7 +191,7 @@ class FactoryFinder {
             factoryClassName = cacheProps.getProperty(factoryId);            
 
             if(factoryClassName != null){
-                dPrint("found in $java.home/jaxp.properties, value=" + factoryClassName);
+                if (debug) dPrint("found in $java.home/jaxp.properties, value=" + factoryClassName);
                 return newInstance(factoryClassName, classLoader, true);
             }
         } catch(Exception ex ) {
@@ -211,7 +208,7 @@ class FactoryFinder {
                 "Provider for " + factoryId + " cannot be found", null);
         }
 
-        dPrint("loaded from fallback value: " + fallbackClassName);
+        if (debug) dPrint("loaded from fallback value: " + fallbackClassName);
         return newInstance(fallbackClassName, classLoader, true);
     }
     
@@ -249,7 +246,7 @@ class FactoryFinder {
             return null;
         }
 
-        dPrint("found jar resource=" + serviceId +
+        if (debug) dPrint("found jar resource=" + serviceId +
                " using ClassLoader: " + cl);
 
         // Read the service provider name in UTF-8 as specified in
@@ -296,7 +293,7 @@ class FactoryFinder {
 
         if (factoryClassName != null &&
             ! "".equals(factoryClassName)) {
-            dPrint("found in resource, value="
+            if (debug) dPrint("found in resource, value="
                    + factoryClassName);
 
         // Note: here we do not want to fall back to the current

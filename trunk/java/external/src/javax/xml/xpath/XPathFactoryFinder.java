@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@ package javax.xml.xpath;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -29,6 +28,8 @@ import java.util.Enumeration;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Properties;
+
+import javax.xml.validation.SchemaFactory;
 
 /**
  * Implementation of {@link XPathFactory#newInstance(String)}.
@@ -135,10 +136,12 @@ class XPathFactoryFinder  {
     public XPathFactory newFactory(String uri) {
         if(uri==null)        throw new NullPointerException();
         XPathFactory f = _newFactory(uri);
-        if (f != null) {
-            debugPrintln("factory '" + f.getClass().getName() + "' was found for " + uri);
-        } else {
-            debugPrintln("unable to find a factory for " + uri);
+        if (debug) {
+            if (f != null) {
+                debugPrintln("factory '" + f.getClass().getName() + "' was found for " + uri);
+            } else {
+                debugPrintln("unable to find a factory for " + uri);
+            }
         }
         return f;
     }
@@ -157,14 +160,16 @@ class XPathFactoryFinder  {
         
         // system property look up
         try {
-            debugPrintln("Looking up system property '"+propertyName+"'" );
+            if (debug) debugPrintln("Looking up system property '"+propertyName+"'" );
             String r = ss.getSystemProperty(propertyName);
             if(r!=null) {
-                debugPrintln("The value is '"+r+"'");
+                if (debug) debugPrintln("The value is '"+r+"'");
                 sf = createInstance(r);
                 if(sf!=null)    return sf;
-            } else
+            } 
+            else if (debug) {
                 debugPrintln("The property is undefined.");
+            }
         } catch( Throwable t ) {
             if( debug ) {
                 debugPrintln("failed to look up system property '"+propertyName+"'" );
@@ -186,14 +191,14 @@ class XPathFactoryFinder  {
                         File f=new File( configFile );
                         firstTime = false;
                         if(ss.doesFileExist(f)){
-                            debugPrintln("Read properties file " + f);                                
+                            if (debug) debugPrintln("Read properties file " + f);                                
                             cacheProps.load(ss.getFileInputStream(f));
                         }
                     }
                 }
             }
             factoryClassName = cacheProps.getProperty(propertyName);            
-            debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
+            if (debug) debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
 
             if (factoryClassName != null) {
                 sf = createInstance(factoryClassName);
@@ -211,7 +216,7 @@ class XPathFactoryFinder  {
         Iterator sitr = createServiceFileIterator();
         while(sitr.hasNext()) {
             URL resource = (URL)sitr.next();
-            debugPrintln("looking into " + resource);
+            if (debug) debugPrintln("looking into " + resource);
             try {
                 sf = loadFromServicesFile(uri, resource.toExternalForm(), ss.getURLInputStream(resource));
                 if(sf!=null)    return sf;
@@ -225,11 +230,11 @@ class XPathFactoryFinder  {
         
         // platform default
         if(uri.equals(XPathFactory.DEFAULT_OBJECT_MODEL_URI)) {
-            debugPrintln("attempting to use the platform default W3C DOM XPath lib");
+            if (debug) debugPrintln("attempting to use the platform default W3C DOM XPath lib");
             return createInstance("org.apache.xpath.jaxp.XPathFactoryImpl");
         }
         
-        debugPrintln("all things were tried, but none was found. bailing out.");
+        if (debug) debugPrintln("all things were tried, but none was found. bailing out.");
         return null;
     }
     
@@ -244,7 +249,7 @@ class XPathFactoryFinder  {
      */
     private XPathFactory createInstance( String className ) {
         try {
-            debugPrintln("instanciating "+className);
+            if (debug) debugPrintln("instanciating "+className);
             Class clazz;
             if( classLoader!=null )
                 clazz = classLoader.loadClass(className);
@@ -256,10 +261,12 @@ class XPathFactoryFinder  {
             if( o instanceof XPathFactory )
                 return (XPathFactory)o;
             
-            debugPrintln(className+" is not assignable to "+SERVICE_CLASS.getName());
+            if (debug) debugPrintln(className+" is not assignable to "+SERVICE_CLASS.getName());
         } catch( Throwable t ) {
-            debugPrintln("failed to instanciate "+className);
-            if(debug)   t.printStackTrace();
+            if (debug) {
+                debugPrintln("failed to instanciate "+className);
+                t.printStackTrace();
+            }
         }
         return null;
     }
@@ -282,7 +289,7 @@ class XPathFactoryFinder  {
     /** Searches for a XPathFactory for a given uri in a META-INF/services file. */
     private XPathFactory loadFromServicesFile(String uri, String resourceName, InputStream in) {
 
-        debugPrintln("Reading " + resourceName );
+        if (debug) debugPrintln("Reading " + resourceName );
         
         BufferedReader rd;
         try {
@@ -358,7 +365,7 @@ class XPathFactoryFinder  {
             try {
                 //final Enumeration e = classLoader.getResources(SERVICE_ID);
                 final Enumeration e = ss.getResources(classLoader, SERVICE_ID);
-                if(!e.hasMoreElements()) {
+                if (debug && !e.hasMoreElements()) {
                     debugPrintln("no "+SERVICE_ID+" file was found");
                 }
                 
@@ -377,8 +384,10 @@ class XPathFactoryFinder  {
                     }
                 };
             } catch (IOException e) {
-                debugPrintln("failed to enumerate resources "+SERVICE_ID);
-                if(debug)   e.printStackTrace();
+                if (debug) {
+                    debugPrintln("failed to enumerate resources "+SERVICE_ID);
+                    e.printStackTrace();
+                }
                 return new ArrayList().iterator();  // empty iterator
             }
         }

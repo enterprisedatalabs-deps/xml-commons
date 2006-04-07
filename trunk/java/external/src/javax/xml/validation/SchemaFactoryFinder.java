@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -136,10 +136,12 @@ class SchemaFactoryFinder  {
     public SchemaFactory newFactory(String schemaLanguage) {
         if(schemaLanguage==null)        throw new NullPointerException();
         SchemaFactory f = _newFactory(schemaLanguage);
-        if (f != null) {
-            debugPrintln("factory '" + f.getClass().getName() + "' was found for " + schemaLanguage);
-        } else {
-            debugPrintln("unable to find a factory for " + schemaLanguage);
+        if (debug) {
+            if (f != null) {
+                debugPrintln("factory '" + f.getClass().getName() + "' was found for " + schemaLanguage);
+            } else {
+                debugPrintln("unable to find a factory for " + schemaLanguage);
+            }
         }
         return f;
     }
@@ -157,14 +159,16 @@ class SchemaFactoryFinder  {
         
         // system property look up
         try {
-            debugPrintln("Looking up system property '"+propertyName+"'" );
+            if (debug) debugPrintln("Looking up system property '"+propertyName+"'" );
             String r = ss.getSystemProperty(propertyName);
-            if(r!=null) {
-                debugPrintln("The value is '"+r+"'");
+            if (r != null) {
+                if (debug) debugPrintln("The value is '"+r+"'");
                 sf = createInstance(r);
                 if(sf!=null)    return sf;
-            } else
+            } 
+            else if (debug) {
                 debugPrintln("The property is undefined.");
+            }
         } catch( Throwable t ) {
             if( debug ) {
                 debugPrintln("failed to look up system property '"+propertyName+"'" );
@@ -186,14 +190,14 @@ class SchemaFactoryFinder  {
                         File f=new File( configFile );
                         firstTime = false;
                         if(ss.doesFileExist(f)){
-                            debugPrintln("Read properties file " + f);                                
+                            if (debug) debugPrintln("Read properties file " + f);                                
                             cacheProps.load(ss.getFileInputStream(f));
                         }
                     }
                 }
             }
             factoryClassName = cacheProps.getProperty(propertyName);            
-            debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
+            if (debug) debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
 
             if (factoryClassName != null) {
                 sf = createInstance(factoryClassName);
@@ -233,7 +237,7 @@ class SchemaFactoryFinder  {
         Iterator sitr = createServiceFileIterator();
         while(sitr.hasNext()) {
             URL resource = (URL)sitr.next();
-            debugPrintln("looking into " + resource);
+            if (debug) debugPrintln("looking into " + resource);
             try {
                 sf = loadFromServicesFile(schemaLanguage,resource.toExternalForm(),ss.getURLInputStream(resource));
                 if(sf!=null)    return sf;
@@ -247,11 +251,11 @@ class SchemaFactoryFinder  {
         
         // platform default
         if (schemaLanguage.equals("http://www.w3.org/2001/XMLSchema")) {
-            debugPrintln("attempting to use the platform default XML Schema validator");
+            if (debug) debugPrintln("attempting to use the platform default XML Schema validator");
             return createInstance("org.apache.xerces.jaxp.validation.XMLSchemaFactory");
         }
         
-        debugPrintln("all things were tried, but none was found. bailing out.");
+        if (debug) debugPrintln("all things were tried, but none was found. bailing out.");
         return null;
     }
     
@@ -266,7 +270,7 @@ class SchemaFactoryFinder  {
      */
     private SchemaFactory createInstance( String className ) {
         try {
-            debugPrintln("instanciating "+className);
+            if (debug) debugPrintln("instanciating "+className);
             Class clazz;
             if( classLoader!=null )
                 clazz = classLoader.loadClass(className);
@@ -278,7 +282,7 @@ class SchemaFactoryFinder  {
             if( o instanceof SchemaFactory )
                 return (SchemaFactory)o;
             
-            debugPrintln(className+" is not assignable to "+SERVICE_CLASS.getName());
+            if (debug) debugPrintln(className+" is not assignable to "+SERVICE_CLASS.getName());
         } catch( Throwable t ) {
             debugPrintln("failed to instanciate "+className);
             if(debug)   t.printStackTrace();
@@ -302,30 +306,6 @@ class SchemaFactoryFinder  {
     }
     
     /**
-     * Looks up a value in a property file
-     * while producing all sorts of debug messages.
-     * 
-     * @return null
-     *      if there was an error.
-     */
-    private SchemaFactory loadFromProperty( String keyName, String resourceName, InputStream in )
-        throws IOException {
-        debugPrintln("Reading "+resourceName );
-        
-        Properties props=new Properties();
-        props.load(in);
-        in.close();
-        String factoryClassName = props.getProperty(keyName);
-        if(factoryClassName != null){
-            debugPrintln("found "+keyName+" = " + factoryClassName);
-            return createInstance(factoryClassName);
-        } else {
-            debugPrintln(keyName+" is not in the property file");
-            return null;
-        }
-    }
-    
-    /**
      * Returns an {@link Iterator} that enumerates all 
      * the META-INF/services files that we care.
      */
@@ -342,7 +322,7 @@ class SchemaFactoryFinder  {
             try {
                 //final Enumeration e = classLoader.getResources(SERVICE_ID);
                 final Enumeration e = ss.getResources(classLoader, SERVICE_ID);
-                if(!e.hasMoreElements()) {
+                if(debug && !e.hasMoreElements()) {
                     debugPrintln("no "+SERVICE_ID+" file was found");
                 }
                 
@@ -361,8 +341,10 @@ class SchemaFactoryFinder  {
                     }
                 };
             } catch (IOException e) {
-                debugPrintln("failed to enumerate resources "+SERVICE_ID);
-                if(debug)   e.printStackTrace();
+                if (debug) {
+                    debugPrintln("failed to enumerate resources "+SERVICE_ID);
+                    e.printStackTrace();
+                }
                 return new ArrayList().iterator();  // empty iterator
             }
         }
@@ -371,7 +353,7 @@ class SchemaFactoryFinder  {
     /** Searches for a SchemaFactory for a given schema language in a META-INF/services file. */
     private SchemaFactory loadFromServicesFile(String schemaLanguage, String resourceName, InputStream in) {
 
-        debugPrintln("Reading "+resourceName );
+        if (debug) debugPrintln("Reading "+resourceName );
         
         // Read the service provider name in UTF-8 as specified in
         // the jar spec.  Unfortunately this fails in Microsoft
