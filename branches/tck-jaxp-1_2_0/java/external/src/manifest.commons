@@ -33,10 +33,10 @@ Comment: xml-commons for http://xml.apache.org/ subproject's use
 Specification-Title: Java API for XML Processing
 Specification-Version: 1.2
 Specification-Vendor: Sun Microsystems Inc.
-Implementation-Title: javax.xml.transform
+Implementation-Title: javax.xml.parsers
 Implementation-Version: @impl.version@
-Implementation-Vendor: Sun Microsystems Inc.
-Implementation-URL: http://java.sun.com/xml/jaxp.html
+Implementation-Vendor: Apache Software Foundation
+Implementation-URL: http://xml.apache.org/commons/
 
 Name: javax/xml/transform/
 Comment: xml-commons for http://xml.apache.org/ subproject's use
@@ -45,5 +45,5 @@ Specification-Version: 1.2
 Specification-Vendor: Sun Microsystems Inc.
 Implementation-Title: javax.xml.transform
 Implementation-Version: @impl.version@
-Implementation-Vendor: Sun Microsystems Inc.
-Implementation-URL: http://java.sun.com/xml/jaxp.html
+Implementation-Vendor: Apache Software Foundation
+Implementation-URL: http://xml.apache.org/commons/
