@@ -28,7 +28,8 @@ import org.apache.xml.resolver.CatalogException;
 import org.apache.xml.resolver.helpers.PublicId;
 
 import org.xml.sax.*;
-import org.w3c.dom.*;
+
+import javax.xml.parsers.*;
 
 /**
  * Parse OASIS Entity Resolution Technical Committee 
@@ -68,6 +69,17 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
     return catalog;
   }
 
+  /** Default constructor */
+  public OASISXMLCatalogReader() {
+    super();
+  }
+
+  /** Constructor allowing for providing custom SAX parser factory */
+  public OASISXMLCatalogReader(SAXParserFactory parserFactory, Catalog catalog) {
+    super(parserFactory);
+    setCatalog(catalog);
+  }
+
   /**
    * Are we in an extension namespace?
    *
@@ -99,7 +111,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
     return;
   }
 
-  /** The SAX <code>startDocument</code> method does nothing. */
+  /** The SAX <code>startDocument</code> */
   public void startDocument ()
     throws SAXException {
     baseURIStack.push(catalog.getCurrentBase());
@@ -429,7 +441,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
       && checkAttributes(atts, attName2);
   }
 
-  /** The SAX <code>endElement</code> method does nothing. */
+  /** The SAX <code>endElement</code> */
   public void endElement (String namespaceURI,
 			  String localName,
 			  String qName)

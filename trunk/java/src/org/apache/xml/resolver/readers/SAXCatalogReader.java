@@ -100,6 +100,9 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
      */
   private boolean abandonHope = false;
 
+  /** If set, used for loading classes by reflection */
+  private ClassLoader loader = null;
+
   /** The Catalog that we're working for. */
   private Catalog catalog;
 
@@ -123,6 +126,14 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
   /** Get the parser class currently in use. */
   public String getParserClass() {
     return parserClass;
+  }
+
+  /**
+   * Set the class loader to use when loading class by reflection.  If not set,
+   * the the class loader used to load this class is used.
+   */
+  public void setClassLoader(ClassLoader loader) {
+    this.loader = loader;
   }
 
   /** The debug class to use for this reader.
@@ -152,29 +163,25 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
     this.parserClass = parserClass;
   }
 
-  /** Set the SAXCatalogParser class for the given namespace/root
-     * element type.
-     */
+  /**
+   * Set the SAXCatalogParser class for the given namespace/root
+   * element type.
+   */
   public void setCatalogParser(String namespaceURI,
 			       String rootElement,
 			       String parserClass) {
-    if (namespaceURI == null) {
-      namespaceMap.put(rootElement, parserClass);
-    } else {
-      namespaceMap.put("{"+namespaceURI+"}"+rootElement, parserClass);
-    }
+    namespaceURI = namespaceURI != null ? namespaceURI.trim() : "";
+    namespaceMap.put("{"+namespaceURI+"}"+rootElement, parserClass);
   }
 
-  /** Get the SAXCatalogParser class for the given namespace/root
-     * element type.
-     */
+  /**
+   * Get the SAXCatalogParser class for the given namespace/root
+   * element type.
+   */
   public String getCatalogParser(String namespaceURI,
 				 String rootElement) {
-    if (namespaceURI == null) {
-      return (String) namespaceMap.get(rootElement);
-    } else {
-      return (String) namespaceMap.get("{"+namespaceURI+"}"+rootElement);
-    }
+    namespaceURI = namespaceURI != null ? namespaceURI.trim() : "";
+    return (String) namespaceMap.get("{"+namespaceURI+"}"+rootElement);
   }
 
   /**
@@ -243,7 +250,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
 	}
 	parser.parse(new InputSource(is), spHandler);
       } else {
-	Parser parser = (Parser) Class.forName(parserClass).newInstance();
+	Parser parser = (Parser) Class.forName(parserClass, true, loader != null ? loader : this.getClass().getClassLoader()).newInstance();
 	parser.setDocumentHandler(this);
 	if (bResolver != null) {
 	  parser.setEntityResolver(bResolver);
@@ -349,7 +356,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
 
       try {
 	saxParser = (SAXCatalogParser)
-	  Class.forName(saxParserClass).newInstance();
+	  Class.forName(saxParserClass, true, loader != null ? loader : this.getClass().getClassLoader()).newInstance();
 
 	saxParser.setCatalog(catalog);
 	saxParser.startDocument();
@@ -410,7 +417,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
 
       try {
 	saxParser = (SAXCatalogParser)
-	  Class.forName(saxParserClass).newInstance();
+	  Class.forName(saxParserClass, true, loader != null ? loader : this.getClass().getClassLoader()).newInstance();
 
 	saxParser.setCatalog(catalog);
 	saxParser.startDocument();
