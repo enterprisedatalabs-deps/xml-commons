@@ -51,7 +51,7 @@ the DocBook Technical Committee, which he chairs.</para>
 package since the 1.0 release.
 </para>
 
-<section>
+<section id="s.catalogmanager.not.static">
 <title>The <classname>CatalogManager</classname> Is No Longer Static</title>
 
 <para>The most pervasive change is that the <classname>CatalogManager</classname>
@@ -66,7 +66,7 @@ the old static one used to.</para>
 
 </section>
 
-<section>
+<section id="s.system.cats.loaded">
 <title>System Catalogs Are Always Loaded</title>
 
 <para>In the previous version, the system catalogs were not loaded if
@@ -80,7 +80,7 @@ catalogs are available.</para>
 
 </section>
 
-<section>
+<section id="s.tests">
 <title>Tests/Examples Available</title>
 
 <para>There are several tests in the <filename>tests/resolver</filename> directory
@@ -88,7 +88,7 @@ that demonstrate how different instantiations can be used.</para>
 
 </section>
 
-<section>
+<section id="s.bootstrap">
 <title>Bootstrap resolver for loading catalog files</title>
 <para>The resolver now includes catalog.{dtd,rng,xsd} and uses a "bootstrap"
 resolver when it is loading catalog files. This avoids the Catch-22 of

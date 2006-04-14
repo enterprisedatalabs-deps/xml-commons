@@ -118,7 +118,8 @@ the DocBook Technical Committee, which he chairs.</para>
 <copyright><year>2000</year><holder>Arbortext, Inc.</holder></copyright>
 </articleinfo>
 
-<section><title>Finding Resources on the Net</title>
+<section id="s.finding.resources">
+<title>Finding Resources on the Net</title>
 
 <para>It's very common for web resources to be related to other
 resources: documents rely on DTDs and schemas, schemas are derived from
@@ -171,7 +172,8 @@ representation for just such a mapping. These <quote>catalog files</quote>
 can be used to map public and system identifiers and other URIs to
 local files (or just other URIs).</para>
 
-<section><title>Resolver Classes Version 1.1</title>
+<section id="s.resolver.classes.11">
+<title>Resolver Classes Version 1.1</title>
 
 <para>The <ulink url="http://xml.apache.org/dist/xml/commons/" role="linktable" xreflabel="Resolver
 Classes">Resolver classes</ulink> that are described
@@ -188,7 +190,8 @@ available from the
 xreflabel="Apache XML Commons">Apache XML Commons</ulink> project.
 </para>
 
-<section><title>Changes from Version 1.0</title>
+<section id="s.changes.from.10">
+<title>Changes from Version 1.0</title>
 <para>See the 
 <ulink url="resolver-release-notes.html">release notes</ulink>.</para>
 
@@ -204,7 +207,7 @@ file to <link linkend="ctrlresolver">control the resolver</link>.</para>
 </section>
 </section>
 
-<section>
+<section id="s.whats.wrong">
 <title>What's Wrong with System Identifiers?</title>
 
 <para>The problems associated with system identifiers (and URIs in general)
@@ -261,7 +264,7 @@ without providing a mechanism for associating public identifiers with
 them, the situation is a little more irksome, but it can still be
 addressed using a URI Resolver.</para>
 </section>
-<section>
+<section id="s.naming.resources">
 <title>Naming Resources</title>
 
 <para>In some contexts, it's more useful to refer to a resource by
@@ -281,7 +284,7 @@ not names, even though the domain name provides a level of indirection
 and the illusion of a stable name.</para>
 </footnote>.</para>
 
-<section>
+<section id="s.public.ids">
 <title>Public Identifiers</title>
 <para>Public identifiers are part of <ulink url="http://www.w3.org/TR/REC-xml">XML
 1.0</ulink>. They can occur in any form of external entity declaration. They
@@ -293,7 +296,7 @@ This identifier gives no indication of where the resource (the DTD) may be
 found, but it does uniquely name the resource. That public identifier, now
 and forever refers to the XML version of DocBook V4.1.2.</para>
 </section>
-<section>
+<section id="s.urns">
 <title>Uniform Resource Names</title>
 <para>URNs are a form of URI. Like public identifiers, they give a location-neutral,
 globally unique name to an entity. For example, OASIS might choose to identify
@@ -304,7 +307,7 @@ the XML version of DocBook V4.1.2 with the following URN:</para>
 <para>Like a public identifier, a URN can now and forever refer to a specific
 entity in a location-independent manner.</para>
 
-<section><title>The publicid URN Namespace</title>
+<section id="s.publicid"><title>The publicid URN Namespace</title>
 
 <para>Public identifiers don't fit very well into the web architecture
 (they are not, for example, always valid URIs). This problem can be
@@ -318,7 +321,7 @@ in the expected way.</para>
 </section>
 </section>
 </section>
-<section>
+<section id="s.resolving.names">
 <title>Resolving Names</title>
 <para>Having extolled the virtues of location-independent names, it must be
 said that a name isn't very useful if you can't find the thing it refers to.
@@ -345,12 +348,13 @@ deployed.</para>
 </listitem>
 </itemizedlist>
 </section>
-<section>
+<section id="s.catalog.files">
 <title>Catalog Files</title>
 <para>Catalog files are straightforward text files that describe a mapping
 from names to addresses. Here's a simple one:</para>
 
-<example><title>An Example Catalog File</title>
+<example id="ex.catalog">
+<title>An Example Catalog File</title>
 <programlisting><![CDATA[<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
 
 <public publicId="-//OASIS//DTD XML DocBook V4.1.2//EN"
@@ -375,7 +379,7 @@ The advantage of delegate in this case is that I don't have to parse that
 catalog file unless I encounter a public identifier that I reasonably expect
 to find there.</para>
 </section>
-<section>
+<section id="s.understanding">
 <title>Understanding Catalog Files</title>
 
 <para>The OASIS <ulink
@@ -596,12 +600,12 @@ in <link linkend="xmlcatalogs">XML Catalogs</link>.</para>
 </variablelist>
 </section>
 
-<section><title>XCatalogs</title>
+<section id="xcatalogs"><title>XCatalogs</title>
 <para>The Resolver classes also understand the XCatalog format supported
 by Apache.</para>
 </section>
 
-<section><title>Resolution Semantics</title>
+<section id="s.res.semantics"><title>Resolution Semantics</title>
 
 <para>Resolution is performed in roughly the following way:
 </para>
@@ -725,7 +729,8 @@ be suppressed.
 <para>My <filename>CatalogManager.properties</filename> file looks like
 this:</para>
 
-<example><title>Example CatalogManager.properties File</title>
+<example id="ex.catalogmanager.properties">
+<title>Example CatalogManager.properties File</title>
 <programlisting>#CatalogManager.properties
 
 verbosity=1
@@ -747,7 +752,7 @@ catalog-class-name=org.apache.xml.resolver.Resolver
 
 </section>
 
-<section>
+<section id="s.using.catalogs">
 <title>Using Catalogs with Popular Applications</title>
 
 <para>A number of popular applications provide easy access to catalog
@@ -790,7 +795,7 @@ the default XP driver.
 </variablelist>
 </section>
 
-<section>
+<section id="s.adding.catalog.support">
 <title>Adding Catalog Support to Your Applications</title>
 
 <para>If you work with Java applications using a parser that supports
@@ -828,14 +833,14 @@ taken from command line arguments or a Preferences dialog) instead of or in
 addition to the system catalogs.</para>
 </section>
 
-<section>
+<section id="s.catalogs.in.action">
 <title>Catalogs In Action</title>
 
 <para>The Resolver distribution includes a couple of test programs,
 <command>resolver</command> and <command>xparse</command>,
 that you can use to see how this all works.</para>
 
-<section>
+<section id="s.using.resolver">
 <title>Using <command>resolver</command></title>
 
 <para>The <command>resolver</command> application simply performs a
@@ -868,7 +873,7 @@ Result: file:/share/documents/articles/sun/2001/01-resolver/example/example.dtd
 </example>
 
 </section>
-<section>
+<section id="s.using.xparse">
 <title>Using <command>xparse</command></title>
 
 <para>The
@@ -934,7 +939,7 @@ In practice, you can make resolution silent.</para>
 </section>
 </section>
 
-<section>
+<section id="s.conclusions">
 <title>May All Your Names Resolve Successfully!</title>
 
 <para>We hope that these classes become a standard part of your
