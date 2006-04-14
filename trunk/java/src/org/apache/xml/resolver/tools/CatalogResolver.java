@@ -213,7 +213,10 @@ public class CatalogResolver implements EntityResolver, URIResolver {
 
 	return iSource;
       } catch (Exception e) {
-	catalogManager.debug.message(1, "Failed to create InputSource", resolved);
+	catalogManager.debug.message(1,
+				     "Failed to create InputSource ("
+				     + e.toString()
+				     + ")", resolved);
 	return null;
       }
     }
