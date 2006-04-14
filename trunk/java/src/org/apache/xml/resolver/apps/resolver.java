@@ -198,7 +198,7 @@ public class resolver {
 	base = FileURL.makeURL("basename");
       } catch (MalformedURLException e) {
 	String userdir = System.getProperty("user.dir");
-	userdir.replace('\\', '/');
+	userdir = userdir.replace('\\', '/');
 	debug.message(1, "Malformed URL on cwd", userdir);
 	base = null;
       }

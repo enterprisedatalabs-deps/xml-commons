@@ -74,7 +74,7 @@ public abstract class FileURL {
     }
 
     String userdir = System.getProperty("user.dir");
-    userdir.replace('\\', '/');
+    userdir = userdir.replace('\\', '/');
 
     if (userdir.endsWith("/")) {
       return new URL("file:///" + userdir + pathname);
