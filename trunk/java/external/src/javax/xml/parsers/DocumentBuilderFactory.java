@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2004,2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,9 +29,6 @@ import javax.xml.validation.Schema;
  */
 
 public abstract class DocumentBuilderFactory {
-        
-    /** The default property name according to the JAXP spec */
-    private static final String DEFAULT_PROPERTY_NAME = "javax.xml.parsers.DocumentBuilderFactory";
 
     private boolean validating = false;
     private boolean namespaceAware = false;
@@ -39,8 +36,6 @@ public abstract class DocumentBuilderFactory {
     private boolean expandEntityRef = true;
     private boolean ignoreComments = false;
     private boolean coalescing = false;
-    
-    private boolean canonicalState = false;
     
     protected DocumentBuilderFactory () {
     }
@@ -386,18 +381,6 @@ public abstract class DocumentBuilderFactory {
 	 */
 	public abstract boolean getFeature(String name)
 		throws ParserConfigurationException;
-                
-    
-    /** <p>Get current state of canonicalization.</p>
-     *
-     * @return current state canonicalization control
-     */
-    /*
-    public boolean getCanonicalization() {
-        return canonicalState;
-    }
-    */
-    
     
     /**
      * Gets the {@link Schema} object specified through
@@ -427,17 +410,6 @@ public abstract class DocumentBuilderFactory {
             );
 
     }
-    
-    /* <p>Set canonicalization control to <code>true</code> or
-     * </code>false</code>.</p>
-     *
-     * @param state of canonicalization
-     */
-    /*
-    public void setCanonicalization(boolean state) {
-        canonicalState = state;
-    }
-    */
     
     /**
      * <p>Set the {@link Schema} to be used by parsers created
@@ -503,8 +475,6 @@ public abstract class DocumentBuilderFactory {
             + "\""
             );
     }
-    
-
     
     /**
      * <p>Set state of XInclude processing.</p>
