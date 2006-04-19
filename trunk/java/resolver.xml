@@ -202,16 +202,11 @@ Both ways have system-specific pathnames, so both may bust on your system.
       <arg value="${docbook.dir}/html/docbook.xsl"/>
     </java>
 
-    <!-- Copy the docs that Forrest built.
-     The top-level build has already executed the forrest site target. -->
-    <!-- Uhm, no. The forrest targets aren't actually working in the top-level
-         build; so let's not stop this target from working, eh?
-         ndw, 2006-04-14 
-    <copy todir="${build.dir}/docs">
+    <!-- Copy the docs that Forrest built. -->
+    <copy todir="${build.dir}/docs" failonerror="false">
       <fileset dir="${docs.site.dir}/components/resolver"
                includes="resolver-*.html"/>
     </copy>
-    -->
   </target>
 
   <target name="dist"
