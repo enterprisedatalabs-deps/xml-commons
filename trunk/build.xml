@@ -122,13 +122,6 @@ just creates a distribution out of all of them.
   </target>
 
   <target name="docs" depends="prepare-extra-docs, site">
-    <!-- prepare some other docs -->
-    <!--FIXME IG
-    <copy todir="${build.docs.content.dir}/components">
-      <fileset dir="java/src/org/apache/xml/resolver" includes="LICENSE.resolver.txt"/>
-    </copy>  
-    -->
-
     <!-- call forrest to generate the docs -->
     <!--
     <ant target="site"/>
