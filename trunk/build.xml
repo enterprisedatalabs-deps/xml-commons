@@ -1,9 +1,4 @@
 <?xml version="1.0"?>
-<!--FIXME IG
-<!DOCTYPE project [
-  <!ENTITY forrest-targets SYSTEM "file:./forrest-targets.ent">
-]>
--->
 <!-- 
 Simplistic meta-build file to call various other xml-commons build files.
 Currently merely uses <ant> to build all subprojects, then 
@@ -50,13 +45,6 @@ just creates a distribution out of all of them.
 
   <property name="site.dir" value="${dist.dir}/site"/>
   <property name="docs.content.dir" value="src/documentation/content"/>
-  <!-- FIXME IG -->
-  <!--Import the Forrest targets -->
-  <!--
-  <property environment="env"/>
-  <property name="forrest.home" value="${env.FORREST_HOME}"/>
-  <import file="${env.FORREST_HOME}/forrest.build.xml"/>
-  -->
 
   <!-- Public Targets -->
   <target name="all"
@@ -121,28 +109,10 @@ just creates a distribution out of all of them.
     </ant>
   </target>
 
-  <target name="docs" depends="prepare-extra-docs, site">
-    <!-- call forrest to generate the docs -->
-    <!--
-    <ant target="site"/>
-    -->
-  </target>
-
-  <target name="prepare-extra-docs">
-    <copy todir="${docs.content.dir}/components">
-      <fileset dir="java/src/org/apache/xml/resolver" includes="LICENSE.resolver.txt"/>
-    </copy>
-  </target>
-
   <target name="javadocs">
     <!-- copy the various javadocs into the website docs -->
     <copy todir="${site.dir}/components/apidocs">
       <fileset dir="java/build/apidocs"/>
     </copy>  
   </target>
-  
-  <!-- import the Forrest build targets -->
-  <!--FIXME IG
-  &forrest-targets;
-  -->
 </project>
