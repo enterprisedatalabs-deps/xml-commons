@@ -34,10 +34,11 @@ import java.security.PrivilegedExceptionAction;
  *
  * Security related methods that only work on J2SE 1.2 and newer.
  */
-class SecuritySupport  {
-
+final class SecuritySupport  {
     
-    ClassLoader getContextClassLoader() {
+    private SecuritySupport() {}
+    
+    static ClassLoader getContextClassLoader() {
 	return (ClassLoader)
 		AccessController.doPrivileged(new PrivilegedAction() {
 	    public Object run() {
@@ -50,7 +51,7 @@ class SecuritySupport  {
 	});
     }
 
-    String getSystemProperty(final String propName) {
+    static String getSystemProperty(final String propName) {
 	return (String)
             AccessController.doPrivileged(new PrivilegedAction() {
                 public Object run() {
@@ -59,7 +60,7 @@ class SecuritySupport  {
             });
     }
 
-    FileInputStream getFileInputStream(final File file)
+    static FileInputStream getFileInputStream(final File file)
         throws FileNotFoundException
     {
 	try {
@@ -74,7 +75,7 @@ class SecuritySupport  {
 	}
     }
 
-    InputStream getResourceAsStream(final ClassLoader cl,
+    static InputStream getResourceAsStream(final ClassLoader cl,
                                            final String name)
     {
         return (InputStream)
@@ -91,7 +92,7 @@ class SecuritySupport  {
             });
     }
 
-    boolean doesFileExist(final File f) {
+    static boolean doesFileExist(final File f) {
     return ((Boolean)
             AccessController.doPrivileged(new PrivilegedAction() {
                 public Object run() {

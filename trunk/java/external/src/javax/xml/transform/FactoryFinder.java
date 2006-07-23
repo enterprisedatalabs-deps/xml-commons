@@ -36,12 +36,12 @@ import java.util.Properties;
  * since it calls Thread#getContextClassLoader().  The code also runs both
  * as part of an unbundled jar file and when bundled as part of the JDK.
  */
-class FactoryFinder {
+final class FactoryFinder {
+    
     /** Temp debug code - this will be removed after we test everything
      */
     private static boolean debug = false;
     static Properties cacheProps= new Properties();
-    static SecuritySupport ss = new SecuritySupport() ;
     static boolean firstTime = true;
     
     /**
@@ -54,7 +54,7 @@ class FactoryFinder {
         // Use try/catch block to support applets, which throws
         // SecurityException out of this code.
         try {
-            String val = ss.getSystemProperty("jaxp.debug");
+            String val = SecuritySupport.getSystemProperty("jaxp.debug");
             // Allow simply setting the prop to turn on debug
             debug = val != null && (! "false".equals(val));
         } catch (SecurityException se) {
@@ -62,6 +62,7 @@ class FactoryFinder {
         }
     }
     
+    private FactoryFinder() {}
 
     private static void dPrint(String msg) {
         if (debug) {
@@ -147,7 +148,7 @@ class FactoryFinder {
         // Figure out which ClassLoader to use for loading the provider
         // class.  If there is a Context ClassLoader then use it.
         
-        ClassLoader classLoader = ss.getContextClassLoader();
+        ClassLoader classLoader = SecuritySupport.getContextClassLoader();
         
         if (classLoader == null) {
             // if we have no Context ClassLoader
@@ -159,7 +160,7 @@ class FactoryFinder {
         
         // Use the system property first
         try {
-            String systemProp = ss.getSystemProperty(factoryId);
+            String systemProp = SecuritySupport.getSystemProperty(factoryId);
             if( systemProp!=null) {                
                 if (debug) dPrint("found system property, value=" + systemProp);
                 return newInstance(systemProp, classLoader, true );
@@ -171,7 +172,7 @@ class FactoryFinder {
 
         // try to read from $java.home/lib/jaxp.properties
         try {
-            String javah = ss.getSystemProperty("java.home");
+            String javah = SecuritySupport.getSystemProperty("java.home");
             String configFile = javah + File.separator +
                 "lib" + File.separator + "jaxp.properties";
             String factoryClassName = null;
@@ -180,10 +181,10 @@ class FactoryFinder {
                     if(firstTime){
                         File f=new File( configFile );
                         firstTime = false;
-                        if(ss.doesFileExist(f)){
+                        if(SecuritySupport.doesFileExist(f)){
                             if (debug) dPrint("Read properties file "+f);
                             //cacheProps.load( new FileInputStream(f));
-                            cacheProps.load(ss.getFileInputStream(f));
+                            cacheProps.load(SecuritySupport.getFileInputStream(f));
                         }
                     }
                 }
@@ -225,20 +226,20 @@ class FactoryFinder {
         InputStream is = null;
 
         // First try the Context ClassLoader
-        ClassLoader cl = ss.getContextClassLoader();
+        ClassLoader cl = SecuritySupport.getContextClassLoader();
         if (cl != null) {
-            is = ss.getResourceAsStream(cl, serviceId);
+            is = SecuritySupport.getResourceAsStream(cl, serviceId);
 
             // If no provider found then try the current ClassLoader
             if (is == null) {
                 cl = FactoryFinder.class.getClassLoader();
-                is = ss.getResourceAsStream(cl, serviceId);
+                is = SecuritySupport.getResourceAsStream(cl, serviceId);
             }
         } else {
             // No Context ClassLoader, try the current
             // ClassLoader
             cl = FactoryFinder.class.getClassLoader();
-            is = ss.getResourceAsStream(cl, serviceId);
+            is = SecuritySupport.getResourceAsStream(cl, serviceId);
         }
 
         if (is == null) {

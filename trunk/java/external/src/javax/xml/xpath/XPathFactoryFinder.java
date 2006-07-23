@@ -38,9 +38,7 @@ import javax.xml.validation.SchemaFactory;
  * @version $Revision$, $Date$
  * @since 1.5
  */
-class XPathFactoryFinder  {
-
-    private static SecuritySupport ss = new SecuritySupport() ;
+final class XPathFactoryFinder {
     
     /** debug support code. */
     private static boolean debug = false;
@@ -53,7 +51,7 @@ class XPathFactoryFinder  {
     static {
         // Use try/catch block to support applets
         try {
-            debug = ss.getSystemProperty("jaxp.debug") != null;
+            debug = SecuritySupport.getSystemProperty("jaxp.debug") != null;
         } catch (Exception _) {
             debug = false;
         }
@@ -105,7 +103,7 @@ class XPathFactoryFinder  {
     
     private void debugDisplayClassLoader() {
         try {
-            if( classLoader == ss.getContextClassLoader() ) {
+            if( classLoader == SecuritySupport.getContextClassLoader() ) {
                 debugPrintln("using thread context class loader ("+classLoader+") for search");
                 return;
             }
@@ -161,7 +159,7 @@ class XPathFactoryFinder  {
         // system property look up
         try {
             if (debug) debugPrintln("Looking up system property '"+propertyName+"'" );
-            String r = ss.getSystemProperty(propertyName);
+            String r = SecuritySupport.getSystemProperty(propertyName);
             if(r!=null) {
                 if (debug) debugPrintln("The value is '"+r+"'");
                 sf = createInstance(r);
@@ -177,7 +175,7 @@ class XPathFactoryFinder  {
             }
         }
         
-        String javah = ss.getSystemProperty( "java.home" );
+        String javah = SecuritySupport.getSystemProperty( "java.home" );
         String configFile = javah + File.separator +
         "lib" + File.separator + "jaxp.properties";
 
@@ -190,9 +188,9 @@ class XPathFactoryFinder  {
                     if(firstTime){
                         File f=new File( configFile );
                         firstTime = false;
-                        if(ss.doesFileExist(f)){
+                        if(SecuritySupport.doesFileExist(f)){
                             if (debug) debugPrintln("Read properties file " + f);                                
-                            cacheProps.load(ss.getFileInputStream(f));
+                            cacheProps.load(SecuritySupport.getFileInputStream(f));
                         }
                     }
                 }
@@ -218,7 +216,7 @@ class XPathFactoryFinder  {
             URL resource = (URL)sitr.next();
             if (debug) debugPrintln("looking into " + resource);
             try {
-                sf = loadFromServicesFile(uri, resource.toExternalForm(), ss.getURLInputStream(resource));
+                sf = loadFromServicesFile(uri, resource.toExternalForm(), SecuritySupport.getURLInputStream(resource));
                 if(sf!=null)    return sf;
             } catch(IOException e) {
                 if( debug ) {
@@ -357,14 +355,14 @@ class XPathFactoryFinder  {
             return new SingleIterator() {
                 protected Object value() {
                     ClassLoader classLoader = XPathFactoryFinder.class.getClassLoader();
-                    return ss.getResourceAsURL(classLoader, SERVICE_ID);
+                    return SecuritySupport.getResourceAsURL(classLoader, SERVICE_ID);
                     //return (ClassLoader.getSystemResource( SERVICE_ID ));
                 }
             };
         } else {
             try {
                 //final Enumeration e = classLoader.getResources(SERVICE_ID);
-                final Enumeration e = ss.getResources(classLoader, SERVICE_ID);
+                final Enumeration e = SecuritySupport.getResources(classLoader, SERVICE_ID);
                 if (debug && !e.hasMoreElements()) {
                     debugPrintln("no "+SERVICE_ID+" file was found");
                 }
@@ -417,7 +415,7 @@ class XPathFactoryFinder  {
         if( loader==null )  loader = ClassLoader.getSystemClassLoader();
         
         //URL it = loader.getResource(classnameAsResource);
-        URL it = ss.getResourceAsURL(loader, classnameAsResource);
+        URL it = SecuritySupport.getResourceAsURL(loader, classnameAsResource);
         if (it != null) {
             return it.toString();
         } else {

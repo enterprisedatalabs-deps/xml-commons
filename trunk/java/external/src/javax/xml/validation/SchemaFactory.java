@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2004,2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -101,8 +101,6 @@ import org.xml.sax.SAXNotSupportedException;
  * @since 1.5
  */
 public abstract class SchemaFactory {
-
-     private static SecuritySupport ss = new SecuritySupport();
      
     /**
      * <p>Constructor for derived classes.</p>
@@ -182,7 +180,7 @@ public abstract class SchemaFactory {
      */
     public static final SchemaFactory newInstance(String schemaLanguage) {
         ClassLoader cl;        
-        cl = ss.getContextClassLoader();
+        cl = SecuritySupport.getContextClassLoader();
         
         if (cl == null) {
             //cl = ClassLoader.getSystemClassLoader();

@@ -1,5 +1,5 @@
 /*
- * Copyright 2003-2004 The Apache Software Foundation.
+ * Copyright 2003-2004,2006 The Apache Software Foundation.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,11 +40,6 @@ public abstract class XPathFactory {
      * <p>Default Object Model URI.</p>
      */
     public static final String DEFAULT_OBJECT_MODEL_URI = "http://java.sun.com/jaxp/xpath/dom";
-
-    /**
-     *<p> Take care of restrictions imposed by java security model </p>
-     */    
-    private static SecuritySupport ss = new SecuritySupport() ;
     
     /**
      * <p>Protected constructor as {@link #newInstance()} or {@link #newInstance(String uri)}
@@ -148,7 +143,7 @@ public abstract class XPathFactory {
 			);
 		}
 		
-		ClassLoader classLoader = ss.getContextClassLoader();
+		ClassLoader classLoader = SecuritySupport.getContextClassLoader();
         
         if (classLoader == null) {            
             //use the current class loader

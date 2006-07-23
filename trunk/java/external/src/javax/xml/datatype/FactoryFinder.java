@@ -36,7 +36,7 @@ import java.util.Properties;
  * @version $Revision$, $Date$
  * @since 1.5
  */
-class FactoryFinder {
+final class FactoryFinder {
 	
 	/**
 	 * <p>Name of class to display in output messages.</p>
@@ -59,11 +59,6 @@ class FactoryFinder {
 	private static boolean firstTime = true;
     
     /**
-     *<p> Take care of restrictions imposed by java security model </p>
-     */
-    private static SecuritySupport ss = new SecuritySupport();
-    
-    /**
      * Default columns per line.
      */
     private static final int DEFAULT_LINE_LENGTH = 80;
@@ -77,11 +72,13 @@ class FactoryFinder {
 	 */
     static {
         try {
-            debug = ss.getSystemProperty("jaxp.debug") != null;
+            debug = SecuritySupport.getSystemProperty("jaxp.debug") != null;
         } catch (Exception x) {
         	; // NOP, ignore exception
         }
     }
+    
+    private FactoryFinder() {}
 
 	/**
 	 * <p>Output debugging messages.</p>
@@ -113,7 +110,7 @@ class FactoryFinder {
         // Figure out which ClassLoader to use for loading the provider
         // class.  If there is a Context ClassLoader then use it.
 
-        classLoader = ss.getContextClassLoader();            
+        classLoader = SecuritySupport.getContextClassLoader();            
 
         if (debug) debugPrintln(
             "Using context class loader: "
@@ -188,7 +185,7 @@ class FactoryFinder {
 
         // Use the system property first
         try {
-            String systemProp = ss.getSystemProperty(factoryId);
+            String systemProp = SecuritySupport.getSystemProperty(factoryId);
             if (systemProp != null) {
                 if (debug) debugPrintln("found " + systemProp + " in the system property " + factoryId);
                 return newInstance(systemProp, classLoader);
@@ -199,7 +196,7 @@ class FactoryFinder {
 
         // try to read from $java.home/lib/jaxp.properties
         try {
-            String javah = ss.getSystemProperty("java.home");
+            String javah = SecuritySupport.getSystemProperty("java.home");
             String configFile = javah + File.separator + "lib" + File.separator + "jaxp.properties";
 			String factoryClassName = null;
 			if (firstTime) {
@@ -207,9 +204,9 @@ class FactoryFinder {
 					if (firstTime) {
 						File f = new File(configFile);
 						firstTime = false;
-						if (ss.doesFileExist(f)) {
+						if (SecuritySupport.doesFileExist(f)) {
 							if (debug) debugPrintln("Read properties file " + f);
-							cacheProps.load(ss.getFileInputStream(f));
+							cacheProps.load(SecuritySupport.getFileInputStream(f));
 						}
 					}
 				}
@@ -254,20 +251,20 @@ class FactoryFinder {
         InputStream is = null;
 
         // First try the Context ClassLoader
-        ClassLoader cl = ss.getContextClassLoader();
+        ClassLoader cl = SecuritySupport.getContextClassLoader();
         if (cl != null) {
-            is = ss.getResourceAsStream(cl, serviceId);
+            is = SecuritySupport.getResourceAsStream(cl, serviceId);
 
             // If no provider found then try the current ClassLoader
             if (is == null) {
                 cl = FactoryFinder.class.getClassLoader();
-                is = ss.getResourceAsStream(cl, serviceId);
+                is = SecuritySupport.getResourceAsStream(cl, serviceId);
             }
         } else {
             // No Context ClassLoader, try the current
             // ClassLoader
             cl = FactoryFinder.class.getClassLoader();
-            is = ss.getResourceAsStream(cl, serviceId);
+            is = SecuritySupport.getResourceAsStream(cl, serviceId);
         }
 
         if (is == null) {
