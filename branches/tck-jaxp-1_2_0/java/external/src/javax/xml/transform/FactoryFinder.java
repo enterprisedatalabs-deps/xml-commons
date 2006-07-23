@@ -41,7 +41,8 @@ import java.util.Properties;
  *
  * @author Edwin Goei
  */
-class FactoryFinder {
+final class FactoryFinder {
+    
     /** Controls debugging output to stderr */
     private static boolean debug;
 
@@ -67,6 +68,8 @@ class FactoryFinder {
             debug = false;
         }
     }
+    
+    private FactoryFinder() {}
 
     /**
      * Main entry point.  Finds and creates a new instance of a concrete

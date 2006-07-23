@@ -32,7 +32,7 @@ import java.security.PrivilegedExceptionAction;
  *
  * Security related methods that only work on J2SE 1.2 and newer.
  */
-class SecuritySupport12 extends SecuritySupport {
+final class SecuritySupport12 extends SecuritySupport {
 
     public ClassLoader getContextClassLoader() {
 	return (ClassLoader)
