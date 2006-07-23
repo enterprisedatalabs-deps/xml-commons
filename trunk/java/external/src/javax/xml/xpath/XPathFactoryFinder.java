@@ -51,7 +51,9 @@ final class XPathFactoryFinder {
     static {
         // Use try/catch block to support applets
         try {
-            debug = SecuritySupport.getSystemProperty("jaxp.debug") != null;
+            String val = SecuritySupport.getSystemProperty("jaxp.debug");
+            // Allow simply setting the prop to turn on debug
+            debug = val != null && (! "false".equals(val));
         } catch (Exception _) {
             debug = false;
         }
