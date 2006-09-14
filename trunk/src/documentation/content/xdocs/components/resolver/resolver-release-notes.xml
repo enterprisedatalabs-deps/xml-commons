@@ -20,25 +20,8 @@
 <article>
 <articleinfo>
 <title>org.apache.xml.resolver Release Notes</title>
-<subtitle>Version 1.1 CVS</subtitle>
-<pubdate>6 September 2003</pubdate>
-<releaseinfo role="meta">$Id$
-</releaseinfo>
-
-<author><firstname>Norman</firstname><surname>Walsh</surname>
-<affiliation>
-<jobtitle>Staff Engineer</jobtitle>
-<orgname>Sun Microsystems, XML Technology Center</orgname>
-</affiliation>
-<authorblurb>
-<para>Sun Microsystems supports Norm's active participation in a
-number of standards efforts worldwide, including the Technical
-Architecture Group, XML Core, and XSL Working Groups of the World Wide
-Web Consortium, the OASIS RELAX NG Committee,
-the Entity Resolution Committee, for which he is the editor, and
-the DocBook Technical Committee, which he chairs.</para>
-</authorblurb>
-</author>
+<subtitle>Version 1.2 (not yet released)</subtitle>
+<pubdate>September 2006</pubdate>
 
 <copyright>
   <year>2003</year>
@@ -48,9 +31,29 @@ the DocBook Technical Committee, which he chairs.</para>
 
 <para>This document offers a brief summary of what has changed in the
 <ulink url="http://xml.apache.org/commons/">Apache XML Commons Resolver</ulink>
-package since the 1.0 release.
+package. For further information, refer to the commons-dev and commons-cvs mailing lists
+and the <ulink url="http://xml.apache.org/commons/changes.html">Changes</ulink> notes.
 </para>
 
+<section id="s.v1.2">
+<title>Apache XML Commons Resolver v1.2</title>
+<para>
+Now supports
+systemIdSuffix and uriSuffix as defined in the XML Catalogs V1.1
+Committee Specification.
+</para>
+<para>XCatalog support
+(Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=38562">38562</ulink>)
+</para>
+<para>
+Fixed the use of "file: URLs".
+</para>
+<para>
+</para>
+</section>
+
+<section id="s.v1.1">
+<title>Apache XML Commons Resolver v1.1</title>
 <section id="s.catalogmanager.not.static">
 <title>The <classname>CatalogManager</classname> Is No Longer Static</title>
 
@@ -101,6 +104,7 @@ having to resolve this before the resolver is in action ...
 <public publicId="foo" uri="bar"/>
 </catalog>
 ]]></programlisting>
+</section>
 </section>
 
 <!--
