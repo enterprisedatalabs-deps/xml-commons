@@ -92,6 +92,46 @@
 
   <changes>
     <!-- Add new releases here -->
+    <release version="xml-commons-resolver-1.2" date="not-yet-released">
+      <action type="update" context="docs" dev="crossley">
+        Added <link href="site:resolver/release-notes">release notes</link> for some of the main items.
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Jacob Kjome" fixes-bug="38562">
+        XCatalog support.
+      </action>
+      <action type="fix" context="code" dev="ndw">
+        Added the reason to "Failed to create InputSource" message.
+      </action>
+      <action type="fix" context="code" dev="ndw">
+        Fixed the use of "file: URLs". 
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Dave Brosius" fixes-bug="35078">
+        Fixed improper use of String.replace
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Paul Merchant, Jr." fixes-bug="28719">
+        Resolver generates an incorrect base URL when user.dir is "/".
+      </action>
+      <action type="add" context="code" dev="ndw">
+        Now supports systemIdSuffix and uriSuffix as defined in the XML Catalogs V1.1Committee Specification.
+      </action>
+      <action type="add" context="code" dev="ndw">
+        Added basic JUnit tests.
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="elharo AT metalab.unc.edu" fixes-bug="38562">
+        ResolvingXMLReader was not namespace aware.
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Jeroen N. Witmond" fixes-bug="25262">
+        Find longest match in rewrites. REWRITE_SYSTEM and REWRITE_URI didn't work as specified.
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Stefan Reisner" fixes-bug="19311">
+        Detect and report unterminated comments in text catalogs.
+      </action>
+      <action type="fix" context="code" dev="ndw" due-to="Ella Belisario" fixes-bug="16336">
+        Set an EntityResolver on the SAX parser to be used for new XML documents that are
+        encountered as a result of the document() function, xsl:import, or xsl:include.
+      </action>
+    </release>
+
     <release version="xml-commons-1.0" date="not-yet-released">
       <action type="add" context="docs" dev="crossley">
         Published the new website. Hooray.
