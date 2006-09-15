@@ -3,20 +3,28 @@ xml-commons/README.txt $Id$
 
 HEAR YE, HEAR YE!
 
+Apache XML Commons
+=====================
 
-Software and documentation in this repository are covered under 
-a number of different licenses.
+Apache XML Commons is a collection of tools and API for XML projects. More
+information on http://xml.apache.org/commons/
 
+Contents
+===========
 
-Most files under xml-commons/java/external/ are covered 
-under their respective LICENSE.*.txt files; see the matching 
-README.*.txt files for descriptions.
+- Externals: externally-defined XML APIs such as JAXP, W3C DOM and SAX.
+- Resolver: The Apache URI Resolver with catalog support
+- Which: A simple environment checking and version resporting utility.
 
-Note that xml-commons/java/external/build.xml and 
-xml-commons/java/external/src/manifest.commons are 
-both covered under the Apache Software License.
+Licensing Information
+========================
 
+Unless otherwise noted all files in XML Commons are covered under the 
+Apache License Version 2.0. Please read the LICENSE and NOTICE files.
 
-All files not otherwise noted are covered under the 
-Apache Software License in LICENSE.txt including all 
-files under xml-commons/java/src
+XML Commons contains some software and documentation that is covered under 
+a number of different licenses. This applies particularly to the 
+xml-commons/java/external/ directory. Most files under 
+xml-commons/java/external/ are covered under their respective LICENSE.*.txt 
+files; see the matching README.*.txt files for descriptions.
+ 
