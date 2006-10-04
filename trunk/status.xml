@@ -136,7 +136,7 @@
       </action>
       <action type="update" context="code" dev="mrglavas">
        Modified the SAX XMLReaderFactory and ParserFactory so that they use a PrivilegedAction (through
-       the SecuritySuppor class) for looking up system properties.
+       the SecuritySupport class) for looking up system properties.
       </action>
       <action type="fix" context="code" dev="mkwan">
        Fixed a bug in the factory finding algorithm used by XPathFactory for META-INF/services files.
