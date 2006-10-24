@@ -92,7 +92,7 @@ public final class DOMImplementationRegistry {
      * first checking the value of the Java system property
      * <code>org.w3c.dom.DOMImplementationSourceList</code> and
      * the the service provider whose contents are at
-     * "<code>META_INF/services/org.w3c.dom.DOMImplementationSourceList</code>"
+     * "<code>META-INF/services/org.w3c.dom.DOMImplementationSourceList</code>"
      * The value of this property is a white-space separated list of
      * names of availables classes implementing the
      * <code>DOMImplementationSource</code> interface. Each class listed
@@ -124,7 +124,7 @@ public final class DOMImplementationRegistry {
         
         //
         // if property is not specified then use contents of
-        // META_INF/org.w3c.dom.DOMImplementationSourceList from classpath
+        // META-INF/org.w3c.dom.DOMImplementationSourceList from classpath
         if (p == null) {
             p = getServiceValue(classLoader);
         } 
@@ -260,7 +260,7 @@ public final class DOMImplementationRegistry {
     
     /**
      * This method attempts to return the first line of the resource
-     * META_INF/services/org.w3c.dom.DOMImplementationSourceList
+     * META-INF/services/org.w3c.dom.DOMImplementationSourceList
      * from the provided ClassLoader.
      *
      * @param classLoader classLoader, may not be <code>null</code>.
@@ -361,7 +361,7 @@ public final class DOMImplementationRegistry {
     
     /**
      * This method returns an Inputstream for the reading resource
-     * META_INF/services/org.w3c.dom.DOMImplementationSourceList after checking
+     * META-INF/services/org.w3c.dom.DOMImplementationSourceList after checking
      * access control privileges. For a JRE 1.1, this check is not done.
      *
      * @param classLoader classLoader	 
