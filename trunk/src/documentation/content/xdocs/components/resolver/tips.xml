@@ -129,7 +129,7 @@ allow-oasis-xml-catalog-pi=yes
         uses the entity resolver. See "Core Types =&gt; XMLCatalog".
       </p>
       <p>Apache Xerces uses the entity resolver. See the doc
-        <link href="http://xml.apache.org/xerces2-j/faq-xcatalogs.html">Using XML Catalogs</link>.
+        <link href="http://xerces.apache.org/xerces2-j/faq-xcatalogs.html">Using XML Catalogs</link>.
       </p>
       <p>
         <link href="http://excalibur.apache.org/">Apache Excalibur</link>
