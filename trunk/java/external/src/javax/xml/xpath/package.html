@@ -230,7 +230,9 @@ following XPath API code:</p>
 
 <pre>
 // parse the XML as a W3C Document
-DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+DocumentBuilderFactory builderFactory = DocumentBuilderFactory.newInstance();
+builderFactory.setNamespaceAware(true);
+DocumentBuilder builder = builderFactory.newDocumentBuilder();
 Document document = builder.parse(new File("/widgets.xml"));
 
 XPath xpath = XPathFactory.newInstance().newXPath();

@@ -54,7 +54,9 @@
             <pre>
             
     // parse an XML document into a DOM tree
-    DocumentBuilder parser = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+    DocumentBuilderFactory parserFactory = DocumentBuilderFactory.newInstance();
+    parserFactory.setNamespaceAware(true);
+    DocumentBuilder parser = parserFactory.newDocumentBuilder();
     Document document = parser.parse(new File("instance.xml"));
 
     // create a SchemaFactory capable of understanding WXS schemas
