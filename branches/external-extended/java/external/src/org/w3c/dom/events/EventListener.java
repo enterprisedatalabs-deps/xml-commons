@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -25,7 +25,9 @@ package org.w3c.dom.events;
  * <p> Moving a <code>Node</code>, with methods <code>Document.adoptNode</code>
  * , <code>Node.appendChild</code>, or <code>Range.extractContents</code>, 
  * does not affect the event listeners attached to it. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 2
  */
 public interface EventListener {
@@ -33,7 +35,7 @@ public interface EventListener {
      *  This method is called whenever an event occurs of the event type for 
      * which the <code>EventListener</code> interface was registered. 
      * @param evt  The <code>Event</code> contains contextual information 
-     *   about the event. 
+     *   about the event.   
      */
     public void handleEvent(Event evt);
 

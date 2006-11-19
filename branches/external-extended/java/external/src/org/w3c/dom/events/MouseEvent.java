@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -15,8 +15,8 @@ package org.w3c.dom.events;
 import org.w3c.dom.views.AbstractView;
 
 /**
- * The <code>MouseEvent</code> interface provides specific contextual 
- * information associated with Mouse events.
+ *  The <code>MouseEvent</code> interface provides specific contextual 
+ * information associated with Mouse events. 
  * <p> In the case of nested elements mouse events are always targeted at the 
  * most deeply nested element. Ancestors of the targeted element may use 
  * bubbling to obtain notification of mouse events which occur within theirs 
@@ -28,31 +28,33 @@ import org.w3c.dom.views.AbstractView;
  * implementations should use the client coordinates <code>clientX</code> 
  * and <code>clientY</code> for calculation of other coordinates (such as 
  * target coordinates exposed by DOM Level 0 implementations). 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 2
  */
 public interface MouseEvent extends UIEvent {
     /**
-     * The horizontal coordinate at which the event occurred relative to the 
-     * origin of the screen coordinate system.
+     *  The horizontal coordinate at which the event occurred relative to the 
+     * origin of the screen coordinate system. 
      */
     public int getScreenX();
 
     /**
-     * The vertical coordinate at which the event occurred relative to the 
-     * origin of the screen coordinate system.
+     *  The vertical coordinate at which the event occurred relative to the 
+     * origin of the screen coordinate system. 
      */
     public int getScreenY();
 
     /**
-     * The horizontal coordinate at which the event occurred relative to the 
-     * DOM implementation's client area.
+     *  The horizontal coordinate at which the event occurred relative to the 
+     * DOM implementation's client area. 
      */
     public int getClientX();
 
     /**
-     * The vertical coordinate at which the event occurred relative to the DOM 
-     * implementation's client area.
+     *  The vertical coordinate at which the event occurred relative to the 
+     * DOM implementation's client area. 
      */
     public int getClientY();
 
@@ -97,10 +99,7 @@ public interface MouseEvent extends UIEvent {
 
     /**
      *  Used to identify a secondary <code>EventTarget</code> related to a UI 
-     * event. Currently this attribute is used with the mouseover event to 
-     * indicate the <code>EventTarget</code> which the pointing device 
-     * exited and with the mouseout event to indicate the 
-     * <code>EventTarget</code> which the pointing device entered.
+     * event, depending on the type of event. 
      */
     public EventTarget getRelatedTarget();
 
@@ -128,7 +127,8 @@ public interface MouseEvent extends UIEvent {
      * @param metaKeyArg  Specifies <code>MouseEvent.metaKey</code>. 
      * @param buttonArg  Specifies <code>MouseEvent.button</code>. 
      * @param relatedTargetArg  Specifies 
-     *   <code>MouseEvent.relatedTarget</code>. 
+     *   <code>MouseEvent.relatedTarget</code>. This value may be 
+     *   <code>null</code>.   
      */
     public void initMouseEvent(String typeArg, 
                                boolean canBubbleArg, 
@@ -197,9 +197,9 @@ public interface MouseEvent extends UIEvent {
      * @param relatedTargetArg  Refer to the 
      *   <code>MouseEvent.initMouseEvent()</code> method for a description 
      *   of this parameter. 
-     * @param modifiersList  A <a href='http://www.w3.org/TR/2000/REC-xml-20001006#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
+     * @param modifiersList  A <a href='http://www.w3.org/TR/2004/REC-xml-20040204/#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
      *   object. As an example, <code>"Control Alt"</code> will activated 
-     *   the control and alt modifiers. 
+     *   the control and alt modifiers.   
      * @since DOM Level 3
      */
     public void initMouseEventNS(String namespaceURI, 

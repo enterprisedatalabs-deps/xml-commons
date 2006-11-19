@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -15,25 +15,27 @@ package org.w3c.dom.events;
 import org.w3c.dom.Node;
 
 /**
- * The <code>MutationEvent</code> interface provides specific contextual 
+ *  The <code>MutationEvent</code> interface provides specific contextual 
  * information associated with Mutation events. 
  * <p> To create an instance of the <code>MutationEvent</code> interface, use 
  * the <code>DocumentEvent.createEvent("MutationEvent")</code> method call. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 2
  */
 public interface MutationEvent extends Event {
     // attrChangeType
     /**
-     * The <code>Attr</code> was modified in place.
+     *  The <code>Attr</code> was modified in place. 
      */
     public static final short MODIFICATION              = 1;
     /**
-     * The <code>Attr</code> was just added.
+     *  The <code>Attr</code> was just added. 
      */
     public static final short ADDITION                  = 2;
     /**
-     * The <code>Attr</code> was just removed.
+     *  The <code>Attr</code> was just removed. 
      */
     public static final short REMOVAL                   = 3;
 
@@ -44,47 +46,35 @@ public interface MutationEvent extends Event {
      * <code>relatedNode</code> is the changed parent. If an event is 
      * instead dispatched to a subtree indicating a node was changed within 
      * it, the <code>relatedNode</code> is the changed node. In the case of 
-     * the 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMAttrModified"}</code> 
-     * event it indicates the <code>Attr</code> node which was modified, 
-     * added, or removed. 
+     * the DOMAttrModified event it indicates the <code>Attr</code> node 
+     * which was modified, added, or removed. 
      */
     public Node getRelatedNode();
 
     /**
      *  <code>prevValue</code> indicates the previous value of the 
-     * <code>Attr</code> node in 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMAttrModified"}</code> 
-     * events, and of the <code>CharacterData</code> node in 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMCharacterDataModified"}</code>
-     *  events. 
+     * <code>Attr</code> node in DOMAttrModified events, and of the 
+     * <code>CharacterData</code> node in DOMCharacterDataModified events. 
      */
     public String getPrevValue();
 
     /**
      *  <code>newValue</code> indicates the new value of the <code>Attr</code> 
-     * node in 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMAttrModified"}</code> 
-     * events, and of the <code>CharacterData</code> node in 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMCharacterDataModified"}</code>
-     *  events. 
+     * node in DOMAttrModified events, and of the <code>CharacterData</code> 
+     * node in DOMCharacterDataModified events. 
      */
     public String getNewValue();
 
     /**
      *  <code>attrName</code> indicates the name of the changed 
-     * <code>Attr</code> node in a 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMAttrModified"}</code> 
-     * event. 
+     * <code>Attr</code> node in a DOMAttrModified event. 
      */
     public String getAttrName();
 
     /**
      *  <code>attrChange</code> indicates the type of change which triggered 
-     * the 
-     * <code>{"http://www.w3.org/2001/xml-events", "DOMAttrModified"}</code> 
-     * event. The values can be <code>MODIFICATION</code>, 
-     * <code>ADDITION</code>, or <code>REMOVAL</code>. 
+     * the DOMAttrModified event. The values can be <code>MODIFICATION</code>
+     * , <code>ADDITION</code>, or <code>REMOVAL</code>. 
      */
     public short getAttrChange();
 
@@ -107,7 +97,7 @@ public interface MutationEvent extends Event {
      * @param attrNameArg  Specifies <code>MutationEvent.attrname</code>. 
      *   This value may be null. 
      * @param attrChangeArg  Specifies <code>MutationEvent.attrChange</code>. 
-     *   This value may be null. 
+     *   This value may be null.   
      */
     public void initMutationEvent(String typeArg, 
                                   boolean canBubbleArg, 
@@ -144,7 +134,7 @@ public interface MutationEvent extends Event {
      *   description of this parameter. 
      * @param attrChangeArg  Refer to the 
      *   <code>MutationEvent.initMutationEvent()</code> method for a 
-     *   description of this parameter. 
+     *   description of this parameter.   
      * @since DOM Level 3
      */
     public void initMutationEventNS(String namespaceURI, 

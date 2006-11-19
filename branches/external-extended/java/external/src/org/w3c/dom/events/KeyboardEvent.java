@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -28,7 +28,9 @@ import org.w3c.dom.views.AbstractView;
  * "Control", "Shift", "Alt", or "Meta" respectively. 
  * <p> To create an instance of the <code>KeyboardEvent</code> interface, use 
  * the <code>DocumentEvent.createEvent("KeyboardEvent")</code> method call. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 3
  */
 public interface KeyboardEvent extends UIEvent {
@@ -130,7 +132,7 @@ public interface KeyboardEvent extends UIEvent {
      *   <code>KeyboardEvent.keyIdentifier</code>. 
      * @param keyLocationArg  Specifies <code>KeyboardEvent.keyLocation</code>
      *   . 
-     * @param modifiersList  A <a href='http://www.w3.org/TR/2000/REC-xml-20001006#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
+     * @param modifiersList  A <a href='http://www.w3.org/TR/2004/REC-xml-20040204/#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
      *   object. 
      */
     public void initKeyboardEvent(String typeArg, 
@@ -162,7 +164,7 @@ public interface KeyboardEvent extends UIEvent {
      * @param keyLocationArg  Refer to the 
      *   <code>KeyboardEvent.initKeyboardEvent()</code> method for a 
      *   description of this parameter. 
-     * @param modifiersList  A <a href='http://www.w3.org/TR/2000/REC-xml-20001006#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
+     * @param modifiersList  A <a href='http://www.w3.org/TR/2004/REC-xml-20040204/#NT-S'>white space</a> separated list of modifier key identifiers to be activated on this 
      *   object. As an example, <code>"Control Alt"</code> will activated 
      *   the control and alt modifiers. 
      */

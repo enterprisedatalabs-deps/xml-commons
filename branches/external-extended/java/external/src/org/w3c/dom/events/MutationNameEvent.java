@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -20,7 +20,9 @@ import org.w3c.dom.Node;
  * <p> To create an instance of the <code>MutationNameEvent</code> interface, 
  * use the <code>Document.createEvent("MutationNameEvent")</code> method 
  * call. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 3
  */
 public interface MutationNameEvent extends MutationEvent {
@@ -54,9 +56,9 @@ public interface MutationNameEvent extends MutationEvent {
      *   description of this parameter. 
      * @param prevNamespaceURIArg  Specifies 
      *   <code>MutationNameEvent.prevNamespaceURI</code>. This value may be 
-     *   <code>null</code>.
+     *   <code>null</code>. 
      * @param prevNodeNameArg  Specifies 
-     *   <code>MutationNameEvent.prevNodeName</code>. 
+     *   <code>MutationNameEvent.prevNodeName</code>.   
      * @since DOM Level 3
      */
     public void initMutationNameEvent(String typeArg, 
@@ -90,7 +92,7 @@ public interface MutationNameEvent extends MutationEvent {
      *   description of this parameter. 
      * @param prevNodeNameArg  Refer to the 
      *   <code>MutationEvent.initMutationEvent()</code> method for a 
-     *   description of this parameter. 
+     *   description of this parameter.   
      * @since DOM Level 3
      */
     public void initMutationNameEventNS(String namespaceURI, 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -23,7 +23,9 @@ package org.w3c.dom.events;
  * implemented by the object passed to the event listener. 
  * <p> To create an instance of the <code>Event</code> interface, use the 
  * <code>DocumentEvent.createEvent("Event")</code> method call. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 2
  */
 public interface Event {
@@ -43,10 +45,8 @@ public interface Event {
     public static final short BUBBLING_PHASE            = 3;
 
     /**
-     *  The name should be an <a href='http://www.w3.org/TR/1999/REC-xml-names-19990114/#NT-NCName'>NCName</a> as defined in [<a href='http://www.w3.org/TR/1999/REC-xml-names-19990114/'>XML Namespaces</a>]
+     *  The local name of the event type. The name must be an <a href='http://www.w3.org/TR/2004/REC-xml-names11-20040204/#NT-NCName'>NCName</a> as defined in [<a href='http://www.w3.org/TR/2004/REC-xml-names11-20040204/'>XML Namespaces 1.1</a>]
      *  and is case-sensitive. 
-     * <br> If the attribute <code>Event.namespaceURI</code> is different from 
-     * <code>null</code>, this attribute represents a local name. 
      */
     public String getType();
 
@@ -87,23 +87,23 @@ public interface Event {
     public boolean getCancelable();
 
     /**
-     *  Used to specify the time (in milliseconds relative to the epoch) at 
-     * which the event was created. Due to the fact that some systems may 
-     * not provide this information the value of <code>timeStamp</code> may 
-     * be not available for all events. When not available, a value of 
-     * <code>0</code> will be returned. Examples of epoch time are the time 
-     * of the system start or 0:0:0 UTC 1st January 1970. 
+     *  Used to specify the time at which the event was created in 
+     * milliseconds relative to 1970-01-01T00:00:00Z. Due to the fact that 
+     * some systems may not provide this information the value of 
+     * <code>timeStamp</code> may be not available for all events. When not 
+     * available, the value is <code>0</code>. 
      */
     public long getTimeStamp();
 
     /**
      *  This method is used to prevent event listeners of the same group to be 
      * triggered but its effect is deferred until all event listeners 
-     * attached on the <code>currentTarget</code> have been triggered (see 
-     * ). Once it has been called, further calls to that method have no 
+     * attached on the <code>Event.currentTarget</code> have been triggered 
+     * (see ). Once it has been called, further calls to that method have no 
      * additional effect. 
      * <p ><b>Note:</b>  This method does not prevent the default action from 
-     * being invoked; use <code>preventDefault</code> for that effect. 
+     * being invoked; use <code>Event.preventDefault()</code> for that 
+     * effect.   
      */
     public void stopPropagation();
 
@@ -114,8 +114,8 @@ public interface Event {
      * will not occur (see also ), and thus independently of event groups. 
      * Calling this method for a non-cancelable event has no effect. 
      * <p ><b>Note:</b>  This method does not stop the event propagation; use 
-     * <code>stopPropagation</code> or <code>stopImmediatePropagation</code> 
-     * for that effect. 
+     * <code>Event.stopPropagation()</code> or 
+     * <code>Event.stopImmediatePropagation()</code> for that effect.   
      */
     public void preventDefault();
 
@@ -134,13 +134,14 @@ public interface Event {
      * <br> This method sets the <code>Event.type</code> attribute to 
      * <code>eventTypeArg</code>, and <code>Event.namespaceURI</code> to 
      * <code>null</code>. To initialize an event with a namespace URI, use 
-     * the <code>Event.initEventNS(namespaceURIArg, eventTypeArg, ...)</code>
-     *  method. 
-     * @param eventTypeArg  Specifies <code>Event.type</code>. 
+     * the <code>Event.initEventNS()</code> method. 
+     * @param eventTypeArg  Specifies <code>Event.type</code>, the local name 
+     *   of the event type. 
      * @param canBubbleArg  Specifies <code>Event.bubbles</code>. This 
      *   parameter overrides the intrinsic bubbling behavior of the event. 
      * @param cancelableArg  Specifies <code>Event.cancelable</code>. This 
      *   parameter overrides the intrinsic cancelable behavior of the event. 
+     *     
      */
     public void initEvent(String eventTypeArg, 
                           boolean canBubbleArg, 
@@ -156,49 +157,37 @@ public interface Event {
     public String getNamespaceURI();
 
     /**
-     *  This method will always return <code>false</code>, unless the event 
-     * implements the <code>CustomEvent</code> interface. 
-     * @return  <code>false</code>, unless the event object implements the 
-     *   <code>CustomEvent</code> interface. 
-     * @since DOM Level 3
-     */
-    public boolean isCustom();
-
-    /**
      *  This method is used to prevent event listeners of the same group to be 
-     * triggered and, unlike <code>stopPropagation</code> its effect is 
-     * immediate (see ). Once it has been called, further calls to that 
+     * triggered and, unlike <code>Event.stopPropagation()</code> its effect 
+     * is immediate (see ). Once it has been called, further calls to that 
      * method have no additional effect. 
      * <p ><b>Note:</b>  This method does not prevent the default action from 
      * being invoked; use <code>Event.preventDefault()</code> for that 
-     * effect. 
+     * effect.   
      * @since DOM Level 3
      */
     public void stopImmediatePropagation();
 
     /**
-     *  This method will return <code>true</code> if the method 
-     * <code>Event.preventDefault()</code> has been called for this event, 
-     * <code>false</code> otherwise. 
-     * @return  <code>true</code> if <code>Event.preventDefault()</code> has 
-     *   been called for this event. 
+     *  Used to indicate whether <code>Event.preventDefault()</code> has been 
+     * called for this event. 
      * @since DOM Level 3
      */
-    public boolean isDefaultPrevented();
+    public boolean getDefaultPrevented();
 
     /**
      *  The <code>initEventNS</code> method is used to initialize the value of 
      * an <code>Event</code> object and has the same behavior as 
      * <code>Event.initEvent()</code>. 
-     * @param namespaceURIArg  Specifies <code>Event.namespaceuRI</code>, the 
+     * @param namespaceURIArg  Specifies <code>Event.namespaceURI</code>, the 
      *   namespace URI associated with this event, or <code>null</code> if 
      *   no namespace. 
-     * @param eventTypeArg  Specifies <code>Event.type</code>, the local name 
-     *   of the event type.
-     * @param canBubbleArg  Refer to the <code>Event.initEvent()</code> 
-     *   method for a description of this parameter.
-     * @param cancelableArg  Refer to the <code>Event.initEvent()</code> 
+     * @param eventTypeArg  Refer to the <code>Event.initEvent()</code> 
      *   method for a description of this parameter. 
+     * @param canBubbleArg  Refer to the <code>Event.initEvent()</code> 
+     *   method for a description of this parameter. 
+     * @param cancelableArg  Refer to the <code>Event.initEvent()</code> 
+     *   method for a description of this parameter.   
      * @since DOM Level 3
      */
     public void initEventNS(String namespaceURIArg, 

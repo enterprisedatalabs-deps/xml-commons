@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2003 World Wide Web Consortium,
+ * Copyright (c) 2006 World Wide Web Consortium,
  *
  * (Massachusetts Institute of Technology, European Research Consortium for
  * Informatics and Mathematics, Keio University). All Rights Reserved. This
@@ -24,12 +24,14 @@ import org.w3c.dom.DOMException;
  * the <code>DocumentEvent</code> interface must be returned by invoking the 
  * method <code>Node.getFeature("+Events", "3.0")</code> on the 
  * <code>Document</code> object. 
- * <p>See also the <a href='http://www.w3.org/TR/2003/NOTE-DOM-Level-3-Events-20031107'>Document Object Model (DOM) Level 3 Events Specification</a>.
+ * <p>See also the <a href='http://www.w3.org/TR/2006/WD-DOM-Level-3-Events-20060413'>
+   Document Object Model (DOM) Level 3 Events Specification
+  </a>.
  * @since DOM Level 2
  */
 public interface DocumentEvent {
     /**
-     * 
+     *   
      * @param eventType  The <code>eventType</code> parameter specifies the 
      *   name of the DOM Events interface to be supported by the created 
      *   event object, e.g. <code>"Event"</code>, <code>"MouseEvent"</code>, 
@@ -42,22 +44,9 @@ public interface DocumentEvent {
      *   <code>DocumentEvent.createEvent("UIEvent")</code>. The 
      *   <code>UIEvent.initUIEventNS()</code> method could then be called on 
      *   the newly created <code>UIEvent</code> object to set the specific 
-     *   type of user interface event to be dispatched, 
-     *   <code>{"http://www.w3.org/2001/xml-events", "DOMActivate"}</code> 
-     *   for example, and set its context information, e.g. 
-     *   <code>UIEvent.detail</code> in this example.  The 
-     *   <code>createEvent</code> method is used in creating 
-     *   <code>Event</code>s when it is either inconvenient or unnecessary 
-     *   for the user to create an <code>Event</code> themselves. In cases 
-     *   where the implementation provided <code>Event</code> is 
-     *   insufficient, users may supply their own <code>Event</code> 
-     *   implementations for use with the 
-     *   <code>EventTarget.dispatchEvent()</code> method. However, the DOM 
-     *   implementation needs access to the attributes 
-     *   <code>Event.currentTarget</code> and <code>Event.eventPhase</code> 
-     *   to appropriately propagate the event in the DOM tree. Therefore 
-     *   users' <code>Event</code> implementations might need to support the 
-     *   <code>CustomEvent</code> interface for that effect. 
+     *   type of user interface event to be dispatched, DOMActivate for 
+     *   example, and set its context information, e.g. 
+     *   <code>UIEvent.detail</code> in this example. 
      * <p ><b>Note:</b>    For backward compatibility reason, "UIEvents", 
      *   "MouseEvents", "MutationEvents", and "HTMLEvents" feature names are 
      *   valid values for the parameter <code>eventType</code> and represent 
