@@ -95,6 +95,10 @@
   <changes>
     <!-- Add new releases here -->
     <release version="xml-commons-external-1.3.04" date="not-yet-released">
+      <action type="fix" context="docs" dev="mrglavas">
+        Fixed errors in the usage examples for the JAXP 1.3 Validation and XPath APIs.
+        Namespace-awareness needs to be set to true on the DocumentBuilderFactory.
+      </action>
       <action type="add" context="code" dev="mrglavas">
        Added SchemaFactoryLoader. This class was removed from the JAXP 1.3 specification before 
        it was finalized but was mistakenly included in Java 5. It only exists here (and in JAXP
@@ -124,8 +128,7 @@
        changed from -9120448754896609940 (which was the original one introduced in JAX-RPC 1.0)
        to 4418622981026545151. Restored the original serialVersionUID and provided a system
        property called org.apache.xml.namespace.QName.useCompatibleSerialVersionUID which will
-       select 4418622981026545151 as the serialVersionUID when the property is set to "1.0". 
-       This is fixed thanks to the patch by Nathan Beyer.
+       select 4418622981026545151 as the serialVersionUID when the property is set to "1.0".
       </action>
       <action type="fix" context="code" dev="mrglavas">
        Added a readObject() method to QName to allow older versions of the class which didn't 
