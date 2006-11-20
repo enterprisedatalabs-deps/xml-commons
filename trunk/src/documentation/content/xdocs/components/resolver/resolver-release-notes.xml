@@ -21,8 +21,8 @@
 <article>
 <articleinfo>
 <title>org.apache.xml.resolver Release Notes</title>
-<subtitle>Version 1.2 (not yet released)</subtitle>
-<pubdate>September 2006</pubdate>
+<subtitle>Version 1.2</subtitle>
+<pubdate>November 2006</pubdate>
 
 <copyright>
   <year>2003</year>
@@ -39,15 +39,15 @@ and the <ulink url="http://xml.apache.org/commons/changes.html">Changes</ulink> 
 <section id="s.v1.2">
 <title>Apache XML Commons Resolver v1.2</title>
 <para>
-Now supports
-systemIdSuffix and uriSuffix as defined in the XML Catalogs V1.1
+The resolver now supports
+systemIdSuffix and uriSuffix as defined in the XML Catalogs v1.1
 Committee Specification.
 </para>
 <para>XCatalog support
-(Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=38562">38562</ulink>)
+(Bugzilla Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=38562">38562</ulink>)
 </para>
 <para>
-Fixed the use of "file: URLs".
+Fixed several bugs including one involving the use of "file: URLs".
 </para>
 <para>
 </para>

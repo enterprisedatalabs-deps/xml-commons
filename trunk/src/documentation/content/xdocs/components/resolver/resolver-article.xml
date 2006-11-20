@@ -21,14 +21,22 @@
 <article>
 <articleinfo>
 <title>XML Entity and URI Resolvers</title>
-<subtitle>Version 1.4 of this document</subtitle>
-<pubdate>6 July 2003</pubdate>
+<subtitle>Version 1.5 of this document</subtitle>
+<pubdate>20 Nov 2006</pubdate>
 <!-- 
 <releaseinfo role="meta">$Id$
 </releaseinfo>
 -->
 
 <!--
+<revhistory>
+<revision>
+<revnumber>1.5</revnumber>
+<date>20 Nov 2006</date>
+<authorinitials>mg</authorinitials>
+<revremark>Minor updates for the v1.2 release.
+</revremark>
+</revision>
 <revhistory>
 <revision>
 <revnumber>1.4</revnumber>
@@ -173,8 +181,8 @@ representation for just such a mapping. These <quote>catalog files</quote>
 can be used to map public and system identifiers and other URIs to
 local files (or just other URIs).</para>
 
-<section id="s.resolver.classes.11">
-<title>Resolver Classes Version 1.1</title>
+<section id="s.resolver.classes.12">
+<title>Resolver Classes Version 1.2</title>
 
 <para>The <ulink url="http://xml.apache.org/dist/xml/commons/" role="linktable" xreflabel="Resolver
 Classes">Resolver classes</ulink> that are described
@@ -191,14 +199,14 @@ available from the
 xreflabel="Apache XML Commons">Apache XML Commons</ulink> project.
 </para>
 
-<section id="s.changes.from.10">
-<title>Changes from Version 1.0</title>
+<section id="s.changes.from.11">
+<title>Changes from Version 1.1</title>
 <para>See the 
 <ulink url="resolver-release-notes.html">release notes</ulink>.</para>
 
 <para>The most important change in this release is the availability of
 both source and binary forms under a <ulink
-url="LICENSE.resolver.txt">generous license agreement</ulink>.</para>
+url="http://www.apache.org/licenses/LICENSE-2.0">generous license agreement</ulink>.</para>
 
 <para>Other than that, there have been a number of minor bug fixes and the introduction
 of system properties in addition to the <filename>CatalogManager.properties</filename>
