@@ -96,7 +96,7 @@
 
   <changes>
     <!-- Add new releases here -->
-    <release version="xml-commons-external-1.3.04" date="not-yet-released">
+    <release version="xml-commons-external-1.3.04" date="2006-11-22">
       <action type="add" context="code" dev="jeremias, cam, mrglavas">
        Added Java Language Bindings for SAC 1.3 (The Simple API for CSS), SMIL and SVG 1.1.
        These three packages that were formerly published by Apache Batik are now included
@@ -175,7 +175,7 @@
        never read.
       </action>
     </release>
-    <release version="xml-commons-resolver-1.2" date="not-yet-released">
+    <release version="xml-commons-resolver-1.2" date="2006-11-22">
       <action type="update" context="docs" dev="crossley">
         Added <link href="site:resolver/release-notes">release notes</link> for some of the main items.
       </action>
