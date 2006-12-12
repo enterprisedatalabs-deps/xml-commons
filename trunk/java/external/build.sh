@@ -17,7 +17,7 @@
 # limitations under the License.
 #=========================================================================
 #
-#	Name:   build.sh Build Xalan-J 2.x using Ant
+#	Name:   build.sh Build xml-commons using Ant
 #	Author: Shane Curcuru
 
 # Alternatively, you can just call "ant" 
