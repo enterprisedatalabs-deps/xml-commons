@@ -102,8 +102,9 @@ final class SecuritySupport  {
                     URL url;
                     if (cl == null) {
                         url = ClassLoader.getSystemResource(name);
-                    } else {
-                        url = cl.getSystemResource(name);
+                    } 
+                    else {
+                        url = cl.getResource(name);
                     }
                     return url;
                 }
@@ -120,8 +121,9 @@ final class SecuritySupport  {
                     Enumeration enumeration;
                     if (cl == null) {
                         enumeration = ClassLoader.getSystemResources(name);
-                    } else {
-                        enumeration = cl.getSystemResources(name);
+                    } 
+                    else {
+                        enumeration = cl.getResources(name);
                     }
                     return enumeration;
                 }
