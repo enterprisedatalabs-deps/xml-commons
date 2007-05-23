@@ -98,7 +98,7 @@ public abstract class SAXParserFactory {
      * this method to print a lot of debug messages
      * to <tt>System.err</tt> about what it is doing and where it is looking at.</p>
      * 
-     * <p> If you have problems loading {@link DocumentBuilder}s, try:</p>
+     * <p> If you have problems loading {@link SAXParser}s, try:</p>
      * <pre>
      * java -Djaxp.debug=1 YourProgram ....
      * </pre>
