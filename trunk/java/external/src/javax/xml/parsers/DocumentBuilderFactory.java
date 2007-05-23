@@ -396,7 +396,7 @@ public abstract class DocumentBuilderFactory {
      * @return
      *      the {@link Schema} object that was last set through
      *      the {@link #setSchema(Schema)} method, or null
-     *      if the method was not invoked since a {@link SAXParserFactory}
+     *      if the method was not invoked since a {@link DocumentBuilderFactory}
      *      is created.
      * 
      * @since 1.5
@@ -422,10 +422,10 @@ public abstract class DocumentBuilderFactory {
      * down to the application.
      * 
      * <p>When errors are found by the validator, the parser is responsible
-     * to report them to the user-specified {@link org.w3c.dom.DOMErrorHandler}
+     * to report them to the user-specified {@link org.xml.sax.ErrorHandler}
      * (or if the error handler is not set, ignore them or throw them), just
      * like any other errors found by the parser itself.
-     * In other words, if the user-specified {@link org.w3c.dom.DOMErrorHandler}
+     * In other words, if the user-specified {@link org.xml.sax.ErrorHandler}
      * is set, it must receive those errors, and if not, they must be
      * treated according to the implementation specific
      * default error handling rules.
