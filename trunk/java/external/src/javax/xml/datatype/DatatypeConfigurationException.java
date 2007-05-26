@@ -27,8 +27,6 @@ import java.lang.reflect.Method;
 
 /**
  * <p>Indicates a serious configuration error.</p>
- * 
- * TODO: support all constructors
  *
  * @author <a href="mailto:Jeff.Suttor@Sun.com">Jeff Suttor</a>
  * @version $Revision$, $Date$
