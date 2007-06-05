@@ -30,7 +30,7 @@
     <homepage rdf:resource="http://xml.apache.org/commons/components/resolver/" />
     <asfext:pmc rdf:resource="http://xerces.apache.org" />
     <shortdesc>XML Entity and URI Resolver utility class.</shortdesc>
-    <description>The XML-Commons Resolver can be used in a wide variety of XML parsing, processing and related programs to resolve various public or system identifiers into accessible URLs for use by your application.  Resolver supports several catalog types for mapping, including OASIS XML, OASIS TR9401, and XCatalog styles.</description>
+    <description>The XML Commons Resolver can be used in a wide variety of XML parsing, processing and related programs to resolve various public or system identifiers into accessible URLs for use by your application.  The resolver supports several catalog types for mapping, including OASIS XML, OASIS TR 9401 and XCatalog styles.</description>
     <bug-database rdf:resource="http://issues.apache.org/bugzilla/buglist.cgi?product=xmlcommons" />
     <mailing-list rdf:resource="http://xml.apache.org/mail.html#commons" />
     <download-page rdf:resource="http://xml.apache.org/mirrors.cgi" />
