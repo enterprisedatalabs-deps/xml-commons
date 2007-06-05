@@ -62,5 +62,21 @@
           <foaf:mbox rdf:resource="mailto:commons-dev@xml.apache.org"/>
       </foaf:Person>
     </maintainer>
+    <asfext:implements>
+      <asfext:Standard>
+        <asfext:title>XML Catalogs v1.1</asfext:title>
+        <asfext:body>OASIS</asfext:body>
+        <asfext:id>XML Catalogs v1.1</asfext:id>
+        <asfext:url rdf:resource="http://www.oasis-open.org/committees/download.php/14809/xml-catalogs.html"/>
+      </asfext:Standard>
+    </asfext:implements>
+    <asfext:implements>
+      <asfext:Standard>
+        <asfext:title>XML Catalogs v1.0</asfext:title>
+        <asfext:body>OASIS</asfext:body>
+        <asfext:id>XML Catalogs v1.0</asfext:id>
+        <asfext:url rdf:resource="http://www.oasis-open.org/committees/entity/spec.html"/>
+      </asfext:Standard>
+    </asfext:implements>
   </Project>
 </rdf:RDF>
