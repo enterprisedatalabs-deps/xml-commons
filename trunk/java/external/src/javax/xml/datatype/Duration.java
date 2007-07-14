@@ -882,17 +882,17 @@ public abstract class Duration {
 
         BigInteger years = (BigInteger) getField(DatatypeConstants.YEARS);
         if (years != null) {
-            buf.append(years + "Y");
+            buf.append(years).append('Y');
         }
 
         BigInteger months = (BigInteger) getField(DatatypeConstants.MONTHS);
         if (months != null) {
-            buf.append(months + "M");
+            buf.append(months).append('M');
         }
 
         BigInteger days = (BigInteger) getField(DatatypeConstants.DAYS);
         if (days != null) {
-            buf.append(days + "D");
+            buf.append(days).append('D');
         }
 
         BigInteger hours = (BigInteger) getField(DatatypeConstants.HOURS);
@@ -901,13 +901,13 @@ public abstract class Duration {
         if (hours != null || minutes != null || seconds != null) {
             buf.append('T');
             if (hours != null) {
-                buf.append(hours + "H");
+                buf.append(hours).append('H');
             }
             if (minutes != null) {
-                buf.append(minutes + "M");
+                buf.append(minutes).append('M');
             }
             if (seconds != null) {
-                buf.append(toString(seconds) + "S");
+                buf.append(toString(seconds)).append('S');
             }
         }
 
