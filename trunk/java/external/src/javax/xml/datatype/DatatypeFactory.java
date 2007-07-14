@@ -884,7 +884,7 @@ public abstract class DatatypeFactory {
 	/**
 	 * <p>Create a Java instance of XML Schema builtin datatype time.</p>
 	 * 
-     * <p>A {@link DatatypeConstants#FIELD_UNDEFINED} value indicates that field isnot set.</p>
+     * <p>A {@link DatatypeConstants#FIELD_UNDEFINED} value indicates that field is not set.</p>
      * 
 	 * @param hours number of hours
 	 * @param minutes number of minutes
