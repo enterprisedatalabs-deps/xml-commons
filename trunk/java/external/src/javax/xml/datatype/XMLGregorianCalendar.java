@@ -984,7 +984,7 @@ public abstract class XMLGregorianCalendar
      * using <code>defaults.getTimezone()</code>.</li>
      * <li>else use the <code>GregorianCalendar</code> default timezone value 
      * for the host is defined as specified by 
-     * <code>java.util.TimeZone.getDefault()</code>.</li></p>
+     * <code>java.util.TimeZone.getDefault()</code>.</li></ul></p>
      * 
      * <p>To ensure consistency in conversion implementations, the new
      * <code>GregorianCalendar</code> should be instantiated in following
@@ -1001,7 +1001,7 @@ public abstract class XMLGregorianCalendar
      *   <li>Its fields ERA, YEAR, MONTH, DAY_OF_MONTH, HOUR_OF_DAY, 
      *       MINUTE, SECOND and MILLISECOND are set using the method 
      *       <code>Calendar.set(int,int)</code></li>
-     * </ul>
+     * </ul></p>
      * 
      * @param timezone provide Timezone. <code>null</code> is a legal value.
      * @param aLocale  provide explicit Locale. Use default GregorianCalendar locale if
