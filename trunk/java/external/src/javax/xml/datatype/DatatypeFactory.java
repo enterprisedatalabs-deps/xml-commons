@@ -751,8 +751,7 @@ public abstract class DatatypeFactory {
 							+ "with invalid millisecond: " + millisecond
 							);
 			}
-			
-			realMillisecond = BigDecimal.valueOf((long) millisecond).movePointLeft(3);
+			realMillisecond = BigDecimal.valueOf((long) millisecond, 3);
 		}
 		
 		return newXMLGregorianCalendar(
@@ -920,8 +919,7 @@ public abstract class DatatypeFactory {
 							+ "with invalid milliseconds: " + milliseconds
 							);
 			}
-			
-			realMilliseconds = BigDecimal.valueOf((long) milliseconds).movePointLeft(3);
+			realMilliseconds = BigDecimal.valueOf((long) milliseconds, 3);
 		}
 		
 		return newXMLGregorianCalendarTime(
