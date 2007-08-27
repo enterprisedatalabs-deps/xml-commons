@@ -19,7 +19,7 @@ package javax.xml.transform;
 
 /**
  * <p>To provide customized error handling, implement this interface and
- * use the setErrorListener method to register an instance of the implmentation
+ * use the setErrorListener method to register an instance of the implementation
  * with the {@link javax.xml.transform.Transformer}. The Transformer then reports
  * all errors and warnings through this interface.</p>
  *

@@ -76,9 +76,9 @@ final class FactoryFinder {
      * Main entry point.  Finds and creates a new instance of a concrete
      * factory implementation in the specified order as stated in the JAXP
      * spec.  This code attempts to find a factory implementation in
-     * serveral locations.  If one fails, the next one is tried.  To be
+     * several locations.  If one fails, the next one is tried.  To be
      * more robust, this occurs even if a SecurityException is thrown, but
-     * perhaps it may be better to propogate the SecurityException instead,
+     * perhaps it may be better to propagate the SecurityException instead,
      * so SecurityException-s are not masked.
      *
      * @return A new instance of the concrete factory class, never null

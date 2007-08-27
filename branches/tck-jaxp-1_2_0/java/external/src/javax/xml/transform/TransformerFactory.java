@@ -83,7 +83,7 @@ public abstract class TransformerFactory {
      * error message to the ErrorListener and returns null).
      *
      * @throws TransformerFactoryConfigurationError
-     * if the implmentation is not available or cannot be instantiated.
+     * if the implementation is not available or cannot be instantiated.
      */
     public static TransformerFactory newInstance()
         throws TransformerFactoryConfigurationError
@@ -169,7 +169,7 @@ public abstract class TransformerFactory {
      *
      * @param source The XML source document.
      * @param media The media attribute to be matched.  May be null, in which
-     *              case the prefered templates will be used (i.e. alternate = no).
+     *              case the preferred templates will be used (i.e. alternate = no).
      * @param title The value of the title attribute to match.  May be null.
      * @param charset The value of the charset attribute to match.  May be null.
      *
