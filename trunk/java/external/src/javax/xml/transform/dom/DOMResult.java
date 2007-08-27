@@ -174,7 +174,7 @@ public class DOMResult implements Result {
      */
     public DOMResult(Node node, Node nextSibling, String systemId) {
 
-        // does the corrent parent/child relationship exist?
+        // does the current parent/child relationship exist?
         if (nextSibling != null) {
             // cannot be a sibling of a null node
             if (node == null) {
