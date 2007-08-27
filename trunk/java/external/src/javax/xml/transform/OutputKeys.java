@@ -186,8 +186,8 @@ public class OutputKeys {
      * <code>text</code>, a <code>charset</code> parameter should be added
      * according to the character encoding actually used by the output
      * method.  </p>
-     * @see <a href="http://www.w3.org/TR/xslt#output">s
-     * ection 16 of the XSL Transformations (XSLT) W3C Recommendation</a>
+     * @see <a href="http://www.w3.org/TR/xslt#output">
+     *  section 16 of the XSL Transformations (XSLT) W3C Recommendation</a>
      */
     public static final String MEDIA_TYPE = "media-type";
 }
