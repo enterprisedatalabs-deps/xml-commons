@@ -179,8 +179,8 @@ public final class XMLConstants {
 	 *     This may set limits on XML constructs to avoid conditions such as denial of service attacks.
 	 *   </li>
 	 *   <li>
-	 *     <code>false</code> instructs the implementation to process XML acording the letter of the XML specifications
-	 *     ingoring security issues such as limits on XML constructs to avoid conditions such as denial of service attacks.
+	 *     <code>false</code> instructs the implementation to process XML according to the letter of the XML specifications
+	 *     ignoring security issues such as limits on XML constructs to avoid conditions such as denial of service attacks.
 	 *   </li>
 	 * </ul>
 	 */    
