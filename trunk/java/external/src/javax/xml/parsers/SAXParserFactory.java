@@ -217,7 +217,7 @@ public abstract class SAXParserFactory {
 	 * <ul>
 	 *   <li>
 	 *     <code>true</code>: the implementation will limit XML processing to conform to implementation limits.
-	 *     Examples include enity expansion limits and XML Schema constructs that would consume large amounts of resources.
+	 *     Examples include entity expansion limits and XML Schema constructs that would consume large amounts of resources.
 	 *     If XML processing is limited for security reasons, it will be reported via a call to the registered
 	 *     {@link org.xml.sax.ErrorHandler#fatalError(SAXParseException exception)}.
 	 *     See {@link SAXParser} <code>parse</code> methods for handler specification.
@@ -313,7 +313,7 @@ public abstract class SAXParserFactory {
      * is responsible to make sure that the application will receive
      * those modified event stream.</p>  
      * 
-     * <p>Initialy, <code>null</code> is set as the {@link Schema}.</p> 
+     * <p>Initially, <code>null</code> is set as the {@link Schema}.</p> 
      * 
      * <p>This processing will take effect even if
      * the {@link #isValidating()} method returns <code>false</code>.
@@ -325,7 +325,7 @@ public abstract class SAXParserFactory {
      * Such configuration will cause a {@link SAXException}
      * exception when those properties are set on a {@link SAXParser}.</p>
      * 
-     * <h4>Note for implmentors</h4>
+     * <h4>Note for implementors</h4>
      * <p>
      * A parser must be able to work with any {@link Schema}
      * implementation. However, parsers and schemas are allowed
