@@ -202,7 +202,7 @@
   Transformer objects, serve as a factory for Templates objects, and manage
   processor specific features.<br>
 <i>Thread safety: </i>A
-  TransformerFactory may not perform mulitple concurrent
+  TransformerFactory may not perform multiple concurrent
   operations.</p>
 <p>
 <b><a name="pattern-Templates">Templates</a></b>
@@ -212,7 +212,7 @@
   runtime representation of the transformation instructions.<br>
 <i>Responsibilities: </i>A data bag for transformation instructions; act as a factory
   for Transformers.<br>
-<i>Thread safety: </i>Threadsafe for concurrent
+<i>Thread safety: </i>Thread-safe for concurrent
   usage over multiple threads once construction is complete.</p>
 <p>
 <b><a name="pattern-Transformer">Transformer</a></b>
@@ -235,7 +235,7 @@
   single vendor-neutral object for multiple types of input.<br>
 <i>Responsibilities: </i>Act as simple data holder for System IDs, DOM nodes, streams,
   etc.<br>
-<i>Thread safety: </i>Threadsafe concurrently over multiple
+<i>Thread safety: </i>Thread-safe concurrently over multiple
   threads for read-only operations; must be synchronized for edit
   operations.</p>
 <p>
@@ -248,7 +248,7 @@
   method signatures.<br>
 <i>Responsibilities: </i>Act as simple data holder for
   output stream, DOM node, ContentHandler, etc.<br>
-<i>Thread safety: </i>Threadsafe concurrently over multiple threads for read-only,
+<i>Thread safety: </i>Thread-safe concurrently over multiple threads for read-only,
   must be synchronized for edit.</p>
 </ul> 
   

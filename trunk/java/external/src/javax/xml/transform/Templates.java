@@ -21,14 +21,11 @@ package javax.xml.transform;
 
 import java.util.Properties;
 
-
-
-
 /**
  * An object that implements this interface is the runtime representation of processed
  * transformation instructions.
  *
- * <p>Templates must be threadsafe for a given instance
+ * <p>Templates must be thread-safe for a given instance
  * over multiple threads running concurrently, and may
  * be used multiple times in a given session.</p>
  */

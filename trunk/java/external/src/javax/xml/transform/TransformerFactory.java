@@ -206,7 +206,7 @@ public abstract class TransformerFactory {
      *   to the <code>TransformerFactory</code>.
      * 
      * @throws TransformerConfigurationException An <code>Exception</code>
-     *   is thrown if an error occurings during parsing of the
+     *   is thrown if an error occurs during parsing of the
      *   <code>source</code>.
      * 
      * @see <a href="http://www.w3.org/TR/xml-stylesheet/">
