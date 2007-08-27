@@ -263,7 +263,7 @@ final class SchemaFactoryFinder  {
      * <p>Creates an instance of the specified and returns it.</p>
      * 
      * @param className
-     *      fully qualified class name to be instanciated.
+     *      fully qualified class name to be instantiated.
      * 
      * @return null
      *      if it fails. Error messages will be printed by this method. 

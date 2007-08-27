@@ -73,7 +73,7 @@ import org.xml.sax.SAXNotSupportedException;
  * and has a significant effect on the parsing process, it is impossible
  * to define the DTD validation as a process independent from parsing. 
  * For this reason, this specification does not define the semantics for
- * the XML DTD. This doesn't prohibit implentors from implementing it
+ * the XML DTD. This doesn't prohibit implementors from implementing it
  * in a way they see fit, but <em>users are warned that any DTD
  * validation implemented on this interface necessarily deviate from
  * the XML DTD semantics as defined in the XML 1.0</em>.
@@ -256,7 +256,7 @@ public abstract class SchemaFactory {
 	 * <ul>
 	 *   <li>
 	 *     <code>true</code>: the implementation will limit XML processing to conform to implementation limits.
-	 *     Examples include enity expansion limits and XML Schema constructs that would consume large amounts of resources.
+	 *     Examples include entity expansion limits and XML Schema constructs that would consume large amounts of resources.
 	 *     If XML processing is limited for security reasons, it will be reported via a call to the registered
 	 *     {@link ErrorHandler#fatalError(SAXParseException exception)}.
 	 *     See {@link  #setErrorHandler(ErrorHandler errorHandler)}.
@@ -618,7 +618,7 @@ public abstract class SchemaFactory {
      * The returned {@link Schema} object assumes that if documents
      * refer to the same URL in the schema location hints,
      * they will always resolve to the same schema document. This
-     * asusmption allows implementations to reuse parsed results of
+     * assumption allows implementations to reuse parsed results of
      * schema documents so that multiple validations against the same
      * schema will run faster.
      * 
