@@ -48,7 +48,7 @@ import org.w3c.dom.DOMImplementation;
  * An implementation of <code>DocumentBuilder</code> is <em>NOT</em> 
  * guaranteed to behave as per the specification if it is used concurrently by 
  * two or more threads. It is recommended to have one instance of the
- * <code>DocumentBuilder</code> per thread or it is upto the application to 
+ * <code>DocumentBuilder</code> per thread or it is up to the application to 
  * make sure about the use of <code>DocumentBuilder</code> from more than one
  * thread.
  *

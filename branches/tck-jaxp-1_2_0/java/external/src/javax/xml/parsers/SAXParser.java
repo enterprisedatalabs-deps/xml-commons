@@ -52,13 +52,13 @@ import org.xml.sax.SAXNotSupportedException;
  *
  * Implementors of this class which wrap an underlying implementation
  * can consider using the {@link org.xml.sax.helpers.ParserAdapter}
- * class to initially adapt their SAX1 impelemntation to work under
+ * class to initially adapt their SAX1 implementation to work under
  * this revised class.<p>
  *
  * An implementation of <code>SAXParser</code> is <em>NOT</em> 
  * guaranteed to behave as per the specification if it is used concurrently by 
  * two or more threads. It is recommended to have one instance of the
- * <code>SAXParser</code> per thread or it is upto the application to 
+ * <code>SAXParser</code> per thread or it is up to the application to 
  * make sure about the use of <code>SAXParser</code> from more than one
  * thread.
  *
