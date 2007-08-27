@@ -72,7 +72,7 @@ public abstract class DatatypeFactory {
     public static final String DATATYPEFACTORY_IMPLEMENTATION_CLASS = "org.apache.xerces.jaxp.datatype.DatatypeFactoryImpl";
 
     /**
-     * <p>Protected constructor to prevent instaniation outside of package.</p>
+     * <p>Protected constructor to prevent instantiation outside of package.</p>
      * 
      * <p>Use {@link #newInstance()} to create a <code>DatatypeFactory</code>.</p>
      */
@@ -117,7 +117,7 @@ public abstract class DatatypeFactory {
      * These components are ordered in their significance by their order of appearance i.e. as
      * year, month, day, hour, minute, and second. 
      * </blockquote>
-     * <p>All six values are set and availabe from the created {@link Duration}</p>
+     * <p>All six values are set and available from the created {@link Duration}</p>
      * 
      * <p>The XML Schema specification states that values can be of an arbitrary size.
      * Implementations may chose not to or be incapable of supporting arbitrarily large and/or small values.
@@ -147,7 +147,7 @@ public abstract class DatatypeFactory {
      * year, month, day, hour, minute, and second. 
      * </blockquote>
      * <p>All six values are set by computing their values from the specified milliseconds
-     * and are availabe using the <code>get</code> methods of  the created {@link Duration}.
+     * and are available using the <code>get</code> methods of  the created {@link Duration}.
      * The values conform to and are defined by:</p>
      * <ul>
      *   <li>ISO 8601:2000(E) Section 5.5.3.2 Alternative format</li>
@@ -280,7 +280,7 @@ public abstract class DatatypeFactory {
      * whose lexical representation contains only day, hour, minute, and second components.
      * This datatype resides in the namespace <code>http://www.w3.org/2003/11/xpath-datatypes</code>.</p>
      * 
-     * <p>All four values are set and availabe from the created {@link Duration}</p>
+     * <p>All four values are set and available from the created {@link Duration}</p>
      * 
      * <p>The XML Schema specification states that values can be of an arbitrary size.
      * Implementations may chose not to or be incapable of supporting arbitrarily large and/or small values.
@@ -310,7 +310,7 @@ public abstract class DatatypeFactory {
      * This datatype resides in the namespace <code>http://www.w3.org/2003/11/xpath-datatypes</code>.</p>
      * 
      * <p>All four values are set by computing their values from the specified milliseconds
-     * and are availabe using the <code>get</code> methods of  the created {@link Duration}.
+     * and are available using the <code>get</code> methods of  the created {@link Duration}.
      * The values conform to and are defined by:</p>
      * <ul>
      *   <li>ISO 8601:2000(E) Section 5.5.3.2 Alternative format</li>
@@ -439,7 +439,7 @@ public abstract class DatatypeFactory {
      * whose lexical representation contains only year and month components.
      * This datatype resides in the namespace {@link javax.xml.XMLConstants#W3C_XPATH_DATATYPE_NS_URI}.</p>
      * 
-     * <p>Both values are set and availabe from the created {@link Duration}</p>
+     * <p>Both values are set and available from the created {@link Duration}</p>
      * 
      * <p>The XML Schema specification states that values can be of an arbitrary size.
      * Implementations may chose not to or be incapable of supporting arbitrarily large and/or small values.
@@ -469,7 +469,7 @@ public abstract class DatatypeFactory {
      * This datatype resides in the namespace {@link javax.xml.XMLConstants#W3C_XPATH_DATATYPE_NS_URI}.</p>
      * 
      * <p>Both values are set by computing their values from the specified milliseconds
-     * and are availabe using the <code>get</code> methods of  the created {@link Duration}.
+     * and are available using the <code>get</code> methods of  the created {@link Duration}.
      * The values conform to and are defined by:</p>
      * <ul>
      *   <li>ISO 8601:2000(E) Section 5.5.3.2 Alternative format</li>
