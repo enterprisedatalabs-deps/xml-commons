@@ -472,16 +472,6 @@ public abstract class SAXParser {
     public abstract Object getProperty(String name)
         throws SAXNotRecognizedException, SAXNotSupportedException;
 
-    /** <p>Get current state of canonicalization.</p>
-     *
-     * @return current state canonicalization control
-     */
-    /*
-    public boolean getCanonicalization() {
-        return canonicalState;
-    }    
-    */
-
     /** <p>Get a reference to the the {@link Schema} being used by
      * the XML processor.</p>
      *
