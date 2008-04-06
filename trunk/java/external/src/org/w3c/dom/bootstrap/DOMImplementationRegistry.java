@@ -125,7 +125,7 @@ public final class DOMImplementationRegistry {
         //
         // if property is not specified then use contents of
         // META-INF/org.w3c.dom.DOMImplementationSourceList from classpath
-        if (p == null) {
+        if (p == null || p.length() == 0) {
             p = getServiceValue(classLoader);
         } 
         if (p == null) {

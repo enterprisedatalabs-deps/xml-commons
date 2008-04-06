@@ -155,7 +155,7 @@ final class XPathFactoryFinder {
      * @return {@link XPathFactory} for the given object model.
      */
     private XPathFactory _newFactory(String uri) {
-        XPathFactory sf;
+        XPathFactory xpf;
         
         String propertyName = SERVICE_CLASS.getName() + ":" + uri;
         
@@ -163,10 +163,10 @@ final class XPathFactoryFinder {
         try {
             if (debug) debugPrintln("Looking up system property '"+propertyName+"'" );
             String r = SecuritySupport.getSystemProperty(propertyName);
-            if(r!=null) {
+            if (r != null && r.length() > 0) {
                 if (debug) debugPrintln("The value is '"+r+"'");
-                sf = createInstance(r);
-                if(sf!=null)    return sf;
+                xpf = createInstance(r);
+                if(xpf!=null)    return xpf;
             } 
             else if (debug) {
                 debugPrintln("The property is undefined.");
@@ -202,9 +202,9 @@ final class XPathFactoryFinder {
             if (debug) debugPrintln("found " + factoryClassName + " in $java.home/jaxp.properties"); 
 
             if (factoryClassName != null) {
-                sf = createInstance(factoryClassName);
-                if(sf != null){
-                    return sf;
+                xpf = createInstance(factoryClassName);
+                if(xpf != null){
+                    return xpf;
                 }
             }
         } catch (Exception ex) {
@@ -219,8 +219,8 @@ final class XPathFactoryFinder {
             URL resource = (URL)sitr.next();
             if (debug) debugPrintln("looking into " + resource);
             try {
-                sf = loadFromServicesFile(uri, resource.toExternalForm(), SecuritySupport.getURLInputStream(resource));
-                if(sf!=null)    return sf;
+                xpf = loadFromServicesFile(uri, resource.toExternalForm(), SecuritySupport.getURLInputStream(resource));
+                if(xpf!=null)    return xpf;
             } catch(IOException e) {
                 if( debug ) {
                     debugPrintln("failed to read "+resource);

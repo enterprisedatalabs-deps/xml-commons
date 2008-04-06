@@ -161,7 +161,7 @@ final class SchemaFactoryFinder  {
         try {
             if (debug) debugPrintln("Looking up system property '"+propertyName+"'" );
             String r = SecuritySupport.getSystemProperty(propertyName);
-            if (r != null) {
+            if (r != null && r.length() > 0) {
                 if (debug) debugPrintln("The value is '"+r+"'");
                 sf = createInstance(r);
                 if(sf!=null)    return sf;

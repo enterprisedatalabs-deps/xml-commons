@@ -162,9 +162,9 @@ final class FactoryFinder {
         // Use the system property first
         try {
             String systemProp = SecuritySupport.getSystemProperty(factoryId);
-            if( systemProp!=null) {                
+            if (systemProp != null && systemProp.length() > 0) {
                 if (debug) dPrint("found system property, value=" + systemProp);
-                return newInstance(systemProp, classLoader, true );
+                return newInstance(systemProp, classLoader, true);
             }
         } catch (SecurityException se) {
             //if first option fails due to any reason we should try next option in the
