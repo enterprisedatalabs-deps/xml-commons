@@ -114,7 +114,7 @@ final class FactoryFinder {
         // Use the system property first
         try {
             String systemProp = ss.getSystemProperty(factoryId);
-            if (systemProp != null) {
+            if (systemProp != null && systemProp.length() > 0) {
                 if (debug) dPrint("found system property, value=" + systemProp);
                 return newInstance(systemProp, cl, true);
             }

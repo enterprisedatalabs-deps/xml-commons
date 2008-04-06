@@ -118,10 +118,11 @@ final public class XMLReaderFactory
         } catch (Exception e) { /* normally fails for applets */ }
 
         // 2. if that fails, try META-INF/services/
-        if (className == null) {
+        if (className == null || className.length() == 0) {
             String		service = "META-INF/services/" + property;
 
             InputStream is = null;
+            className = null;
 
             // First try the Context ClassLoader
             ClassLoader cl = ss.getContextClassLoader();
