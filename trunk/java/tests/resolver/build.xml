@@ -127,8 +127,24 @@ Build file for resolver tests. No dependencies.
     <pathelement location="${build.classes.dir}"/>
   </path>
 
+  <target name="check-tests-failed">
+    <condition property="tests.failed">
+      <or>
+        <equals arg1="${result.statictest}" arg2="1"/>
+        <equals arg1="${result.dynamictest}" arg2="1"/>
+        <equals arg1="${result.extendedtest}" arg2="1"/>
+        <equals arg1="${result.jartest}" arg2="1"/>
+      </or>
+    </condition>
+  </target>
+
+  <target name="run-tests" depends="statictest,dynamictest,extendedtest,jartest,check-tests-failed"
+    description="Run all the individual tests.">
+    <fail if="tests.failed" message="Some tests failed"/>
+  </target>
+
   <target name="statictest" depends="compile">
-    <java classname="StaticTest" fork="true">
+    <java classname="StaticTest" fork="true" resultproperty="result.statictest">
       <classpath refid="tests-class-path"/>
       <arg value="-c"/>
       <arg file="catalogs/main.catalog"/>
@@ -137,7 +153,7 @@ Build file for resolver tests. No dependencies.
   </target>
 
   <target name="dynamictest" depends="compile">
-    <java classname="DynamicTest" fork="true">
+    <java classname="DynamicTest" fork="true" resultproperty="result.dynamictest">
       <classpath refid="tests-class-path"/>
       <arg value="-c"/>
       <arg file="catalogs/main.catalog"/>
@@ -146,7 +162,7 @@ Build file for resolver tests. No dependencies.
   </target>
 
   <target name="extendedtest" depends="compile">
-    <java classname="ExtendedTest" fork="true">
+    <java classname="ExtendedTest" fork="true" resultproperty="result.extendedtest">
       <classpath refid="tests-class-path"/>
       <arg value="-c"/>
       <arg file="catalogs/extended.xml"/>
@@ -155,7 +171,7 @@ Build file for resolver tests. No dependencies.
   </target>
 
   <target name="jartest" depends="compile,catalogs.jar">
-    <java classname="JarTest" fork="true">
+    <java classname="JarTest" fork="true" resultproperty="result.jartest">
       <classpath refid="tests-class-path"/>
       <classpath>
         <pathelement location="${build.dir}/catalogs.jar"/>
