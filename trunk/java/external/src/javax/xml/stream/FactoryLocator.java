@@ -45,84 +45,84 @@ import java.io.InputStreamReader;
  */
 
 class FactoryLocator {
-	static Object locate(String factoryId) throws FactoryConfigurationError {
-		return locate(factoryId, null);
-	}
+    static Object locate(String factoryId) throws FactoryConfigurationError {
+        return locate(factoryId, null);
+    }
 
-	static Object locate(String factoryId, String altClassName)
-			throws FactoryConfigurationError {
-		return locate(factoryId, altClassName,
-                              Thread.currentThread().getContextClassLoader());
-	}
+    static Object locate(String factoryId, String altClassName)
+    throws FactoryConfigurationError {
+        return locate(factoryId, altClassName,
+                Thread.currentThread().getContextClassLoader());
+    }
 
-	static Object locate(String factoryId, String altClassName,
-			ClassLoader classLoader) throws FactoryConfigurationError {
-		try {
-			String prop = System.getProperty(factoryId);
-			if (prop != null) {
-				return loadFactory(prop, classLoader);
-			}
-		} catch (Exception e) {
-		}
+    static Object locate(String factoryId, String altClassName,
+            ClassLoader classLoader) throws FactoryConfigurationError {
+        try {
+            String prop = System.getProperty(factoryId);
+            if (prop != null) {
+                return loadFactory(prop, classLoader);
+            }
+        } catch (Exception e) {
+        }
 
-		try {
-			String configFile = System.getProperty("java.home")
-					+ File.separator + "lib" + File.separator
-					+ "stax.properties";
-			File f = new File(configFile);
-			if (f.exists()) {
-				Properties props = new Properties();
-				props.load(new FileInputStream(f));
-				String factoryClassName = props.getProperty(factoryId);
-				return loadFactory(factoryClassName, classLoader);
-			}
-		} catch (Exception e) {
-		}
+        try {
+            String configFile = System.getProperty("java.home")
+            + File.separator + "lib" + File.separator
+            + "stax.properties";
+            File f = new File(configFile);
+            if (f.exists()) {
+                Properties props = new Properties();
+                props.load(new FileInputStream(f));
+                String factoryClassName = props.getProperty(factoryId);
+                return loadFactory(factoryClassName, classLoader);
+            }
+        } catch (Exception e) {
+        }
 
-		String serviceId = "META-INF/services/" + factoryId;
-		try {
-			InputStream is = null;
+        String serviceId = "META-INF/services/" + factoryId;
+        try {
+            InputStream is = null;
 
-			if (classLoader == null) {
-				is = ClassLoader.getSystemResourceAsStream(serviceId);
-			} else {
-				is = classLoader.getResourceAsStream(serviceId);
-			}
+            if (classLoader == null) {
+                is = ClassLoader.getSystemResourceAsStream(serviceId);
+            } else {
+                is = classLoader.getResourceAsStream(serviceId);
+            }
 
-			if (is != null) {
-				BufferedReader br = new BufferedReader(new InputStreamReader(
-						is, "UTF-8"));
-				String factoryClassName = br.readLine();
-				br.close();
+            if (is != null) {
+                BufferedReader br = new BufferedReader(new InputStreamReader(
+                        is, "UTF-8"));
+                String factoryClassName = br.readLine();
+                br.close();
 
-				if (factoryClassName != null && !"".equals(factoryClassName)) {
-					return loadFactory(factoryClassName, classLoader);
-				}
-			}
-		} catch (Exception ex) {
-		}
+                if (factoryClassName != null && !"".equals(factoryClassName)) {
+                    return loadFactory(factoryClassName, classLoader);
+                }
+            }
+        } catch (Exception ex) {
+        }
 
-		if (altClassName == null) {
-			throw new FactoryConfigurationError("Unable to locate factory for "
-					+ factoryId + ".", null);
-		}
-		return loadFactory(altClassName, classLoader);
-	}
+        if (altClassName == null) {
+            throw new FactoryConfigurationError("Unable to locate factory for "
+                    + factoryId + ".", null);
+        }
+        return loadFactory(altClassName, classLoader);
+    }
 
-	private static Object loadFactory(String className, ClassLoader classLoader)
-			throws FactoryConfigurationError {
-		try {
-			Class factoryClass = classLoader == null ? Class.forName(className)
-					: classLoader.loadClass(className);
+    private static Object loadFactory(String className, ClassLoader classLoader)
+    throws FactoryConfigurationError {
+        try {
+            Class factoryClass = classLoader == null ? Class.forName(className)
+                    : classLoader.loadClass(className);
 
-			return factoryClass.newInstance();
-		} catch (ClassNotFoundException x) {
-			throw new FactoryConfigurationError("Requested factory "
-					+ className + " cannot be located.  Classloader ="
-					+ classLoader.toString(), x);
-		} catch (Exception x) {
-			throw new FactoryConfigurationError("Requested factory "
-					+ className + " could not be instantiated: " + x, x);
-		}
-	}
+            return factoryClass.newInstance();
+        } catch (ClassNotFoundException x) {
+            throw new FactoryConfigurationError("Requested factory "
+                    + className + " cannot be located.  Classloader ="
+                    + classLoader.toString(), x);
+        } catch (Exception x) {
+            throw new FactoryConfigurationError("Requested factory "
+                    + className + " could not be instantiated: " + x, x);
+        }
+    }
 }

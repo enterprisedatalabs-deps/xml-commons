@@ -22,100 +22,100 @@ package javax.xml.stream;
 import javax.xml.stream.util.XMLEventAllocator;
 
 public abstract class XMLInputFactory {
-	public static final java.lang.String ALLOCATOR = "javax.xml.stream.allocator";
-	public static final java.lang.String IS_COALESCING = "javax.xml.stream.isCoalescing";
-	public static final java.lang.String IS_NAMESPACE_AWARE = "javax.xml.stream.isNamespaceAware";
-	public static final java.lang.String IS_REPLACING_ENTITY_REFERENCES = "javax.xml.stream.isReplacingEntityReferences";
-	public static final java.lang.String IS_SUPPORTING_EXTERNAL_ENTITIES = "javax.xml.stream.isSupportingExternalEntities";
-	public static final java.lang.String IS_VALIDATING = "javax.xml.stream.isValidating";
-	public static final java.lang.String REPORTER = "javax.xml.stream.reporter";
-	public static final java.lang.String RESOLVER = "javax.xml.stream.resolver";
-	public static final java.lang.String SUPPORT_DTD = "javax.xml.stream.supportDTD";
+    public static final String ALLOCATOR = "javax.xml.stream.allocator";
+    public static final String IS_COALESCING = "javax.xml.stream.isCoalescing";
+    public static final String IS_NAMESPACE_AWARE = "javax.xml.stream.isNamespaceAware";
+    public static final String IS_REPLACING_ENTITY_REFERENCES = "javax.xml.stream.isReplacingEntityReferences";
+    public static final String IS_SUPPORTING_EXTERNAL_ENTITIES = "javax.xml.stream.isSupportingExternalEntities";
+    public static final String IS_VALIDATING = "javax.xml.stream.isValidating";
+    public static final String REPORTER = "javax.xml.stream.reporter";
+    public static final String RESOLVER = "javax.xml.stream.resolver";
+    public static final String SUPPORT_DTD = "javax.xml.stream.supportDTD";
 
-	protected XMLInputFactory() {
-	}
+    protected XMLInputFactory() {
+    }
 
-	public static XMLInputFactory newInstance()
-			throws FactoryConfigurationError {
-		// We'll assume the XMLInputFactory from the RI as a backup.
-		return (XMLInputFactory)FactoryLocator.locate("javax.xml.stream.XMLInputFactory", "com.ctc.wstx.stax.WstxInputFactory");
-	}
+    public static XMLInputFactory newInstance()
+    throws FactoryConfigurationError {
+        // We'll assume the XMLInputFactory from the RI as a backup.
+        return (XMLInputFactory)FactoryLocator.locate("javax.xml.stream.XMLInputFactory", "com.ctc.wstx.stax.WstxInputFactory");
+    }
 
-	public static XMLInputFactory newInstance(java.lang.String factoryId,
-			java.lang.ClassLoader classLoader) throws FactoryConfigurationError {
-		// We'll assume the XMLInputFactory from the RI as a backup.
-		return (XMLInputFactory)FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxInputFactory", classLoader);
-	}
+    public static XMLInputFactory newInstance(String factoryId,
+            ClassLoader classLoader) throws FactoryConfigurationError {
+        // We'll assume the XMLInputFactory from the RI as a backup.
+        return (XMLInputFactory)FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxInputFactory", classLoader);
+    }
 
-	public abstract XMLStreamReader createXMLStreamReader(java.io.Reader reader)
-			throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(java.io.Reader reader)
+    throws XMLStreamException;
 
-	public abstract XMLStreamReader createXMLStreamReader(
-			javax.xml.transform.Source source) throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(
+            javax.xml.transform.Source source) throws XMLStreamException;
 
-	public abstract XMLStreamReader createXMLStreamReader(
-			java.io.InputStream stream) throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(
+            java.io.InputStream stream) throws XMLStreamException;
 
-	public abstract XMLStreamReader createXMLStreamReader(
-			java.io.InputStream stream, java.lang.String encoding)
-			throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(
+            java.io.InputStream stream, String encoding)
+    throws XMLStreamException;
 
-	public abstract XMLStreamReader createXMLStreamReader(
-			java.lang.String systemId, java.io.InputStream stream)
-			throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(
+            String systemId, java.io.InputStream stream)
+    throws XMLStreamException;
 
-	public abstract XMLStreamReader createXMLStreamReader(
-			java.lang.String systemId, java.io.Reader reader)
-			throws XMLStreamException;
+    public abstract XMLStreamReader createXMLStreamReader(
+            String systemId, java.io.Reader reader)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(java.io.Reader reader)
-			throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(java.io.Reader reader)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(
-			java.lang.String systemId, java.io.Reader reader)
-			throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(
+            String systemId, java.io.Reader reader)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(XMLStreamReader reader)
-			throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(XMLStreamReader reader)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(
-			javax.xml.transform.Source source) throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(
+            javax.xml.transform.Source source) throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(
-			java.io.InputStream stream) throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(
+            java.io.InputStream stream) throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(
-			java.io.InputStream stream, java.lang.String encoding)
-			throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(
+            java.io.InputStream stream, String encoding)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createXMLEventReader(
-			java.lang.String systemId, java.io.InputStream stream)
-			throws XMLStreamException;
+    public abstract XMLEventReader createXMLEventReader(
+            String systemId, java.io.InputStream stream)
+    throws XMLStreamException;
 
-	public abstract XMLStreamReader createFilteredReader(
-			XMLStreamReader reader, StreamFilter filter)
-			throws XMLStreamException;
+    public abstract XMLStreamReader createFilteredReader(
+            XMLStreamReader reader, StreamFilter filter)
+    throws XMLStreamException;
 
-	public abstract XMLEventReader createFilteredReader(XMLEventReader reader,
-			EventFilter filter) throws XMLStreamException;
+    public abstract XMLEventReader createFilteredReader(XMLEventReader reader,
+            EventFilter filter) throws XMLStreamException;
 
-	public abstract XMLResolver getXMLResolver();
+    public abstract XMLResolver getXMLResolver();
 
-	public abstract void setXMLResolver(XMLResolver resolver);
+    public abstract void setXMLResolver(XMLResolver resolver);
 
-	public abstract XMLReporter getXMLReporter();
+    public abstract XMLReporter getXMLReporter();
 
-	public abstract void setXMLReporter(XMLReporter reporter);
+    public abstract void setXMLReporter(XMLReporter reporter);
 
-	public abstract void setProperty(java.lang.String name,
-			java.lang.Object value) throws java.lang.IllegalArgumentException;
+    public abstract void setProperty(String name,
+            Object value) throws IllegalArgumentException;
 
-	public abstract java.lang.Object getProperty(java.lang.String name)
-			throws java.lang.IllegalArgumentException;
+    public abstract Object getProperty(String name)
+    throws IllegalArgumentException;
 
-	public abstract boolean isPropertySupported(java.lang.String name);
+    public abstract boolean isPropertySupported(String name);
 
-	public abstract void setEventAllocator(XMLEventAllocator allocator);
+    public abstract void setEventAllocator(XMLEventAllocator allocator);
 
-	public abstract XMLEventAllocator getEventAllocator();
+    public abstract XMLEventAllocator getEventAllocator();
 }

@@ -19,6 +19,9 @@
 
 package javax.xml.stream;
 
+import java.io.OutputStream;
+import java.io.Writer;
+
 public abstract class XMLOutputFactory {
 	public static final String IS_REPAIRING_NAMESPACES = "javax.xml.stream.isRepairingNamespaces";
 
@@ -30,18 +33,18 @@ public abstract class XMLOutputFactory {
 	}
 
 	public static XMLInputFactory newInstance(String factoryId,
-			java.lang.ClassLoader classLoader) throws FactoryConfigurationError {
+			ClassLoader classLoader) throws FactoryConfigurationError {
 		return (XMLInputFactory) FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxOutputFactory", classLoader);
 	}
 
-	public abstract XMLStreamWriter createXMLStreamWriter(java.io.Writer stream)
+	public abstract XMLStreamWriter createXMLStreamWriter(Writer stream)
 			throws XMLStreamException;
 
 	public abstract XMLStreamWriter createXMLStreamWriter(
-			java.io.OutputStream stream) throws XMLStreamException;
+			OutputStream stream) throws XMLStreamException;
 
 	public abstract XMLStreamWriter createXMLStreamWriter(
-			java.io.OutputStream stream, String encoding)
+			OutputStream stream, String encoding)
 			throws XMLStreamException;
 
 	public abstract XMLStreamWriter createXMLStreamWriter(
@@ -51,13 +54,13 @@ public abstract class XMLOutputFactory {
 			javax.xml.transform.Result result) throws XMLStreamException;
 
 	public abstract XMLEventWriter createXMLEventWriter(
-			java.io.OutputStream stream) throws XMLStreamException;
+			OutputStream stream) throws XMLStreamException;
 
 	public abstract XMLEventWriter createXMLEventWriter(
-			java.io.OutputStream stream, String encoding)
+			OutputStream stream, String encoding)
 			throws XMLStreamException;
 
-	public abstract XMLEventWriter createXMLEventWriter(java.io.Writer stream)
+	public abstract XMLEventWriter createXMLEventWriter(Writer stream)
 			throws XMLStreamException;
 
 	public abstract void setProperty(String name, Object value)
