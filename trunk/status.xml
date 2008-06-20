@@ -96,6 +96,12 @@
 
   <changes>
     <!-- Add new releases here -->
+    <release version="xml-commons-resolver-1.3-dev" date="not-yet-released">
+    </release>
+
+    <release version="xml-commons-external-1.3.05-dev" date="not-yet-released">
+    </release>
+
     <release version="xml-commons-external-1.3.04" date="2006-11-22">
       <action type="add" context="code" dev="jeremias, cam, mrglavas">
        Added Java Language Bindings for SAC 1.3 (The Simple API for CSS), SMIL and SVG 1.1.
@@ -159,7 +165,7 @@
        a service file is a newline-separated list of unique concrete provider-class names.
       </action>
     </release>
-    <release version="xml-commons-external-1.2.06" date="not-yet-released">
+    <release version="xml-commons-external-1.2.06" date="not-released">
       <action type="update" context="code" dev="mrglavas">
        Modified the FactoryFinder and SecuritySupport classes to prevent them from being extended or instantiated.
       </action>
