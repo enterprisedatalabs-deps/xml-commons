@@ -42,8 +42,8 @@ final class FactoryFinder {
     /** Temp debug code - this will be removed after we test everything
      */
     private static boolean debug = false;
-    static Properties cacheProps= new Properties();
-    static boolean firstTime = true;
+    private static Properties cacheProps= new Properties();
+    private static boolean firstTime = true;
     
     /**
      * Default columns per line.
