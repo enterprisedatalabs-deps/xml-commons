@@ -24,14 +24,26 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.events.XMLEvent;
 
 public class EventReaderDelegate implements XMLEventReader {
+    
     private XMLEventReader reader;
 
-    public EventReaderDelegate() {
-    }
+    public EventReaderDelegate() {}
 
     public EventReaderDelegate(XMLEventReader reader) {
         this.reader = reader;
     }
+    
+    public void setParent(XMLEventReader reader) {
+        this.reader = reader;
+    }
+    
+    public XMLEventReader getParent() {
+        return reader;
+    }
+    
+    /*
+     * XMLEventReader methods
+     */
 
     public void close() throws XMLStreamException {
         reader.close();
@@ -41,11 +53,7 @@ public class EventReaderDelegate implements XMLEventReader {
         return reader.getElementText();
     }
 
-    public XMLEventReader getParent() {
-        return reader;
-    }
-
-    public Object getProperty(java.lang.String name)
+    public Object getProperty(String name)
     throws IllegalArgumentException {
         return reader.getProperty(name);
     }
@@ -72,9 +80,5 @@ public class EventReaderDelegate implements XMLEventReader {
 
     public void remove() {
         reader.remove();
-    }
-
-    public void setParent(XMLEventReader reader) {
-        this.reader = reader;
     }
 }

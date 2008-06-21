@@ -26,10 +26,10 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamReader;
 
 public class StreamReaderDelegate implements XMLStreamReader {
-    XMLStreamReader reader;
+    
+    private XMLStreamReader reader;
 
-    public StreamReaderDelegate() {
-    }
+    public StreamReaderDelegate() {}
 
     public StreamReaderDelegate(XMLStreamReader reader) {
         this.reader = reader;
@@ -42,6 +42,10 @@ public class StreamReaderDelegate implements XMLStreamReader {
     public XMLStreamReader getParent() {
         return reader;
     }
+    
+    /*
+     * XMLStreamReader methods
+     */
 
     public int next() throws XMLStreamException {
         return reader.next();
