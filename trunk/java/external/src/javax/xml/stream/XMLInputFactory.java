@@ -19,6 +19,9 @@
 
 package javax.xml.stream;
 
+import java.io.InputStream;
+import java.io.Reader;
+
 import javax.xml.stream.util.XMLEventAllocator;
 
 public abstract class XMLInputFactory {
@@ -47,32 +50,32 @@ public abstract class XMLInputFactory {
         return (XMLInputFactory)FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxInputFactory", classLoader);
     }
 
-    public abstract XMLStreamReader createXMLStreamReader(java.io.Reader reader)
+    public abstract XMLStreamReader createXMLStreamReader(Reader reader)
     throws XMLStreamException;
 
     public abstract XMLStreamReader createXMLStreamReader(
             javax.xml.transform.Source source) throws XMLStreamException;
 
     public abstract XMLStreamReader createXMLStreamReader(
-            java.io.InputStream stream) throws XMLStreamException;
+            InputStream stream) throws XMLStreamException;
 
     public abstract XMLStreamReader createXMLStreamReader(
-            java.io.InputStream stream, String encoding)
+            InputStream stream, String encoding)
     throws XMLStreamException;
 
     public abstract XMLStreamReader createXMLStreamReader(
-            String systemId, java.io.InputStream stream)
+            String systemId, InputStream stream)
     throws XMLStreamException;
 
     public abstract XMLStreamReader createXMLStreamReader(
-            String systemId, java.io.Reader reader)
+            String systemId, Reader reader)
     throws XMLStreamException;
 
-    public abstract XMLEventReader createXMLEventReader(java.io.Reader reader)
+    public abstract XMLEventReader createXMLEventReader(Reader reader)
     throws XMLStreamException;
 
     public abstract XMLEventReader createXMLEventReader(
-            String systemId, java.io.Reader reader)
+            String systemId, Reader reader)
     throws XMLStreamException;
 
     public abstract XMLEventReader createXMLEventReader(XMLStreamReader reader)
@@ -82,14 +85,14 @@ public abstract class XMLInputFactory {
             javax.xml.transform.Source source) throws XMLStreamException;
 
     public abstract XMLEventReader createXMLEventReader(
-            java.io.InputStream stream) throws XMLStreamException;
+            InputStream stream) throws XMLStreamException;
 
     public abstract XMLEventReader createXMLEventReader(
-            java.io.InputStream stream, String encoding)
+            InputStream stream, String encoding)
     throws XMLStreamException;
 
     public abstract XMLEventReader createXMLEventReader(
-            String systemId, java.io.InputStream stream)
+            String systemId, InputStream stream)
     throws XMLStreamException;
 
     public abstract XMLStreamReader createFilteredReader(
