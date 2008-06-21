@@ -19,12 +19,14 @@
 
 package javax.xml.stream;
 
-import java.io.Serializable;
-
-public class FactoryConfigurationError extends Error implements Serializable {
-    Exception nested;
+public class FactoryConfigurationError extends Error {
+    
+    private static final long serialVersionUID = -2994412584589975744L;
+    
+    private Exception nested;
 
     public FactoryConfigurationError() {
+        super();
     }
 
     public FactoryConfigurationError(Exception e) {
@@ -36,7 +38,7 @@ public class FactoryConfigurationError extends Error implements Serializable {
         nested = e;
     }
 
-    public FactoryConfigurationError(java.lang.String msg) {
+    public FactoryConfigurationError(String msg) {
         super(msg);
     }
 
@@ -51,9 +53,9 @@ public class FactoryConfigurationError extends Error implements Serializable {
 
     public String getMessage() {
         String msg = super.getMessage();
-        if (msg != null)
+        if (msg != null) {
             return msg;
-
+        }
         if (nested != null) {
             msg = nested.getMessage();
             if (msg == null)

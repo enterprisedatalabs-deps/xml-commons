@@ -20,11 +20,14 @@
 package javax.xml.stream;
 
 public class XMLStreamException extends Exception {
+    
+    private static final long serialVersionUID = 2018819321811497362L;
+   
     protected Throwable nested;
-
     protected Location location;
 
     public XMLStreamException() {
+        super();
     }
 
     public XMLStreamException(String msg) {
@@ -42,15 +45,13 @@ public class XMLStreamException extends Exception {
 
     public XMLStreamException(String msg, Location location,
             Throwable th) {
-        super("ParseError at [row,col]:[" + location.getLineNumber() + ","
-                + location.getColumnNumber() + "]\n" + "Message: " + msg);
+        super(msg);
         this.location = location;
         this.nested = th;
     }
 
     public XMLStreamException(String msg, Location location) {
-        super("ParseError at [row,col]:[" + location.getLineNumber() + ","
-                + location.getColumnNumber() + "]\n" + "Message: " + msg);
+        super(msg);
         this.location = location;
     }
 
