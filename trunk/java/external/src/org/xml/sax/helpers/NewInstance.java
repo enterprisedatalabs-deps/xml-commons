@@ -90,11 +90,9 @@ class NewInstance {
      */           
     static ClassLoader getClassLoader ()
     {
-        SecuritySupport ss = SecuritySupport.getInstance();
-
         // Figure out which ClassLoader to use for loading the provider
         // class.  If there is a Context ClassLoader then use it.
-        ClassLoader cl = ss.getContextClassLoader();
+        ClassLoader cl = SecuritySupport12.getContextClassLoader();
         if (cl == null) {
             // Assert: we are on JDK 1.1 or we have no Context ClassLoader
             // so use the current ClassLoader
