@@ -658,21 +658,13 @@ public abstract class XMLGregorianCalendar
      *
      * @return <code>true</code> when <code>obj</code> is an instance of <code>XMLGregorianCalendar</code>
      *   and  {@link #compare(XMLGregorianCalendar obj)} returns {@link DatatypeConstants#EQUAL}, otherwise <code>false</code>.
-     * 
-     * @throws NullPointerException If <code>obj</code> is <code>null</code>.
      */
     public boolean equals(Object obj) {
-    	
-    	if (obj == null) {
-    		throw new NullPointerException("Cannot test null for equality with this XMLGregorianCalendar");
-    	}
-    	
-	   boolean result = false;
-	   
-	   if (obj instanceof XMLGregorianCalendar) {
-	       result = compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
-	   }
-	   return result;
+        // "instanceof" will return false if obj is null
+        if (!(obj instanceof XMLGregorianCalendar)) {
+            return false;
+        }
+        return compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
     }
 
     /**

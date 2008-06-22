@@ -827,26 +827,21 @@ public abstract class Duration {
      *      <code>true</code> if this duration is the same length as
      *         <code>duration</code>.
      *      <code>false</code> if <code>duration</code> is not a
-     *         <code>Duration</code> object
+     *         <code>Duration</code> object, is <code>null</code>,
      *         or its length is different from this duration.
      * 
      * @throws UnsupportedOperationException If the underlying implementation
      *   cannot reasonably process the request, e.g. W3C XML Schema allows for
      *   arbitrarily large/small/precise values, the request may be beyond the
      *   implementations capability.
-     * @throws NullPointerException if parameter is null.
      *
      * @see #compare(Duration duration)
      */
     public boolean equals(final Object duration) {
-        if (duration == null) {
-            throw new NullPointerException();
-        }
-
+        // "instanceof" will return false if duration is null
         if (!(duration instanceof Duration)) {
             return false;
         }
-
         return compare((Duration) duration) == DatatypeConstants.EQUAL;
     }
 
