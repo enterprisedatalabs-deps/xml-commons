@@ -78,8 +78,7 @@ public class ParserFactory {
     NullPointerException,
     ClassCastException
     {
-        SecuritySupport ss = SecuritySupport.getInstance();
-        String className = ss.getSystemProperty("org.xml.sax.parser");
+        String className = SecuritySupport12.getSystemProperty("org.xml.sax.parser");
         if (className == null) {
             throw new NullPointerException("No value for sax.parser property");
         } else {
