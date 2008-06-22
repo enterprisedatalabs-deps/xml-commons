@@ -25,6 +25,7 @@ import java.io.Reader;
 import javax.xml.stream.util.XMLEventAllocator;
 
 public abstract class XMLInputFactory {
+    
     public static final String ALLOCATOR = "javax.xml.stream.allocator";
     public static final String IS_COALESCING = "javax.xml.stream.isCoalescing";
     public static final String IS_NAMESPACE_AWARE = "javax.xml.stream.isNamespaceAware";
@@ -34,20 +35,33 @@ public abstract class XMLInputFactory {
     public static final String REPORTER = "javax.xml.stream.reporter";
     public static final String RESOLVER = "javax.xml.stream.resolver";
     public static final String SUPPORT_DTD = "javax.xml.stream.supportDTD";
+    
+    private static final String PROPERTY_NAME = "javax.xml.stream.XMLInputFactory";
+    private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxInputFactory";
 
-    protected XMLInputFactory() {
-    }
+    protected XMLInputFactory() {}
 
     public static XMLInputFactory newInstance()
-    throws FactoryConfigurationError {
-        // We'll assume the XMLInputFactory from the RI as a backup.
-        return (XMLInputFactory)FactoryLocator.locate("javax.xml.stream.XMLInputFactory", "com.ctc.wstx.stax.WstxInputFactory");
+        throws FactoryConfigurationError {
+        try {
+            return (XMLInputFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
     }
 
     public static XMLInputFactory newInstance(String factoryId,
             ClassLoader classLoader) throws FactoryConfigurationError {
-        // We'll assume the XMLInputFactory from the RI as a backup.
-        return (XMLInputFactory)FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxInputFactory", classLoader);
+        if (classLoader == null) {
+            classLoader = SecuritySupport.getContextClassLoader();
+        }
+        try {
+            return (XMLInputFactory) FactoryFinder.find(factoryId, classLoader, DEFAULT_FACTORY);
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
     }
 
     public abstract XMLStreamReader createXMLStreamReader(Reader reader)

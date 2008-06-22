@@ -37,18 +37,33 @@ import javax.xml.stream.events.StartDocument;
 import javax.xml.stream.events.StartElement;
 
 public abstract class XMLEventFactory {
+    
+    private static final String PROPERTY_NAME = "javax.xml.stream.XMLEventFactory";
+    private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxEventFactory";
 
-    protected XMLEventFactory() {
-    }
+    protected XMLEventFactory() {}
 
     public static XMLEventFactory newInstance()
-    throws FactoryConfigurationError {
-        return (XMLEventFactory)FactoryLocator.locate("javax.xml.stream.XMLEventFactory", "com.ctc.wstx.stax.WstxEventFactory");
+        throws FactoryConfigurationError {
+        try {
+            return (XMLEventFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
     }
 
     public static XMLEventFactory newInstance(String factoryId,
             ClassLoader classLoader) throws FactoryConfigurationError {
-        return (XMLEventFactory)FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxEventFactory", classLoader);
+        if (classLoader == null) {
+            classLoader = SecuritySupport.getContextClassLoader();
+        }
+        try {
+            return (XMLEventFactory) FactoryFinder.find(factoryId, classLoader, DEFAULT_FACTORY);
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
     }
 
     public abstract void setLocation(Location location);

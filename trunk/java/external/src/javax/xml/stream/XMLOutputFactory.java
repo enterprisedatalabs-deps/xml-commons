@@ -23,18 +23,36 @@ import java.io.OutputStream;
 import java.io.Writer;
 
 public abstract class XMLOutputFactory {
+    
 	public static final String IS_REPAIRING_NAMESPACES = "javax.xml.stream.isRepairingNamespaces";
+	
+    private static final String PROPERTY_NAME = "javax.xml.stream.XMLOutputFactory";
+    private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxOutputFactory";
 
-	protected XMLOutputFactory() { }
+	protected XMLOutputFactory() {}
 	
 	public static XMLOutputFactory newInstance()
 			throws FactoryConfigurationError {
-		return (XMLOutputFactory) FactoryLocator.locate("javax.xml.stream.XMLOutputFactory", "com.ctc.wstx.stax.WstxOutputFactory");
+        try {
+            return (XMLOutputFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
 	}
 
 	public static XMLInputFactory newInstance(String factoryId,
 			ClassLoader classLoader) throws FactoryConfigurationError {
-		return (XMLInputFactory) FactoryLocator.locate(factoryId, "com.ctc.wstx.stax.WstxOutputFactory", classLoader);
+        if (classLoader == null) {
+            classLoader = SecuritySupport.getContextClassLoader();
+        }
+        try {
+            return (XMLInputFactory) FactoryFinder.find(factoryId, 
+                    classLoader, "com.ctc.wstx.stax.WstxInputFactory");
+        }
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new FactoryConfigurationError(e.getException(), e.getMessage());
+        }
 	}
 
 	public abstract XMLStreamWriter createXMLStreamWriter(Writer stream)
