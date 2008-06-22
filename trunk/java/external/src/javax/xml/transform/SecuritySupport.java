@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-// $Id: SecuritySupport.java,v 1.2.24.1 2005/03/29 23:32:22 jsuttor Exp $
+// $Id$
 
 package javax.xml.transform;
 
