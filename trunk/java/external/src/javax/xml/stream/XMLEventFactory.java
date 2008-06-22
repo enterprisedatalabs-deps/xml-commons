@@ -37,7 +37,7 @@ import javax.xml.stream.events.StartDocument;
 import javax.xml.stream.events.StartElement;
 
 public abstract class XMLEventFactory {
-    
+
     private static final String PROPERTY_NAME = "javax.xml.stream.XMLEventFactory";
     private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxEventFactory";
 

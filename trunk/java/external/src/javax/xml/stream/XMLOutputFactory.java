@@ -23,26 +23,26 @@ import java.io.OutputStream;
 import java.io.Writer;
 
 public abstract class XMLOutputFactory {
-    
-	public static final String IS_REPAIRING_NAMESPACES = "javax.xml.stream.isRepairingNamespaces";
-	
+
+    public static final String IS_REPAIRING_NAMESPACES = "javax.xml.stream.isRepairingNamespaces";
+
     private static final String PROPERTY_NAME = "javax.xml.stream.XMLOutputFactory";
     private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxOutputFactory";
 
-	protected XMLOutputFactory() {}
-	
-	public static XMLOutputFactory newInstance()
-			throws FactoryConfigurationError {
+    protected XMLOutputFactory() {}
+
+    public static XMLOutputFactory newInstance()
+        throws FactoryConfigurationError {
         try {
             return (XMLOutputFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
         }
         catch (FactoryFinder.ConfigurationError e) {
             throw new FactoryConfigurationError(e.getException(), e.getMessage());
         }
-	}
+    }
 
-	public static XMLInputFactory newInstance(String factoryId,
-			ClassLoader classLoader) throws FactoryConfigurationError {
+    public static XMLInputFactory newInstance(String factoryId,
+            ClassLoader classLoader) throws FactoryConfigurationError {
         if (classLoader == null) {
             classLoader = SecuritySupport.getContextClassLoader();
         }
@@ -53,39 +53,39 @@ public abstract class XMLOutputFactory {
         catch (FactoryFinder.ConfigurationError e) {
             throw new FactoryConfigurationError(e.getException(), e.getMessage());
         }
-	}
+    }
 
-	public abstract XMLStreamWriter createXMLStreamWriter(Writer stream)
-			throws XMLStreamException;
+    public abstract XMLStreamWriter createXMLStreamWriter(Writer stream)
+    throws XMLStreamException;
 
-	public abstract XMLStreamWriter createXMLStreamWriter(
-			OutputStream stream) throws XMLStreamException;
+    public abstract XMLStreamWriter createXMLStreamWriter(
+            OutputStream stream) throws XMLStreamException;
 
-	public abstract XMLStreamWriter createXMLStreamWriter(
-			OutputStream stream, String encoding)
-			throws XMLStreamException;
+    public abstract XMLStreamWriter createXMLStreamWriter(
+            OutputStream stream, String encoding)
+    throws XMLStreamException;
 
-	public abstract XMLStreamWriter createXMLStreamWriter(
-			javax.xml.transform.Result result) throws XMLStreamException;
+    public abstract XMLStreamWriter createXMLStreamWriter(
+            javax.xml.transform.Result result) throws XMLStreamException;
 
-	public abstract XMLEventWriter createXMLEventWriter(
-			javax.xml.transform.Result result) throws XMLStreamException;
+    public abstract XMLEventWriter createXMLEventWriter(
+            javax.xml.transform.Result result) throws XMLStreamException;
 
-	public abstract XMLEventWriter createXMLEventWriter(
-			OutputStream stream) throws XMLStreamException;
+    public abstract XMLEventWriter createXMLEventWriter(
+            OutputStream stream) throws XMLStreamException;
 
-	public abstract XMLEventWriter createXMLEventWriter(
-			OutputStream stream, String encoding)
-			throws XMLStreamException;
+    public abstract XMLEventWriter createXMLEventWriter(
+            OutputStream stream, String encoding)
+    throws XMLStreamException;
 
-	public abstract XMLEventWriter createXMLEventWriter(Writer stream)
-			throws XMLStreamException;
+    public abstract XMLEventWriter createXMLEventWriter(Writer stream)
+    throws XMLStreamException;
 
-	public abstract void setProperty(String name, Object value)
-			throws IllegalArgumentException;
+    public abstract void setProperty(String name, Object value)
+    throws IllegalArgumentException;
 
-	public abstract Object getProperty(String name)
-			throws IllegalArgumentException;
+    public abstract Object getProperty(String name)
+    throws IllegalArgumentException;
 
-	public abstract boolean isPropertySupported(String name);
+    public abstract boolean isPropertySupported(String name);
 }

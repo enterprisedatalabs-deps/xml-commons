@@ -25,7 +25,7 @@ import java.io.Reader;
 import javax.xml.stream.util.XMLEventAllocator;
 
 public abstract class XMLInputFactory {
-    
+
     public static final String ALLOCATOR = "javax.xml.stream.allocator";
     public static final String IS_COALESCING = "javax.xml.stream.isCoalescing";
     public static final String IS_NAMESPACE_AWARE = "javax.xml.stream.isNamespaceAware";
@@ -35,7 +35,7 @@ public abstract class XMLInputFactory {
     public static final String REPORTER = "javax.xml.stream.reporter";
     public static final String RESOLVER = "javax.xml.stream.resolver";
     public static final String SUPPORT_DTD = "javax.xml.stream.supportDTD";
-    
+
     private static final String PROPERTY_NAME = "javax.xml.stream.XMLInputFactory";
     private static final String DEFAULT_FACTORY = "com.ctc.wstx.stax.WstxInputFactory";
 
