@@ -39,10 +39,19 @@ import java.util.Properties;
  */
 final class FactoryFinder {
     
-    /** Temp debug code - this will be removed after we test everything
+    /**
+     * <p>Debug flag to trace loading process.</p>
      */
     private static boolean debug = false;
-    private static Properties cacheProps= new Properties();
+    
+    /**
+     * <p>Cache properties for performance.</p>
+     */
+    private static Properties cacheProps = new Properties();
+    
+    /**
+     * <p>First time requires initialization overhead.</p>
+     */
     private static boolean firstTime = true;
     
     /**
