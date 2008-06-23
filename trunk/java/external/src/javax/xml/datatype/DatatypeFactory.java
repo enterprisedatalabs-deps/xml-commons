@@ -91,7 +91,6 @@ public abstract class DatatypeFactory {
      */
     public static DatatypeFactory newInstance()
         throws DatatypeConfigurationException {
-
         try {
             return (DatatypeFactory) FactoryFinder.find(
                     /* The default property name according to the JAXP spec */
@@ -99,6 +98,22 @@ public abstract class DatatypeFactory {
                     /* The fallback implementation class name */
                     DATATYPEFACTORY_IMPLEMENTATION_CLASS);
         } 
+        catch (FactoryFinder.ConfigurationError e) {
+            throw new DatatypeConfigurationException(e.getMessage(), e.getException());
+        }
+    }
+    
+    public static DatatypeFactory newInstance(String factoryClassName,
+            ClassLoader classLoader) throws DatatypeConfigurationException {
+        if (factoryClassName == null) {
+            throw new DatatypeConfigurationException("factoryClassName cannot be null.");
+        }
+        if (classLoader == null) {
+            classLoader = SecuritySupport.getContextClassLoader();
+        }
+        try {
+            return (DatatypeFactory) FactoryFinder.newInstance(factoryClassName, classLoader);
+        }
         catch (FactoryFinder.ConfigurationError e) {
             throw new DatatypeConfigurationException(e.getMessage(), e.getException());
         }

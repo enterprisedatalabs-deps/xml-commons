@@ -64,10 +64,10 @@ public abstract class XPathFactory {
      * @return Instance of an <code>XPathFactory</code>.
      */
     public static final XPathFactory newInstance() {
-    	
     	try {
         	return newInstance(DEFAULT_OBJECT_MODEL_URI);
-    	} catch (XPathFactoryConfigurationException xpathFactoryConfigurationException) {
+    	} 
+    	catch (XPathFactoryConfigurationException xpathFactoryConfigurationException) {
     		throw new RuntimeException(
     			"XPathFactory#newInstance() failed to create an XPathFactory for the default object model: "
     			+ DEFAULT_OBJECT_MODEL_URI
@@ -131,36 +131,57 @@ public abstract class XPathFactory {
     */
     public static final XPathFactory newInstance(final String uri)
         throws XPathFactoryConfigurationException {
-        	
         if (uri == null) {
-        	throw new NullPointerException(
-        		"XPathFactory#newInstance(String uri) cannot be called with uri == null"
-        	);
+            throw new NullPointerException(
+                "XPathFactory#newInstance(String uri) cannot be called with uri == null"
+            );
         }
-
-		if (uri.length() == 0) {
-			throw new IllegalArgumentException(
-				"XPathFactory#newInstance(String uri) cannot be called with uri == \"\""
-			);
-		}
-		
-		ClassLoader classLoader = SecuritySupport.getContextClassLoader();
-        
+        if (uri.length() == 0) {
+            throw new IllegalArgumentException(
+                "XPathFactory#newInstance(String uri) cannot be called with uri == \"\""
+            );
+        }
+        ClassLoader classLoader = SecuritySupport.getContextClassLoader();
         if (classLoader == null) {            
             //use the current class loader
             classLoader = XPathFactory.class.getClassLoader();
         } 
-		
-		XPathFactory xpathFactory = new XPathFactoryFinder(classLoader).newFactory(uri);
-		
-		if (xpathFactory == null) {
-			throw new XPathFactoryConfigurationException(
-				"No XPathFctory implementation found for the object model: "
-				+ uri
-			);
-		}
-		
-		return xpathFactory;
+        XPathFactory xpathFactory = new XPathFactoryFinder(classLoader).newFactory(uri);
+        if (xpathFactory == null) {
+            throw new XPathFactoryConfigurationException(
+                "No XPathFctory implementation found for the object model: "
+                + uri
+            );
+        }
+        return xpathFactory;
+    }
+    
+    public static XPathFactory newInstance(String uri, String factoryClassName,
+            ClassLoader classLoader) throws XPathFactoryConfigurationException {
+        if (uri == null) {
+            throw new NullPointerException(
+                "XPathFactory#newInstance(String uri) cannot be called with uri == null"
+            );
+        }
+        if (uri.length() == 0) {
+            throw new IllegalArgumentException(
+                "XPathFactory#newInstance(String uri) cannot be called with uri == \"\""
+            );
+        }
+        if (factoryClassName == null) {
+            throw new XPathFactoryConfigurationException("factoryClassName cannot be null.");
+        }
+        if (classLoader == null) {
+            classLoader = SecuritySupport.getContextClassLoader();
+        }
+        XPathFactory xpathFactory = new XPathFactoryFinder(classLoader).createInstance(factoryClassName);
+        if (xpathFactory == null || !xpathFactory.isObjectModelSupported(uri)) {
+            throw new XPathFactoryConfigurationException(
+                "No XPathFctory implementation found for the object model: "
+                + uri
+            );
+        }
+        return xpathFactory;
     }
 
 	/**
