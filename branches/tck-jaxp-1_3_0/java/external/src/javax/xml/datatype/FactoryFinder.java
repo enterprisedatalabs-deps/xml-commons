@@ -376,7 +376,16 @@ final class FactoryFinder {
             if (it != null) {
             	return it.toString();
             } 
-        } catch (Throwable t) {
+        }
+        // The VM ran out of memory or there was some other serious problem. Re-throw.
+        catch (VirtualMachineError vme) {
+            throw vme;
+        }
+        // ThreadDeath should always be re-thrown
+        catch (ThreadDeath td) {
+            throw td;
+        }
+        catch (Throwable t) {
             // work defensively.
             if (debug) {
             	t.printStackTrace();

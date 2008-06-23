@@ -108,7 +108,16 @@ final class SchemaFactoryFinder  {
                 debugPrintln("using thread context class loader ("+classLoader+") for search");
                 return;
             }
-        } catch( Throwable _ ) {
+        }
+        // The VM ran out of memory or there was some other serious problem. Re-throw.
+        catch (VirtualMachineError vme) {
+            throw vme;
+        }
+        // ThreadDeath should always be re-thrown
+        catch (ThreadDeath td) {
+            throw td;
+        }
+        catch (Throwable _) {
             ; // getContextClassLoader() undefined in JDK1.1 
         }
         
@@ -169,7 +178,16 @@ final class SchemaFactoryFinder  {
             else if (debug) {
                 debugPrintln("The property is undefined.");
             }
-        } catch( Throwable t ) {
+        }
+        // The VM ran out of memory or there was some other serious problem. Re-throw.
+        catch (VirtualMachineError vme) {
+            throw vme;
+        }
+        // ThreadDeath should always be re-thrown
+        catch (ThreadDeath td) {
+            throw td;
+        }
+        catch (Throwable t) {
             if( debug ) {
                 debugPrintln("failed to look up system property '"+propertyName+"'" );
                 t.printStackTrace();
@@ -283,7 +301,16 @@ final class SchemaFactoryFinder  {
                 return (SchemaFactory)o;
             
             if (debug) debugPrintln(className+" is not assignable to "+SERVICE_CLASS.getName());
-        } catch( Throwable t ) {
+        }
+        // The VM ran out of memory or there was some other serious problem. Re-throw.
+        catch (VirtualMachineError vme) {
+            throw vme;
+        }
+        // ThreadDeath should always be re-thrown
+        catch (ThreadDeath td) {
+            throw td;
+        }
+        catch (Throwable t) {
             debugPrintln("failed to instanciate "+className);
             if(debug)   t.printStackTrace();
         }
