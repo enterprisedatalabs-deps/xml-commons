@@ -38,8 +38,14 @@ and the <ulink url="http://xml.apache.org/commons/changes.html">Changes</ulink> 
 
 <section id="s.v1.3">
 <title>Apache XML Commons Resolver v1.3</title>
+<section id="s.verbosity">
+<title>Always get verbosity from system property xml.catalog.verbosity</title>
 <para>
+In previous versions, the system property <varname>xml.catalog.verbosity</varname> was
+only read if a CatalogManager.properties file did not define a "verbosity" setting. Now this property is always read, and it has precedence.
+(Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=45209">45209</ulink>)
 </para>
+</section>
 </section>
 
 <section id="s.v1.2">
@@ -50,7 +56,7 @@ systemIdSuffix and uriSuffix as defined in the XML Catalogs v1.1
 Committee Specification.
 </para>
 <para>XCatalog support
-(Bugzilla Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=38562">38562</ulink>)
+(Issue: <ulink url="http://issues.apache.org/bugzilla/show_bug.cgi?id=38562">38562</ulink>)
 </para>
 <para>
 Fixed several bugs including one involving the use of "file: URLs".

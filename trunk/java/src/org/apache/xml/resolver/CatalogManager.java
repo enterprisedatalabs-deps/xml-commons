@@ -205,11 +205,9 @@ public class CatalogManager {
   /** Constructor. */
   public CatalogManager() {
     debug = new Debug();
-    // Note that we don't setDebug() here; we do that lazily. Either the
-    // user will set it explicitly, or we'll do it automagically if they
-    // read from the propertyFile for some other reason. That way, there's
-    // no attempt to read from the file before the caller has had a chance
-    // to avoid it.
+    queryVerbosityFromSysProp();
+    // Make sure verbosity is set by xml.catalog.verbosity sysprop
+    // setting, if defined.
   }
 
   /** Constructor that specifies an explicit property file. */
@@ -217,11 +215,9 @@ public class CatalogManager {
     this.propertyFile = propertyFile;
 
     debug = new Debug();
-    // Note that we don't setDebug() here; we do that lazily. Either the
-    // user will set it explicitly, or we'll do it automagically if they
-    // read from the propertyFile for some other reason. That way, there's
-    // no attempt to read from the file before the caller has had a chance
-    // to avoid it.
+    queryVerbosityFromSysProp();
+    // Make sure verbosity is set by xml.catalog.verbosity sysprop
+    // setting, if defined.
   }
 
   /** Set the bootstrap resolver.*/
@@ -232,6 +228,20 @@ public class CatalogManager {
   /** Get the bootstrap resolver.*/
   public BootstrapResolver getBootstrapResolver() {
     return bResolver;
+  }
+
+  /** Query system property for verbosity level. */
+  private void queryVerbosityFromSysProp() {
+    String verbStr = System.getProperty(pVerbosity);
+    if (verbStr != null) {
+      try {
+        int verb = Integer.parseInt(verbStr.trim());
+        verbosity = verb;
+        debug.setDebug(verb);
+      } catch (Exception e) {
+        System.err.println("Cannot parse verbosity: \"" + verbStr + "\"");
+      }
+    }
   }
 
   /**
