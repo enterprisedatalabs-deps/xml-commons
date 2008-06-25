@@ -21,11 +21,11 @@
 <article>
 <articleinfo>
 <title>org.apache.xml.resolver Release Notes</title>
-<subtitle>Version 1.2</subtitle>
-<pubdate>November 2006</pubdate>
+<subtitle>Version 1.3-dev</subtitle>
+<pubdate>June 2008</pubdate>
 
 <copyright>
-  <year>2003</year><year>2006</year>
+  <year>2003</year><year>2006</year><year>2008</year>
   <holder>The Apache Software Foundation.</holder>
 </copyright>
 </articleinfo>
@@ -35,6 +35,12 @@
 package. For further information, refer to the commons-dev and commons-cvs mailing lists
 and the <ulink url="http://xml.apache.org/commons/changes.html">Changes</ulink> notes.
 </para>
+
+<section id="s.v1.3">
+<title>Apache XML Commons Resolver v1.3</title>
+<para>
+</para>
+</section>
 
 <section id="s.v1.2">
 <title>Apache XML Commons Resolver v1.2</title>
@@ -48,8 +54,6 @@ Committee Specification.
 </para>
 <para>
 Fixed several bugs including one involving the use of "file: URLs".
-</para>
-<para>
 </para>
 </section>
 
