@@ -2133,7 +2133,7 @@ public class Catalog {
                   || (c == 0x7C) // |
                   || (c == 0x7D) // }
                   || (c == 0x7F)) {
-              return normalizeURI0(uriref, i);
+              return normalizeURI(uriref, i);
           }
       }
       return uriref;
@@ -2146,7 +2146,7 @@ public class Catalog {
    * @param index The index of the first character which requires escaping.
    * @return The normalized URI reference.
    */
-  private String normalizeURI0(String uriref, int index) {
+  private String normalizeURI(String uriref, int index) {
       final StringBuffer buffer = new StringBuffer();
       for (int i = 0; i < index; ++i) {
           buffer.append(uriref.charAt(i));
