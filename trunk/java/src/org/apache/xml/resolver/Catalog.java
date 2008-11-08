@@ -28,6 +28,7 @@ import java.io.DataInputStream;
 
 import java.util.Enumeration;
 import java.util.Hashtable;
+import java.util.Locale;
 import java.util.Vector;
 
 import java.net.URL;
@@ -2161,7 +2162,7 @@ public class Catalog {
    * @return The %-encoded string for the byte in question.
    */
   protected String encodedByte (int b) {
-    String hex = Integer.toHexString(b).toUpperCase();
+    String hex = Integer.toHexString(b).toUpperCase(Locale.ENGLISH);
     if (hex.length() < 2) {
       return "%0" + hex;
     } else {

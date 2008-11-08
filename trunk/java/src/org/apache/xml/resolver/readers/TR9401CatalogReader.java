@@ -22,6 +22,7 @@ package org.apache.xml.resolver.readers;
 import java.io.InputStream;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.util.Locale;
 import java.util.Vector;
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogEntry;
@@ -94,7 +95,7 @@ public class TR9401CatalogReader extends TextCatalogReader {
 	if (caseSensitive) {
 	  entryToken = token;
 	} else {
-	  entryToken = token.toUpperCase();
+	  entryToken = token.toUpperCase(Locale.ENGLISH);
 	}
 
 	if (entryToken.equals("DELEGATE")) {

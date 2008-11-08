@@ -25,6 +25,7 @@ import java.io.FileNotFoundException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.net.MalformedURLException;
+import java.util.Locale;
 import java.util.Vector;
 import java.util.Stack;
 import org.apache.xml.resolver.Catalog;
@@ -137,7 +138,7 @@ public class TextCatalogReader implements CatalogReader {
 	if (caseSensitive) {
 	  entryToken = token;
 	} else {
-	  entryToken = token.toUpperCase();
+	  entryToken = token.toUpperCase(Locale.ENGLISH);
 	}
 
 	try {
