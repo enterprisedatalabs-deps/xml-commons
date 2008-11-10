@@ -443,7 +443,7 @@ public class CatalogManager {
    */
   public boolean getRelativeCatalogs () {
     if (relativeCatalogs == null) {
-      relativeCatalogs = new Boolean(queryRelativeCatalogs());
+      relativeCatalogs = queryRelativeCatalogs() ? Boolean.TRUE : Boolean.FALSE;
     }
 
     return relativeCatalogs.booleanValue();
@@ -455,7 +455,7 @@ public class CatalogManager {
    * @see #getRelativeCatalogs()
    */
   public void setRelativeCatalogs (boolean relative) {
-    relativeCatalogs = new Boolean(relative);
+    relativeCatalogs = relative ? Boolean.TRUE : Boolean.FALSE;
   }
 
   /**
@@ -584,7 +584,7 @@ public class CatalogManager {
    */
   public boolean getPreferPublic () {
     if (preferPublic == null) {
-      preferPublic = new Boolean(queryPreferPublic());
+      preferPublic = queryPreferPublic() ? Boolean.TRUE : Boolean.FALSE;
     }
     return preferPublic.booleanValue();
   }
@@ -593,7 +593,7 @@ public class CatalogManager {
    * Set the prefer public setting.
    */
   public void setPreferPublic (boolean preferPublic) {
-    this.preferPublic = new Boolean(preferPublic);
+    this.preferPublic = preferPublic ? Boolean.TRUE : Boolean.FALSE;
   }
 
   /**
@@ -643,7 +643,7 @@ public class CatalogManager {
    */
   public boolean getUseStaticCatalog() {
     if (useStaticCatalog == null) {
-      useStaticCatalog = new Boolean(queryUseStaticCatalog());
+      useStaticCatalog = queryUseStaticCatalog() ? Boolean.TRUE : Boolean.FALSE;
     }
 
     return useStaticCatalog.booleanValue();
@@ -653,7 +653,7 @@ public class CatalogManager {
    * Set the use static catalog setting.
    */
   public void setUseStaticCatalog(boolean useStatic) {
-    useStaticCatalog = new Boolean(useStatic);
+    useStaticCatalog = useStatic ? Boolean.TRUE : Boolean.FALSE;
   }
 
   /**
@@ -674,7 +674,7 @@ public class CatalogManager {
     Catalog catalog = staticCatalog;
 
     if (useStaticCatalog == null) {
-      useStaticCatalog = new Boolean(getUseStaticCatalog());
+      useStaticCatalog = getUseStaticCatalog() ? Boolean.TRUE : Boolean.FALSE;
     }
 
     if (catalog == null || !useStaticCatalog.booleanValue()) {
@@ -725,7 +725,7 @@ public class CatalogManager {
     Catalog catalog = staticCatalog;
 
     if (useStaticCatalog == null) {
-      useStaticCatalog = new Boolean(getUseStaticCatalog());
+      useStaticCatalog = getUseStaticCatalog() ? Boolean.TRUE : Boolean.FALSE;
     }
 
     if (catalog == null || !useStaticCatalog.booleanValue()) {
@@ -774,7 +774,7 @@ public class CatalogManager {
    */
   public boolean getAllowOasisXMLCatalogPI () {
     if (oasisXMLCatalogPI == null) {
-      oasisXMLCatalogPI = new Boolean(queryAllowOasisXMLCatalogPI());
+      oasisXMLCatalogPI = queryAllowOasisXMLCatalogPI() ? Boolean.TRUE : Boolean.FALSE;
     }
 
     return oasisXMLCatalogPI.booleanValue();
@@ -784,7 +784,7 @@ public class CatalogManager {
    * Set the XML Catalog PI setting
    */
   public void setAllowOasisXMLCatalogPI(boolean allowPI) {
-    oasisXMLCatalogPI = new Boolean(allowPI);
+    oasisXMLCatalogPI = allowPI ? Boolean.TRUE : Boolean.FALSE;
   }
 
   /**
