@@ -18,11 +18,8 @@ package org.apache.xml.resolver.tests;
 
 import junit.framework.TestCase;
 
-import java.net.URL;
-
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
-import org.apache.xml.resolver.tools.CatalogResolver;
 
 public class BasicResolverTests extends TestCase {
   protected Catalog catalog;

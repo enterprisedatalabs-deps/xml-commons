@@ -19,18 +19,20 @@
 
 package org.apache.xml.resolver;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.FileNotFoundException;
-import java.util.Enumeration;
-import java.util.Vector;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
-import java.net.MalformedURLException;
-import org.apache.xml.resolver.readers.SAXCatalogReader;
-import org.apache.xml.resolver.readers.OASISXMLCatalogReader;
-import org.apache.xml.resolver.readers.TR9401CatalogReader;
+import java.util.Enumeration;
+import java.util.Vector;
+
 import javax.xml.parsers.SAXParserFactory;
+
+import org.apache.xml.resolver.readers.OASISXMLCatalogReader;
+import org.apache.xml.resolver.readers.SAXCatalogReader;
+import org.apache.xml.resolver.readers.TR9401CatalogReader;
 
 /**
  * An extension to OASIS Open Catalog files, this class supports

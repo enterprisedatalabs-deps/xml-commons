@@ -19,8 +19,8 @@
 
 package org.apache.xml.resolver.helpers;
 
-import java.net.URL;
 import java.net.MalformedURLException;
+import java.net.URL;
 
 /**
  * Static method for dealing with file: URLs.

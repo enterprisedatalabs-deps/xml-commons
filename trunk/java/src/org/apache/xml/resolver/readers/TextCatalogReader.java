@@ -19,19 +19,19 @@
 
 package org.apache.xml.resolver.readers;
 
-import java.io.InputStream;
-import java.io.IOException;
 import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.net.URLConnection;
-import java.net.MalformedURLException;
 import java.util.Locale;
-import java.util.Vector;
 import java.util.Stack;
+import java.util.Vector;
+
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
-import org.apache.xml.resolver.readers.CatalogReader;
 
 /**
  * Parses plain text Catalog files.

@@ -19,13 +19,12 @@
 
 package org.apache.xml.resolver.apps;
 
-import java.net.URL;
 import java.net.MalformedURLException;
-
-import org.xml.sax.SAXParseException;
-import org.xml.sax.ErrorHandler;
+import java.net.URL;
 
 import org.apache.xml.resolver.helpers.FileURL;
+import org.xml.sax.ErrorHandler;
+import org.xml.sax.SAXParseException;
 
 /**
  * An ErrorHandler for xparse.

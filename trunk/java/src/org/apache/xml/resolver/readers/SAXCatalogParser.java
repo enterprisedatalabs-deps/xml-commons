@@ -20,7 +20,8 @@
 package org.apache.xml.resolver.readers;
 
 import org.apache.xml.resolver.Catalog;
-import org.xml.sax.*;
+import org.xml.sax.ContentHandler;
+import org.xml.sax.DocumentHandler;
 
 /**
  * The SAXCatalogParser interface.

@@ -21,18 +21,14 @@ package org.apache.xml.resolver.apps;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.util.Vector;
 import java.util.Date;
+import java.util.Vector;
 
-import org.xml.sax.*;
-import org.xml.sax.helpers.*;
-
-import javax.xml.parsers.*;
-
-import org.apache.xml.resolver.tools.ResolvingParser;
 import org.apache.xml.resolver.Catalog;
 import org.apache.xml.resolver.CatalogManager;
 import org.apache.xml.resolver.helpers.Debug;
+import org.apache.xml.resolver.tools.ResolvingParser;
+import org.xml.sax.SAXException;
 
 /**
  * A simple command-line XML parsing application.

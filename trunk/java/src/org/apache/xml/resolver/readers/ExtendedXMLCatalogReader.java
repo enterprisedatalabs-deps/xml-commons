@@ -20,13 +20,13 @@
 package org.apache.xml.resolver.readers;
 
 import java.util.Vector;
+
 import org.apache.xml.resolver.Catalog;
-import org.apache.xml.resolver.Resolver;
 import org.apache.xml.resolver.CatalogEntry;
 import org.apache.xml.resolver.CatalogException;
-
-import org.xml.sax.*;
-import org.w3c.dom.*;
+import org.apache.xml.resolver.Resolver;
+import org.xml.sax.Attributes;
+import org.xml.sax.SAXException;
 
 /**
  * Parse Extended OASIS Entity Resolution Technical Committee 

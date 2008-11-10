@@ -19,11 +19,10 @@
 
 package org.apache.xml.resolver.tools;
 
-import org.xml.sax.*;
+import javax.xml.parsers.SAXParser;
+import javax.xml.parsers.SAXParserFactory;
 
-import javax.xml.parsers.*;
-
-import org.apache.xml.resolver.*;
+import org.apache.xml.resolver.CatalogManager;
 
 /**
  * A SAX XMLReader that performs catalog-based entity resolution.

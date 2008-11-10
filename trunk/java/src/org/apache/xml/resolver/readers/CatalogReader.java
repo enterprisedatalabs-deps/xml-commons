@@ -20,11 +20,11 @@
 package org.apache.xml.resolver.readers;
 
 import java.io.IOException;
-import java.net.MalformedURLException;
-import org.apache.xml.resolver.CatalogException;
-
 import java.io.InputStream;
+import java.net.MalformedURLException;
+
 import org.apache.xml.resolver.Catalog;
+import org.apache.xml.resolver.CatalogException;
 
 /**
  * The CatalogReader interface.

@@ -20,19 +20,16 @@
 package org.apache.xml.resolver;
 
 import java.io.InputStream;
-
-import java.net.URL;
 import java.net.MalformedURLException;
-
+import java.net.URL;
 import java.util.MissingResourceException;
 import java.util.PropertyResourceBundle;
 import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 import java.util.Vector;
 
-import org.apache.xml.resolver.helpers.Debug;
 import org.apache.xml.resolver.helpers.BootstrapResolver;
-import org.apache.xml.resolver.Catalog;
+import org.apache.xml.resolver.helpers.Debug;
 
 /**
  * CatalogManager provides an interface to the catalog properties.
