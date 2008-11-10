@@ -236,7 +236,7 @@ public class CatalogManager {
     if (verbStr != null) {
       try {
         int verb = Integer.parseInt(verbStr.trim());
-        verbosity = verb;
+        verbosity = new Integer(verb);
         debug.setDebug(verb);
       } catch (Exception e) {
         System.err.println("Cannot parse verbosity: \"" + verbStr + "\"");
