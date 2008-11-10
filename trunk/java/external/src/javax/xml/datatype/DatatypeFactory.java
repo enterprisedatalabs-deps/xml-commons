@@ -311,7 +311,18 @@ public abstract class DatatypeFactory {
      * @throws NullPointerException If <code>lexicalRepresentation</code> is <code>null</code>.
      */
     public Duration newDurationDayTime(final String lexicalRepresentation) {
-
+        if (lexicalRepresentation == null) {
+            throw new NullPointerException("The lexical representation cannot be null.");
+        }
+        // The lexical representation must match the pattern [^YM]*(T.*)?
+        int pos = lexicalRepresentation.indexOf('T');
+        int length = (pos >= 0) ? pos : lexicalRepresentation.length();
+        for (int i = 0; i < length; ++i) {
+            char c = lexicalRepresentation.charAt(i);
+            if (c == 'Y' || c == 'M') {
+                throw new IllegalArgumentException("Invalid dayTimeDuration value: " + lexicalRepresentation);
+            }
+        }
         return newDuration(lexicalRepresentation);
     }
 
@@ -518,7 +529,17 @@ public abstract class DatatypeFactory {
      * @throws NullPointerException If <code>lexicalRepresentation</code> is <code>null</code>.
      */
     public Duration newDurationYearMonth(final String lexicalRepresentation) {
-
+        if (lexicalRepresentation == null) {
+            throw new NullPointerException("The lexical representation cannot be null.");
+        }
+        // The lexical representation must match the pattern [^DT]*.
+        int length = lexicalRepresentation.length();
+        for (int i = 0; i < length; ++i) {
+            char c = lexicalRepresentation.charAt(i);
+            if (c == 'D' || c == 'T') {
+                throw new IllegalArgumentException("Invalid yearMonthDuration value: " + lexicalRepresentation);
+            }
+        }
         return newDuration(lexicalRepresentation);
     }
 
