@@ -30,6 +30,8 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.Properties;
 
+import javax.xml.XMLConstants;
+
 /**
  * Implementation of {@link SchemaFactory#newInstance(String)}.
  * 
@@ -268,7 +270,7 @@ final class SchemaFactoryFinder  {
         }
         
         // platform default
-        if (schemaLanguage.equals("http://www.w3.org/2001/XMLSchema")) {
+        if (schemaLanguage.equals(XMLConstants.W3C_XML_SCHEMA_NS_URI)) {
             if (debug) debugPrintln("attempting to use the platform default XML Schema validator");
             return createInstance("org.apache.xerces.jaxp.validation.XMLSchemaFactory");
         }
