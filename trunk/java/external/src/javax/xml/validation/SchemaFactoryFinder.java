@@ -40,6 +40,10 @@ import javax.xml.XMLConstants;
  * @since 1.5
  */
 final class SchemaFactoryFinder  {
+    
+    /** XML Schema language identifiers. */
+    private static final String W3C_XML_SCHEMA10_NS_URI = "http://www.w3.org/XML/XMLSchema/v1.0";
+    private static final String W3C_XML_SCHEMA11_NS_URI = "http://www.w3.org/XML/XMLSchema/v1.1";  
 
     /** debug support code. */
     private static boolean debug = false;
@@ -270,9 +274,13 @@ final class SchemaFactoryFinder  {
         }
         
         // platform defaults
-        if (schemaLanguage.equals(XMLConstants.W3C_XML_SCHEMA_NS_URI)) {
-            if (debug) debugPrintln("attempting to use the platform default XML Schema validator");
+        if (schemaLanguage.equals(XMLConstants.W3C_XML_SCHEMA_NS_URI) || schemaLanguage.equals(W3C_XML_SCHEMA10_NS_URI)) {
+            if (debug) debugPrintln("attempting to use the platform default XML Schema 1.0 validator");
             return createInstance("org.apache.xerces.jaxp.validation.XMLSchemaFactory");
+        }
+        else if (schemaLanguage.equals(W3C_XML_SCHEMA11_NS_URI)) {
+            if (debug) debugPrintln("attempting to use the platform default XML Schema 1.1 validator");
+            return createInstance("org.apache.xerces.jaxp.validation.XMLSchema11Factory");
         }
         
         if (debug) debugPrintln("all things were tried, but none was found. bailing out.");
