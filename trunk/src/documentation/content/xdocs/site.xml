@@ -25,6 +25,8 @@
     <changes label="Changes" href="changes.html"/>
     <todo label="Todo" href="todo.html"/>
     <history label="History" href="history.html"/>
+    <asf-sponsorship label="ASF Sponsorship Program" href="http://www.apache.org/foundation/sponsorship.html"/>"
+    <asf-thanks label="ASF Thanks" href="http://www.apache.org/foundation/thanks.html"/>"
   </about>
 
   <components label="Components" href="components/" tab="components">

@@ -32,16 +32,10 @@ for other common xml-related utilities and code, and to help promulgate common
 packaging, testing, documentation, and other guidelines across all
 xml.apache.org subprojects.</p>
     </section>
-    <section id="news">
+    <!--section id="news">
       <title>News and events</title>
       <ul>
         <li>
-<!-- FIXME: wait for a new logo
-          <link href="http://apachecon.com/">
-          <img src="http://apache.org/images/ac2004_170x100.gif"
-               alt="apachecon logo" width="170" height="100"/>
-          </link>
--->
           <link href="http://apachecon.com/">ApacheCon
           US 2005</link> -
           took place in San Diego,
@@ -51,7 +45,7 @@ xml.apache.org subprojects.</p>
           technologies, meet some Apache folks and share the knowledge.
         </li>
       </ul>
-    </section>
+    </section-->
 
     <section id="guidelines">
       <title>Commons Guidelines</title>
