@@ -228,7 +228,7 @@ public abstract class Duration {
      * @return If the years field is present, return its value as an <code>int</code>, else return <code>0</code>.
      */
     public int getYears() {
-        return getField(DatatypeConstants.YEARS).intValue();
+        return getFieldValueAsInt(DatatypeConstants.YEARS);
     }
 
     /**
@@ -241,7 +241,7 @@ public abstract class Duration {
      * @return Months of this <code>Duration</code>.
      */
     public int getMonths() {
-        return getField(DatatypeConstants.MONTHS).intValue();
+        return getFieldValueAsInt(DatatypeConstants.MONTHS);
     }
 
     /**
@@ -254,7 +254,7 @@ public abstract class Duration {
      * @return Days of this <code>Duration</code>.
      */
     public int getDays() {
-        return getField(DatatypeConstants.DAYS).intValue();
+        return getFieldValueAsInt(DatatypeConstants.DAYS);
     }
 
     /**
@@ -268,7 +268,7 @@ public abstract class Duration {
      * 
      */
     public int getHours() {
-        return getField(DatatypeConstants.HOURS).intValue();
+        return getFieldValueAsInt(DatatypeConstants.HOURS);
     }
 
     /**
@@ -282,7 +282,7 @@ public abstract class Duration {
      * 
      */
     public int getMinutes() {
-        return getField(DatatypeConstants.MINUTES).intValue();
+        return getFieldValueAsInt(DatatypeConstants.MINUTES);
     }
 
     /**
@@ -297,7 +297,7 @@ public abstract class Duration {
      *   this method returns 2)
      */
     public int getSeconds() {
-        return getField(DatatypeConstants.SECONDS).intValue();
+        return getFieldValueAsInt(DatatypeConstants.SECONDS);
     }
 
     /**
@@ -399,6 +399,24 @@ public abstract class Duration {
      * @throws NullPointerException If the <code>field</code> is <code>null</code>.
      */
     public abstract Number getField(final DatatypeConstants.Field field);
+    
+    /**
+     * Gets the value of a field as an <code>int</code>.
+     * 
+     * @param field 
+     *      one of the six Field constants (YEARS,MONTHS,DAYS,HOURS,
+     *      MINUTES, or SECONDS.)
+     * @return 
+     *      If the field is present, return its value as an <code>int</code>, 
+     *      else return <code>0</code>.
+     */
+    private int getFieldValueAsInt(final DatatypeConstants.Field field) {
+        Number n = getField(field);
+        if (n != null) {
+            return n.intValue();
+        }
+        return 0;
+    }
 
     /**
      * Checks if a field is set.
