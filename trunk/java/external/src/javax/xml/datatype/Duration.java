@@ -301,9 +301,9 @@ public abstract class Duration {
     }
 
     /**
-     * <p>Returns the length of the duration in milli-seconds.</p>
+     * <p>Returns the length of the duration in milliseconds.</p>
      * 
-     * <p>If the seconds field carries more digits than milli-second order,
+     * <p>If the seconds field carries more digits than millisecond order,
      * those will be simply discarded (or in other words, rounded to zero.)  
      * For example, for any Calendar value <code>x</code>,</p>
      * <pre>
@@ -338,9 +338,9 @@ public abstract class Duration {
     }
 
     /**
-     * <p>Returns the length of the duration in milli-seconds.</p>
+     * <p>Returns the length of the duration in milliseconds.</p>
      * 
-     * <p>If the seconds field carries more digits than milli-second order,
+     * <p>If the seconds field carries more digits than millisecond order,
      * those will be simply discarded (or in other words, rounded to zero.)
      * For example, for any <code>Date</code> value <code>x</code>,</p>   
      * <pre>
@@ -855,7 +855,7 @@ public abstract class Duration {
     /**
      * <p>Returns a <code>String</code> representation of this <code>Duration</code> <code>Object</code>.</p>
      * 
-     * <p>The result is formatted according to the XML Schema 1.0 spec and can be always parsed back later into the
+     * <p>The result is formatted according to the XML Schema 1.0 specification and can be always parsed back later into the
      * equivalent <code>Duration</code> <code>Object</code> by {@link DatatypeFactory#newDuration(String  lexicalRepresentation)}.</p>
      * 
      * <p>Formally, the following holds for any <code>Duration</code>
