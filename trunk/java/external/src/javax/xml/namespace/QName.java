@@ -99,7 +99,7 @@ public class QName implements Serializable {
                     });
         } 
         catch (Exception e) {}
-        // If 1.0 use compatability serialVersionUID
+        // If 1.0 use compatibility serialVersionUID
         serialVersionUID = !"1.0".equals(compatPropValue) ? defaultSerialVersionUID : compatabilitySerialVersionUID;
     }
 
@@ -371,7 +371,7 @@ public class QName implements Serializable {
 	 * <p>This method satisfies the general contract of {@link
 	 * java.lang.Object#toString() Object.toString()}.</p>
 	 *
-	 *  @return <code>String</code> representation of this <code>QName</code>
+	 * @return <code>String</code> representation of this <code>QName</code>
 	 */
     public String toString() {
         String _qNameAsString = qNameAsString;
@@ -403,11 +403,11 @@ public class QName implements Serializable {
      *  
      * <p><em>The <code>String</code> <strong>MUST</strong> be in the
      * form returned by {@link #toString() QName.toString()}.</em></p>
-
-	 * <p>The commonly accepted way of representing a <code>QName</code>
-	 * as a <code>String</code> was <a href="http://jclark.com/xml/xmlns.htm">defined</a>
-	 * by James Clark.  Although this is not a <em>standard</em>
-	 * specification, it is in common use,  e.g. {@link javax.xml.transform.Transformer#setParameter(String name, Object value)}.
+     *
+     * <p>The commonly accepted way of representing a <code>QName</code>
+     * as a <code>String</code> was <a href="http://jclark.com/xml/xmlns.htm">defined</a>
+     * by James Clark.  Although this is not a <em>standard</em>
+     * specification, it is in common use,  e.g. {@link javax.xml.transform.Transformer#setParameter(String name, Object value)}.
      * This implementation parses a <code>String</code> formatted
      * as: "{" + Namespace URI + "}" + local part.  If the Namespace
      * URI <code>.equals(XMLConstants.NULL_NS_URI)</code>, only the
