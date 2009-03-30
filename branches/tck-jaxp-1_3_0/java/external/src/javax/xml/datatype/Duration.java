@@ -857,15 +857,16 @@ public abstract class Duration {
      * @see #compare(Duration duration)
      */
     public boolean equals(final Object duration) {
+        if (duration == this) {
+            return true;
+        }
         if (duration == null) {
             throw new NullPointerException();
         }
-
-        if (!(duration instanceof Duration)) {
-            return false;
+        if (duration instanceof Duration) {
+            return compare((Duration) duration) == DatatypeConstants.EQUAL;
         }
-
-        return compare((Duration) duration) == DatatypeConstants.EQUAL;
+        return false;
     }
 
     /**

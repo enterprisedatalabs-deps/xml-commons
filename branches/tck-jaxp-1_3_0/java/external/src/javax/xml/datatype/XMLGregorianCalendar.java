@@ -662,17 +662,16 @@ public abstract class XMLGregorianCalendar
      * @throws NullPointerException If <code>obj</code> is <code>null</code>.
      */
     public boolean equals(Object obj) {
-    	
-    	if (obj == null) {
-    		throw new NullPointerException("Cannot test null for equality with this XMLGregorianCalendar");
-    	}
-    	
-	   boolean result = false;
-	   
-	   if (obj instanceof XMLGregorianCalendar) {
-	       result = compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
-	   }
-	   return result;
+        if (obj == this) {
+            return true;
+        }
+        if (obj == null) {
+            throw new NullPointerException("Cannot test null for equality with this XMLGregorianCalendar");
+        }
+        if (obj instanceof XMLGregorianCalendar) {
+            return compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
+        }
+        return false;
     }
 
     /**
