@@ -856,11 +856,13 @@ public abstract class Duration {
      * @see #compare(Duration duration)
      */
     public boolean equals(final Object duration) {
-        // "instanceof" will return false if duration is null
-        if (!(duration instanceof Duration)) {
-            return false;
+        if (duration == this) {
+            return true;
         }
-        return compare((Duration) duration) == DatatypeConstants.EQUAL;
+        if (duration instanceof Duration) {
+            return compare((Duration) duration) == DatatypeConstants.EQUAL;
+        }
+        return false;
     }
 
     /**

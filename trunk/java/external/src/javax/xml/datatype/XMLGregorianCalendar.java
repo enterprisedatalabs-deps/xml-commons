@@ -660,11 +660,13 @@ public abstract class XMLGregorianCalendar
      *   and  {@link #compare(XMLGregorianCalendar obj)} returns {@link DatatypeConstants#EQUAL}, otherwise <code>false</code>.
      */
     public boolean equals(Object obj) {
-        // "instanceof" will return false if obj is null
-        if (!(obj instanceof XMLGregorianCalendar)) {
-            return false;
+        if (obj == this) {
+            return true;
         }
-        return compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
+        if (obj instanceof XMLGregorianCalendar) {
+            return compare((XMLGregorianCalendar) obj) == DatatypeConstants.EQUAL;
+        }
+        return false;
     }
 
     /**
