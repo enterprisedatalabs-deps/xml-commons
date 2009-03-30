@@ -479,14 +479,9 @@ public abstract class DatatypeFactory {
             final int hour,
             final int minute,
             final int second) {
-
-        return newDurationDayTime(
-                isPositive,
-                BigInteger.valueOf((long) day),
-                BigInteger.valueOf((long) hour),
-                BigInteger.valueOf((long) minute),
-                BigInteger.valueOf((long) second)
-        );
+        return newDuration(isPositive, 
+                DatatypeConstants.FIELD_UNDEFINED, DatatypeConstants.FIELD_UNDEFINED,
+                day, hour, minute, second);
     }
 
     /**
@@ -627,11 +622,9 @@ public abstract class DatatypeFactory {
             final boolean isPositive,
             final int year,
             final int month) {
-
-        return newDurationYearMonth(
-                isPositive,
-                BigInteger.valueOf((long) year),
-                BigInteger.valueOf((long) month));
+        return newDuration(isPositive, year, month, 
+                DatatypeConstants.FIELD_UNDEFINED, DatatypeConstants.FIELD_UNDEFINED,
+                DatatypeConstants.FIELD_UNDEFINED, DatatypeConstants.FIELD_UNDEFINED);
     }
 
     /**
