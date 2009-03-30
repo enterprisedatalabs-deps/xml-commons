@@ -636,7 +636,7 @@ public abstract class Duration {
      * @see #multiply(BigDecimal)
      */
     public Duration multiply(int factor) {
-        return multiply(new BigDecimal(String.valueOf(factor)));
+        return multiply(BigDecimal.valueOf(factor));
     }
 
     /**
