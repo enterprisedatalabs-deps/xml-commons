@@ -331,7 +331,7 @@ public class SAXCatalogReader implements CatalogReader, ContentHandler, Document
       }
 
       String namespaceURI = null;
-      if (prefix.equals("")) {
+      if (prefix.length() == 0) {
 	namespaceURI = atts.getValue("xmlns");
       } else {
 	namespaceURI = atts.getValue("xmlns:" + prefix);

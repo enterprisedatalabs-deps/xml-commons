@@ -83,7 +83,7 @@ public class Namespaces {
 	    return null;
 	}
 
-	if (prefix.equals("")) {
+	if (prefix.length() == 0) {
 	    if (((Element) node).hasAttribute("xmlns")) {
 		return ((Element) node).getAttribute("xmlns");
 	    }
