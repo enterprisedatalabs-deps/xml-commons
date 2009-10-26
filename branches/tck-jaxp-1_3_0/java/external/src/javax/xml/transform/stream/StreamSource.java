@@ -245,14 +245,6 @@ public class StreamSource implements Source {
      */
     public void setSystemId(File f) {
         this.systemId = FilePathToURI.filepath2URI(f.getAbsolutePath());
-//      String fpath=f.getAbsolutePath();
-//      if (File.separatorChar != '/') {
-//          fpath = fpath.replace(File.separatorChar, '/');
-//      }
-//            if( fpath.startsWith("/"))
-//        this.systemId= "file://" + fpath;
-//      else
-//        this.systemId = "file:///" + fpath;
     }
 
     //////////////////////////////////////////////////////////////////////
