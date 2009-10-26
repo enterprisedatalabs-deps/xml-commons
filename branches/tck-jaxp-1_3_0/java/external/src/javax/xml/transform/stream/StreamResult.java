@@ -19,13 +19,11 @@
 
 package javax.xml.transform.stream;
 
-import java.lang.reflect.Method;
-import javax.xml.transform.Result;
-
 import java.io.File;
 import java.io.OutputStream;
 import java.io.Writer;
-import java.net.MalformedURLException;
+
+import javax.xml.transform.Result;
 
 /**
  * <p>Acts as an holder for a transformation result,
@@ -161,28 +159,7 @@ public class StreamResult implements Result {
      * @param f Must a non-null File reference.
      */
     public void setSystemId(File f) {
-    	
-    	try {
-    		// use reflection to call f.toURI().toString().
-    		// Avoid compile time dependency on J2SE 1.4.
-    		Method toURIMethod = f.getClass().getMethod("toURI", (Class[]) null);
-    		Object uri = toURIMethod.invoke(f, (Object[]) null);
-    		Method toStringMethod = uri.getClass().getMethod("toString", (Class[]) null);
-    		this.systemId = (String)toStringMethod.invoke(uri, (Object[]) null);
-    	} 
-    	catch (Exception exception)
-	{
-    		// running on J2SE 1.3?
-    		try {
-        		this.systemId = f.toURL().toString();
-    		} catch (MalformedURLException malformedURLException) {
-    			this.systemId = null;
-    			throw new RuntimeException(
-    					"javax.xml.transform.stream.StreamResult#setSystemId(File f) with MalformedURLException: "
-    					+ malformedURLException.toString()
-    			);
-    		}
-        }
+        this.systemId = FilePathToURI.filepath2URI(f.getAbsolutePath());
     }
 
     /**
