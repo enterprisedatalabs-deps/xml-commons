@@ -97,7 +97,101 @@
   <changes>
     <!-- Add new releases here -->
 
-    <release version="xml-commons-external-1.4.01-dev" date="not-yet-released">
+    <release version="xml-commons-external-1.4.01" date="not-yet-released">
+      <action type="add" context="code" dev="mrglavas">
+       Added default implementations to SchemaFactory for the XML Schema 1.0 and 1.1 
+       language identifiers. See the
+       <link href="http://www.w3.org/TR/xmlschema11-1/#nonnormative-language-ids">XML Schema 1.1</link>
+       specification for more information.
+      </action>
+      <action type="fix" context="code" dev="mrglavas" due-to="Brett Finnell" fixes-bug="41931">
+       Fixed bugs in SchemaFactory and XPathFactory which caused them to always use the
+       system ClassLoader when searching for META-INF/services files instead of the
+       ClassLoader that would be used to load the concrete factory class.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Updated each of the JAXP factory classes so that they treat an empty string value
+       for their system property as if it had not been set. Previously the factories would 
+       make a futile attempt to create an instance of a class named "" and then fail.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed the FactoryFinders so that they no longer catch and ignore ThreadDeath
+       and serious VM errors such as an OutOfMemoryError or a StackOverflowError.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed the default implementation of DatatypeFactory.createDurationDayTime(long)
+       so that it behaves according to the JAXP specification. Previously it was just 
+       delegating to DatatypeFactory.newDuration(long) which has different behaviour
+       than the createDurationDayTime method.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Corrected the default implementations of DatatypeFactory.newDurationYearMonth() 
+       and DatatypeFactory.newDurationDayTime() so that they behave according to the 
+       JAXP specification. These methods must reject lexical values which are not valid 
+       instances of xs:yearMonthDuration and xs:dayTimeDuration. They were not doing so
+       before.
+      </action>
+      <action type="fix" context="docs" dev="mrglavas">
+       Fixed miscellaneous typographical errors in the Javadocs.
+      </action>
+    </release>
+    
+    <release version="xml-commons-external-1.3.05" date="not-yet-released">
+      <action type="fix" context="code" dev="mrglavas" due-to="Brett Finnell" fixes-bug="41931">
+       Fixed bugs in SchemaFactory and XPathFactory which caused them to always use the
+       system ClassLoader when searching for META-INF/services files instead of the
+       ClassLoader that would be used to load the concrete factory class.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Updated each of the JAXP factory classes so that they treat an empty string value
+       for their system property as if it had not been set. Previously the factories would 
+       make a futile attempt to create an instance of a class named "" and then fail.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed the FactoryFinders so that they no longer catch and ignore ThreadDeath
+       and serious VM errors such as an OutOfMemoryError or a StackOverflowError.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed the default implementation of DatatypeFactory.createDurationDayTime(long)
+       so that it behaves according to the JAXP specification. Previously it was just 
+       delegating to DatatypeFactory.newDuration(long) which has different behaviour
+       than the createDurationDayTime method.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Corrected the default implementations of DatatypeFactory.newDurationYearMonth() 
+       and DatatypeFactory.newDurationDayTime() so that they behave according to the 
+       JAXP specification. These methods must reject lexical values which are not valid 
+       instances of xs:yearMonthDuration and xs:dayTimeDuration. They were not doing so
+       before.
+      </action>
+      <action type="fix" context="docs" dev="mrglavas">
+       Fixed miscellaneous typographical errors in the Javadocs.
+      </action>
+    </release>
+    
+    <release version="xml-commons-external-1.2.06" date="not-yet-released">
+      <action type="update" context="code" dev="mrglavas">
+       Modified the FactoryFinder and SecuritySupport classes to prevent them from being extended or instantiated.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Eliminated the creation of temporary Boolean objects in the SecuritySupport classes.
+      </action>
+      <action type="fix" context="docs" dev="mrglavas" due-to="Fernando Nasser" fixes-bug="37076">
+       Fixed the Implementation-Vendor and Implementation-URL entries in the jar manifest.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Eliminated the creation of short lived StringBuffer and String objects in each of the FactoryFinder
+       classes. The debug print method calls were creating instances of StringBuffer and String which were 
+       never read.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Updated each of the JAXP factory classes so that they treat an empty string value
+       for their system property as if it had not been set. Previously the factories would 
+       make a futile attempt to create an instance of a class named "" and then fail.
+      </action>
+      <action type="fix" context="docs" dev="mrglavas">
+       Fixed miscellaneous typographical errors in the Javadocs.
+      </action>
     </release>
 
     <release version="xml-commons-resolver-1.3-dev" date="not-yet-released">
@@ -172,22 +266,7 @@
        a service file is a newline-separated list of unique concrete provider-class names.
       </action>
     </release>
-    <release version="xml-commons-external-1.2.06" date="not-released">
-      <action type="update" context="code" dev="mrglavas">
-       Modified the FactoryFinder and SecuritySupport classes to prevent them from being extended or instantiated.
-      </action>
-      <action type="update" context="code" dev="mrglavas">
-       Eliminated the creation of temporary Boolean objects in the SecuritySupport classes.
-      </action>
-      <action type="fix" context="docs" dev="mrglavas" due-to="Fernando Nasser" fixes-bug="37076">
-       Fixed the Implementation-Vendor and Implementation-URL entries in the jar manifest.
-      </action>
-      <action type="update" context="code" dev="mrglavas">
-       Eliminated the creation of short lived StringBuffer and String objects in each of the FactoryFinder
-       classes. The debug print method calls were creating instances of StringBuffer and String which were 
-       never read.
-      </action>
-    </release>
+
     <release version="xml-commons-resolver-1.2" date="2006-11-22">
       <action type="update" context="docs" dev="crossley">
         Added <link href="site:resolver/release-notes">release notes</link> for some of the main items.
