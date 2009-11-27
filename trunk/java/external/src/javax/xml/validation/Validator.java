@@ -43,7 +43,7 @@ import org.xml.sax.SAXNotSupportedException;
  *
  * Note that while the {@link #validate(javax.xml.transform.Source)} and {@link #validate(javax.xml.transform.Source, javax.xml.transform.Result)}
  * methods take a {@link Source} instance, the <code>Source</code>
- * instance must be a <code>SAXSource</code> or <code>DOMSource</code>.
+ * instance must be a <code>SAXSource</code>, <code>DOMSource</code>, <code>StAXSource</code> or <code>StreamSource</code>.
  *
  * @author  <a href="mailto:Kohsuke.Kawaguchi@Sun.com">Kohsuke Kawaguchi</a>
  * @version $Revision$, $Date$
@@ -109,6 +109,8 @@ public abstract class Validator {
      *   <td></td>
      *   <td>{@link javax.xml.transform.sax.SAXSource}</td>
      *   <td>{@link javax.xml.transform.dom.DOMSource}</td>
+     *   <td>{@link javax.xml.transform.stax.StAXSource}</td>
+     *   <td>{@link javax.xml.transform.stream.StreamSource}</td>
      *  </tr>
      * </thead>
      * <tbody>
@@ -116,14 +118,34 @@ public abstract class Validator {
      *   <td><tt>null</tt></td>
      *   <td>OK</td>
      *   <td>OK</td>
+     *   <td>OK</td>
+     *   <td>OK</td>
      *  </tr>
      *  <tr>
      *   <td>{@link javax.xml.transform.sax.SAXResult}</td>
      *   <td>OK</td>
      *   <td>Err</td>
+     *   <td>Err</td>
+     *   <td>Err</td>
      *  </tr>
      *  <tr>
      *   <td>{@link javax.xml.transform.dom.DOMResult}</td>
+     *   <td>Err</td>
+     *   <td>OK</td>
+     *   <td>Err</td>
+     *   <td>Err</td>
+     *  </tr>
+     *  <tr>
+     *   <td>{@link javax.xml.transform.stax.StAXResult}</td>
+     *   <td>Err</td>
+     *   <td>Err</td>
+     *   <td>OK</td>
+     *   <td>Err</td>
+     *  </tr>
+     *  <tr>
+     *   <td>{@link javax.xml.transform.stream.StreamResult}</td>
+     *   <td>Err</td>
+     *   <td>Err</td>
      *   <td>Err</td>
      *   <td>OK</td>
      *  </tr>
@@ -131,8 +153,7 @@ public abstract class Validator {
      * </table>
      *
      * <p>
-     * <strong>Note that {@link javax.xml.transform.stream.StreamSource} instances are not allowed.</strong> To process
-     * a <code>StreamSource</code>, or to validate one {@link Source} into another kind of {@link Result}, use the identity transformer
+     * To validate one {@link Source} into another kind of {@link Result}, use the identity transformer
      * (see {@link javax.xml.transform.TransformerFactory#newTransformer()}).
      * 
      * <p>
