@@ -54,7 +54,7 @@ public abstract class TypeInfoProvider {
      * <p>Returns the immutable {@link TypeInfo} object for the current element.</p>
      * 
      * <p>
-     * The method may only be called by the startElement event of
+     * The method may only be called by the startElement and endElement event of
      * the {@link org.xml.sax.ContentHandler} that the application sets to the
      * {@link ValidatorHandler}.</p>
      * 
