@@ -157,9 +157,10 @@ public abstract class TransformerFactory {
      * @param source <code>Source </code> of XSLT document used to create
      *   <code>Transformer</code>.
      *   Examples of XML <code>Source</code>s include
-     *   {@link javax.xml.transform.dom.DOMSource DOMSource},
-     *   {@link javax.xml.transform.sax.SAXSource SAXSource}, and
-     *   {@link javax.xml.transform.stream.StreamSource StreamSource}.
+     *   {@link javax.xml.transform.stream.StreamSource StreamSource},
+     *   {@link javax.xml.transform.sax.SAXSource SAXSource},
+     *   {@link javax.xml.transform.dom.DOMSource DOMSource} and
+     *   {@link javax.xml.transform.stax.StAXSource StAXSource}.
      *
      * @return A <code>Transformer</code> object that may be used to perform
      *   a transformation in a single <code>Thread</code>, never
