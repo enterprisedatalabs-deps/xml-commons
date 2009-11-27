@@ -196,6 +196,15 @@ public abstract class SchemaFactory {
         return f;
     }
     
+    /**
+     * @return New instance of a <code>SchemaFactory</code>
+     * 
+     * @throws IllegalArgumentException
+     *      If no implementation of the schema language is available.
+     * 
+     * @throws NullPointerException
+     *      If the <tt>schemLanguage</tt> parameter is null.
+     */
     public static SchemaFactory newInstance(String schemaLanguage,
             String factoryClassName, ClassLoader classLoader) {
         if (schemaLanguage == null) {      

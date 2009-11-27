@@ -103,6 +103,12 @@ public abstract class DatatypeFactory {
         }
     }
     
+    /**
+     * @return New instance of a <code>DocumentBuilderFactory</code>
+     *
+     * @throws DatatypeConfigurationException If the implementation is not
+     *   available or cannot be instantiated.
+     */
     public static DatatypeFactory newInstance(String factoryClassName,
             ClassLoader classLoader) throws DatatypeConfigurationException {
         if (factoryClassName == null) {

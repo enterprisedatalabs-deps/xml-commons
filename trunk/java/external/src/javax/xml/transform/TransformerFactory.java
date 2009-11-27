@@ -122,6 +122,12 @@ public abstract class TransformerFactory {
         }
     }
     
+    /**
+     * @return new TransformerFactory instance, never null.
+     *
+     * @throws TransformerFactoryConfigurationError Thrown if the implementation
+     *    is not available or cannot be instantiated.
+     */
     public static TransformerFactory newInstance(String factoryClassName,
             ClassLoader classLoader) throws TransformerFactoryConfigurationError {
         if (factoryClassName == null) {
