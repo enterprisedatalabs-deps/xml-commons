@@ -600,8 +600,10 @@ public abstract class SchemaFactory {
      * 
      * @param schemas
      *      inputs to be parsed. {@link SchemaFactory} is required
-     *      to recognize {@link javax.xml.transform.sax.SAXSource},
-     *      {@link StreamSource}, and {@link javax.xml.transform.dom.DOMSource}.
+     *      to recognize {@link StreamSource}, 
+     *      {@link javax.xml.transform.sax.SAXSource},
+     *      {@link javax.xml.transform.dom.DOMSource}
+     *      and {@link javax.xml.transform.stax.StAXSource}.
      * 
      * @return
      *      Always return a non-null valid {@link Schema} object.
