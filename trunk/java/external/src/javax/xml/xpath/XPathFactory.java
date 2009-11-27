@@ -127,7 +127,7 @@ public abstract class XPathFactory {
     * 
     * @throws XPathFactoryConfigurationException If the specified object model is unavailable.
     * @throws NullPointerException If <code>uri</code> is <code>null</code>. 
-	* @throws IllegalArgumentException If <code>uri.length() == 0</code>.
+    * @throws IllegalArgumentException If <code>uri.length() == 0</code>.
     */
     public static final XPathFactory newInstance(final String uri)
         throws XPathFactoryConfigurationException {
