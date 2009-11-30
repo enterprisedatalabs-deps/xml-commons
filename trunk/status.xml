@@ -131,6 +131,24 @@
        instances of xs:yearMonthDuration and xs:dayTimeDuration. They were not doing so
        before.
       </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed bugs which could cause NullPointerExceptions to be thrown from the default
+       implementations of Duration.getYears(), Duration.getMonths(), etc...
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed bugs in the DatatypeFactory.newDurationDayTime() and 
+       DatatypeFactory.newDurationYearMonth() methods where BigIntegers
+       were being created for DatatypeConstants.FIELD_UNDEFINED values
+       instead of assigning the value to null in the Duration.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Implemented minor performance improvements in XMLGregorianCalendar.equals()
+       and Duration.equals(). If the given object is "this" object return true 
+       immediately.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Eliminated an unnecessary conversion to String in Duration.multiply(int).
+      </action>
       <action type="fix" context="docs" dev="mrglavas">
        Fixed miscellaneous typographical errors in the Javadocs.
       </action>
@@ -163,6 +181,24 @@
        JAXP specification. These methods must reject lexical values which are not valid 
        instances of xs:yearMonthDuration and xs:dayTimeDuration. They were not doing so
        before.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed bugs which could cause NullPointerExceptions to be thrown from the default
+       implementations of Duration.getYears(), Duration.getMonths(), etc...
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed bugs in the DatatypeFactory.newDurationDayTime() and 
+       DatatypeFactory.newDurationYearMonth() methods where BigIntegers
+       were being created for DatatypeConstants.FIELD_UNDEFINED values
+       instead of assigning the value to null in the Duration.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Implemented minor performance improvements in XMLGregorianCalendar.equals()
+       and Duration.equals(). If the given object is "this" object return true 
+       immediately.
+      </action>
+      <action type="update" context="code" dev="mrglavas">
+       Eliminated an unnecessary conversion to String in Duration.multiply(int).
       </action>
       <action type="fix" context="docs" dev="mrglavas">
        Fixed miscellaneous typographical errors in the Javadocs.
