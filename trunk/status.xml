@@ -149,6 +149,10 @@
       <action type="update" context="code" dev="mrglavas">
        Eliminated an unnecessary conversion to String in Duration.multiply(int).
       </action>
+      <action type="update" context="code" dev="mrglavas">
+       Updated the File to URI conversion code in StreamResult so that it is consistent 
+       with StreamSource.
+      </action>
       <action type="fix" context="docs" dev="mrglavas">
        Fixed miscellaneous typographical errors in the Javadocs.
       </action>
@@ -200,6 +204,10 @@
       <action type="update" context="code" dev="mrglavas">
        Eliminated an unnecessary conversion to String in Duration.multiply(int).
       </action>
+      <action type="update" context="code" dev="mrglavas">
+       Updated the File to URI conversion code in StreamResult so that it is consistent 
+       with StreamSource.
+      </action>
       <action type="fix" context="docs" dev="mrglavas">
        Fixed miscellaneous typographical errors in the Javadocs.
       </action>
@@ -224,6 +232,10 @@
        Updated each of the JAXP factory classes so that they treat an empty string value
        for their system property as if it had not been set. Previously the factories would 
        make a futile attempt to create an instance of a class named "" and then fail.
+      </action>
+      <action type="fix" context="code" dev="mrglavas">
+       Fixed a bug in StreamResult where it was not escaping non-ASCII characters in its conversion of 
+       a java.io.File object to a system identifier.
       </action>
       <action type="fix" context="docs" dev="mrglavas">
        Fixed miscellaneous typographical errors in the Javadocs.
