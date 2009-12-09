@@ -43,7 +43,8 @@ public abstract class XPathFactory {
     public static final String DEFAULT_OBJECT_MODEL_URI = "http://java.sun.com/jaxp/xpath/dom";
     
     /**
-     * <p>Protected constructor as {@link #newInstance()} or {@link #newInstance(String uri)}
+     * <p>Protected constructor as {@link #newInstance()}, {@link #newInstance(String uri)}
+     * or {@link #newInstance(String uri, String factoryClassName, ClassLoader classLoader)} 
      * should be used to create a new instance of an <code>XPathFactory</code>.</p>
      */
     protected XPathFactory() {
