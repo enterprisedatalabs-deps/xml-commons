@@ -99,6 +99,15 @@
 
     <release version="xml-commons-external-1.4.01" date="not-yet-released">
       <action type="add" context="code" dev="mrglavas">
+       Added classes and method signatures introduced by JAXP 1.4.
+      </action>
+      <action type="add" context="code" dev="mrglavas">
+       Added the StAX 1.0 API (JSR 173). Sources based off of the distribution from Apache Geronimo.
+      </action>
+      <action type="add" context="code" dev="mrglavas">
+       Added the Java Language Binding for the Element Traversal API (org.w3c.dom.ElementTraversal).
+      </action>
+      <action type="add" context="code" dev="mrglavas">
        Added default implementations to SchemaFactory for the XML Schema 1.0 and 1.1 
        language identifiers. See the
        <link href="http://www.w3.org/TR/xmlschema11-1/#nonnormative-language-ids">XML Schema 1.1</link>
