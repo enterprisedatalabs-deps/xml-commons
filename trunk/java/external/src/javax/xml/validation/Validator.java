@@ -183,9 +183,11 @@ public abstract class Validator {
      * 
      * @throws IllegalArgumentException
      *      If the {@link Result} type doesn't match the {@link Source} type,
-     *      or if the specified source is neither
-     *      {@link javax.xml.transform.sax.SAXSource} nor
-     *      {@link javax.xml.transform.dom.DOMSource}. 
+     *      or if the specified source is not a
+     *      {@link javax.xml.transform.sax.SAXSource},
+     *      {@link javax.xml.transform.dom.DOMSource},
+     *      {@link javax.xml.transform.stax.StAXSource} or
+     *      {@link javax.xml.transform.stream.StreamSource}. 
      * 
      * @throws SAXException
      *      If the {@link ErrorHandler} throws a {@link SAXException} or
