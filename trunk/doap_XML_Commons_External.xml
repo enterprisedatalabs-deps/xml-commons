@@ -37,8 +37,29 @@
     <release>
       <Version>
         <name>External</name>
+        <created>2009-12-15</created>
+        <revision>1.4.01</revision>
+      </Version>
+    </release>
+    <release>
+      <Version>
+        <name>External</name>
+        <created>2009-12-15</created>
+        <revision>1.3.05</revision>
+      </Version>
+    </release>
+    <release>
+      <Version>
+        <name>External</name>
         <created>2006-11-22</created>
         <revision>1.3.04</revision>
+      </Version>
+    </release>
+    <release>
+      <Version>
+        <name>External</name>
+        <created>2009-12-15</created>
+        <revision>1.2.06</revision>
       </Version>
     </release>
     <repository>
