@@ -97,7 +97,7 @@
   <changes>
     <!-- Add new releases here -->
 
-    <release version="xml-commons-external-1.4.01" date="not-yet-released">
+    <release version="xml-commons-external-1.4.01" date="2009-12-15">
       <action type="add" context="code" dev="mrglavas">
        Added classes and method signatures introduced by JAXP 1.4.
       </action>
@@ -167,7 +167,7 @@
       </action>
     </release>
     
-    <release version="xml-commons-external-1.3.05" date="not-yet-released">
+    <release version="xml-commons-external-1.3.05" date="2009-12-15">
       <action type="fix" context="code" dev="mrglavas" due-to="Brett Finnell" fixes-bug="41931">
        Fixed bugs in SchemaFactory and XPathFactory which caused them to always use the
        system ClassLoader when searching for META-INF/services files instead of the
@@ -222,7 +222,7 @@
       </action>
     </release>
     
-    <release version="xml-commons-external-1.2.06" date="not-yet-released">
+    <release version="xml-commons-external-1.2.06" date="2009-12-15">
       <action type="update" context="code" dev="mrglavas">
        Modified the FactoryFinder and SecuritySupport classes to prevent them from being extended or instantiated.
       </action>
