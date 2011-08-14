@@ -41,7 +41,7 @@ public abstract class XMLInputFactory {
 
     protected XMLInputFactory() {}
 
-    public static XMLInputFactory newInstance()
+    public static XMLInputFactory newFactory()
         throws FactoryConfigurationError {
         try {
             return (XMLInputFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
@@ -51,7 +51,7 @@ public abstract class XMLInputFactory {
         }
     }
 
-    public static XMLInputFactory newInstance(String factoryId,
+    public static XMLInputFactory newFactory(String factoryId,
             ClassLoader classLoader) throws FactoryConfigurationError {
         if (classLoader == null) {
             classLoader = SecuritySupport.getContextClassLoader();
@@ -62,6 +62,18 @@ public abstract class XMLInputFactory {
         catch (FactoryFinder.ConfigurationError e) {
             throw new FactoryConfigurationError(e.getException(), e.getMessage());
         }
+    }
+    
+    public static XMLInputFactory newInstance() throws FactoryConfigurationError {
+        return newFactory();
+    }
+    
+    /**
+     * @deprecated
+     */
+    public static XMLInputFactory newInstance(String factoryId, ClassLoader classLoader)
+        throws FactoryConfigurationError {
+        return newFactory(factoryId, classLoader);
     }
 
     public abstract XMLStreamReader createXMLStreamReader(Reader reader)

@@ -43,7 +43,7 @@ public abstract class XMLEventFactory {
 
     protected XMLEventFactory() {}
 
-    public static XMLEventFactory newInstance()
+    public static XMLEventFactory newFactory()
         throws FactoryConfigurationError {
         try {
             return (XMLEventFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
@@ -53,7 +53,7 @@ public abstract class XMLEventFactory {
         }
     }
 
-    public static XMLEventFactory newInstance(String factoryId,
+    public static XMLEventFactory newFactory(String factoryId,
             ClassLoader classLoader) throws FactoryConfigurationError {
         if (classLoader == null) {
             classLoader = SecuritySupport.getContextClassLoader();
@@ -64,6 +64,18 @@ public abstract class XMLEventFactory {
         catch (FactoryFinder.ConfigurationError e) {
             throw new FactoryConfigurationError(e.getException(), e.getMessage());
         }
+    }
+    
+    public static XMLEventFactory newInstance() throws FactoryConfigurationError {
+        return newFactory();
+    }
+    
+    /**
+     * @deprecated
+     */
+    public static XMLEventFactory newInstance(String factoryId, ClassLoader classLoader)
+        throws FactoryConfigurationError {
+        return newFactory(factoryId, classLoader);
     }
 
     public abstract void setLocation(Location location);

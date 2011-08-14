@@ -31,7 +31,7 @@ public abstract class XMLOutputFactory {
 
     protected XMLOutputFactory() {}
 
-    public static XMLOutputFactory newInstance()
+    public static XMLOutputFactory newFactory()
         throws FactoryConfigurationError {
         try {
             return (XMLOutputFactory) FactoryFinder.find(PROPERTY_NAME, DEFAULT_FACTORY);
@@ -41,18 +41,29 @@ public abstract class XMLOutputFactory {
         }
     }
 
-    public static XMLInputFactory newInstance(String factoryId,
+    public static XMLOutputFactory newFactory(String factoryId,
             ClassLoader classLoader) throws FactoryConfigurationError {
         if (classLoader == null) {
             classLoader = SecuritySupport.getContextClassLoader();
         }
         try {
-            return (XMLInputFactory) FactoryFinder.find(factoryId, 
-                    classLoader, "com.ctc.wstx.stax.WstxInputFactory");
+            return (XMLOutputFactory) FactoryFinder.find(factoryId, classLoader, DEFAULT_FACTORY);
         }
         catch (FactoryFinder.ConfigurationError e) {
             throw new FactoryConfigurationError(e.getException(), e.getMessage());
         }
+    }
+    
+    public static XMLOutputFactory newInstance() throws FactoryConfigurationError {
+        return newFactory();
+    }
+    
+    /**
+     * @deprecated
+     */
+    public static XMLInputFactory newInstance(String factoryId, ClassLoader classLoader)
+        throws FactoryConfigurationError {
+        return XMLInputFactory.newFactory(factoryId, classLoader);
     }
 
     public abstract XMLStreamWriter createXMLStreamWriter(Writer stream)
