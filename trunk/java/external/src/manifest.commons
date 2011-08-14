@@ -40,9 +40,9 @@ Implementation-URL: http://www.w3c.org/DOM/
 
 Name: javax/xml/stream/
 Comment: xml-commons for http://xml.apache.org/ subproject's use
-Specification-Title: Streaming API for XML (StAX) 1.0
+Specification-Title: Streaming API for XML (StAX) 1.2
 Specification-Vendor: BEA Systems, Inc.
-Specification-Version: 1.0
+Specification-Version: 1.2
 Implementation-Title: javax.xml.stream
 Implementation-Version: @impl.version@
 Implementation-Vendor: Apache Software Foundation
