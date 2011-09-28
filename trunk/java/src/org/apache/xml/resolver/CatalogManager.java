@@ -175,7 +175,7 @@ public class CatalogManager {
   private Boolean useStaticCatalog = null;
 
   /** The static catalog used by this manager. */
-  private static Catalog staticCatalog = null;
+  private static volatile Catalog staticCatalog = null;
 
   /** Default setting of the oasisXMLCatalogPI flag. */
   private boolean defaultOasisXMLCatalogPI = true;
