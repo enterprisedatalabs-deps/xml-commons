@@ -119,16 +119,16 @@ import org.apache.xml.resolver.helpers.Debug;
  */
 
 public class CatalogManager {
-  private static String pFiles         = "xml.catalog.files";
-  private static String pVerbosity     = "xml.catalog.verbosity";
-  private static String pPrefer        = "xml.catalog.prefer";
-  private static String pStatic        = "xml.catalog.staticCatalog";
-  private static String pAllowPI       = "xml.catalog.allowPI";
-  private static String pClassname     = "xml.catalog.className";
-  private static String pIgnoreMissing = "xml.catalog.ignoreMissing";
+  private static final String pFiles         = "xml.catalog.files";
+  private static final String pVerbosity     = "xml.catalog.verbosity";
+  private static final String pPrefer        = "xml.catalog.prefer";
+  private static final String pStatic        = "xml.catalog.staticCatalog";
+  private static final String pAllowPI       = "xml.catalog.allowPI";
+  private static final String pClassname     = "xml.catalog.className";
+  private static final String pIgnoreMissing = "xml.catalog.ignoreMissing";
 
   /** A static CatalogManager instance for sharing */
-  private static CatalogManager staticManager = new CatalogManager();
+  private static final CatalogManager staticManager = new CatalogManager();
 
   /** The bootstrap resolver to use when loading XML Catalogs. */
   private BootstrapResolver bResolver = new BootstrapResolver();
