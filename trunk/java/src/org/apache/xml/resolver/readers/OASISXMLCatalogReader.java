@@ -382,14 +382,14 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
       }
 
       if (localName.equals("doctype")) {
-	entryType = catalog.DOCTYPE;
+	entryType = Catalog.DOCTYPE;
 	entryArgs.add(atts.getValue("name"));
 	entryArgs.add(atts.getValue("uri"));
       } else if (localName.equals("document")) {
-	entryType = catalog.DOCUMENT;
+	entryType = Catalog.DOCUMENT;
 	entryArgs.add(atts.getValue("uri"));
       } else if (localName.equals("dtddecl")) {
-	entryType = catalog.DTDDECL;
+	entryType = Catalog.DTDDECL;
 	entryArgs.add(atts.getValue("publicId"));
 	entryArgs.add(atts.getValue("uri"));
       } else if (localName.equals("entity")) {
@@ -463,7 +463,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
       String baseURI = (String) baseURIStack.peek();
 
       if (!baseURI.equals(popURI)) {
-	entryType = catalog.BASE;
+	entryType = Catalog.BASE;
 	entryArgs.add(baseURI);
 
 	debug.message(4, "(reset) xml:base", baseURI);
@@ -488,7 +488,7 @@ public class OASISXMLCatalogReader extends SAXCatalogReader implements SAXCatalo
 	String override = (String) overrideStack.peek();
 
 	if (!override.equals(popOverride)) {
-	  entryType = catalog.OVERRIDE;
+	  entryType = Catalog.OVERRIDE;
 	  entryArgs.add(override);
 	  overrideStack.push(override);
 

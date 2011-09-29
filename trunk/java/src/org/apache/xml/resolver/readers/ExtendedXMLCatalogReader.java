@@ -163,7 +163,7 @@ public class ExtendedXMLCatalogReader extends OASISXMLCatalogReader {
       String baseURI = (String) baseURIStack.peek();
 
       if (!baseURI.equals(popURI)) {
-	entryType = catalog.BASE;
+	entryType = Catalog.BASE;
 	entryArgs.add(baseURI);
 
 	debug.message(4, "(reset) xml:base", baseURI);
