@@ -45,9 +45,10 @@ public class Namespaces {
     public static String getPrefix(Element element) {
         String name = element.getTagName();
         String prefix = "";
-
-        if (name.indexOf(':') > 0) {
-            prefix = name.substring(0, name.indexOf(':'));
+        
+        final int indexOfColon = name.indexOf(':');
+        if (indexOfColon > 0) {
+            prefix = name.substring(0, indexOfColon);
         }
 
         return prefix;
@@ -62,9 +63,10 @@ public class Namespaces {
      */
     public static String getLocalName(Element element) {
         String name = element.getTagName();
-
-        if (name.indexOf(':') > 0) {
-            name = name.substring(name.indexOf(':')+1);
+        
+        final int indexOfColon = name.indexOf(':');
+        if (indexOfColon > 0) {
+            name = name.substring(indexOfColon + 1);
         }
 
         return name;
