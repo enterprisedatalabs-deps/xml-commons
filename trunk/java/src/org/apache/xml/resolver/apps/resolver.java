@@ -23,6 +23,8 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.security.AccessController;
+import java.security.PrivilegedAction;
 import java.util.Vector;
 
 import org.apache.xml.resolver.Catalog;
@@ -197,7 +199,10 @@ public class resolver {
                 // tack on a basename because URLs point to files not dirs
                 base = FileURL.makeURL("basename");
             } catch (MalformedURLException e) {
-                String userdir = System.getProperty("user.dir");
+                String userdir = (String) AccessController.doPrivileged(new PrivilegedAction() {
+                    public Object run() {
+                        return System.getProperty("user.dir");
+                    }});
                 userdir = userdir.replace('\\', '/');
                 debug.message(1, "Malformed URL on cwd", userdir);
                 base = null;

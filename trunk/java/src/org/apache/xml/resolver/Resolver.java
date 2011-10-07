@@ -520,7 +520,7 @@ public class Resolver extends Catalog {
      */
     private Vector resolveAllLocalSystem(String systemId) {
 	Vector map = new Vector();
-	String osname = System.getProperty("os.name");
+	String osname = SecuritySupport.getSystemProperty("os.name");
 	boolean windows = (osname.indexOf("Windows") >= 0);
 	Enumeration en = catalogEntries.elements();
 	while (en.hasMoreElements()) {
@@ -548,7 +548,7 @@ public class Resolver extends Catalog {
      */
     private Vector resolveLocalSystemReverse(String systemId) {
 	Vector map = new Vector();
-	String osname = System.getProperty("os.name");
+	String osname = SecuritySupport.getSystemProperty("os.name");
 	boolean windows = (osname.indexOf("Windows") >= 0);
 	Enumeration en = catalogEntries.elements();
 	while (en.hasMoreElements()) {
