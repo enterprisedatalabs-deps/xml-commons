@@ -359,7 +359,7 @@ public class Resolver extends Catalog {
 	String RFC2483 = resolver + "?command=" + command 
 	    + "&format=tr9401&uri=" + arg1 
 	    + "&uri2=" + arg2;
-	String line = null;
+	// String line = null;
 
 	try {
 	    URL url = new URL(RFC2483);

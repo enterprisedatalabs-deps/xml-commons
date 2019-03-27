@@ -805,7 +805,7 @@ public class Catalog {
     protected synchronized void parseCatalogFile(String fileName)
             throws MalformedURLException, IOException, CatalogException {
 
-        CatalogEntry entry;
+        // CatalogEntry entry;
 
         // The base-base is the cwd. If the catalog file is specified
         // with a relative path, this assures that it gets resolved
