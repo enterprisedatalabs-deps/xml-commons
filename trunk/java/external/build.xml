@@ -28,6 +28,9 @@
   <!-- If no external version is provided, don't use one -->
   <property name="version" value="1.4.02"/>
   <property name="impl.version" value="${version}"/>
+  
+  <property name="javac.source" value="1.7"/>
+  <property name="javac.target" value="1.7"/>
 
   <!-- Location of the system's temporary directory; all output sent here -->
   <property name="tmp.dir" value="." />
@@ -102,8 +105,12 @@
 
   <target name="compile" depends="prepare"
     description="Compile all classes">
-   <javac srcdir="${src.dir}" destdir="${build.classes.dir}"
-          debug="${debug}" />
+   <javac 
+      srcdir="${src.dir}" 
+      destdir="${build.classes.dir}"
+      source="${javac.source}"
+      target="${javac.target}"
+      debug="${debug}" />
   </target>
 
   <target name="jar" depends="compile"
